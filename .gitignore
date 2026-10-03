@@ -1,0 +1,15 @@
+/target/
+# artifacts/keys is versioned, the 72 MB proving key attest.pk included (the verifying key is the
+# tally's trust anchor, circuit_id 36de50bc…211c; SHA256SUMS lists all four key files).
+# gen-vectors --keep-tmp scratch projects
+/artifacts/tmp/
+/onchain/build/
+/devnet/.home/
+/devnet/node_modules/
+/devnet/logs/
+# demo/output/ is versioned: the documents cite its runs. demo/state/ (secret keys) is ignored here
+# and by its own .gitignore.
+/demo/state/
+__pycache__/
+.DS_Store
+/deploy/

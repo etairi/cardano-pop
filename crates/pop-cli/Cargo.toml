@@ -1,0 +1,32 @@
+[package]
+name = "pop-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Command-line tool for the CIP-179 proof-of-personhood prototype"
+license = "Apache-2.0"
+repository = "https://github.com/etairi/cardano-pop"
+publish = false
+
+[[bin]]
+name = "pop"
+path = "src/main.rs"
+
+[dependencies]
+# The protocol: cryptography (pop-core, SPEC §2–6) and the CIP-179 codec and tally (cip179, SPEC §7–8).
+pop-core = { path = "../pop-core" }
+cip179 = { path = "../cip179" }
+
+clap = { version = "4.6", features = ["derive", "env"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+# Bech32 addresses (CIP-19) and reward accounts of Ogmios' JSON.
+bech32 = "0.11"
+num-bigint = "0.4"
+# OsRng, as pop-core requires (same major version).
+rand = "0.8"
+# Ogmios chain-sync (WebSocket JSON-RPC, ws://localhost only: no TLS features).
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+# Yaci Store, Ogmios HTTP and the devnet admin API (http://localhost only: no TLS features).
+ureq = { version = "3", default-features = false }

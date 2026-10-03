@@ -1,0 +1,131 @@
+    Compiling probe/zkbk-encodings 0.0.0 (.)
+   Collecting all tests scenarios across all modules
+      Testing ...
+{
+  "seed": 3146142580,
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "kind": {
+      "unit": 11,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "check",
+      "summary": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "kind": {
+          "unit": 11,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "ark_g1_generator_roundtrips",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1025,
+            "cpu": 55902105
+          }
+        },
+        {
+          "title": "ark_g2_generator_roundtrips",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1049,
+            "cpu": 78100146
+          }
+        },
+        {
+          "title": "ark_neg_g1_is_builtin_neg",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1255,
+            "cpu": 106782281
+          }
+        },
+        {
+          "title": "arkworks_groth16_proof_verifies",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 34459,
+            "cpu": 2525457476
+          }
+        },
+        {
+          "title": "wrong_public_input_is_rejected",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 42313,
+            "cpu": 2527966543
+          }
+        },
+        {
+          "title": "noncanonical_public_input_is_accepted",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 41712,
+            "cpu": 2527794494
+          }
+        },
+        {
+          "title": "scalar_mul_reduces_mod_r",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3375,
+            "cpu": 207598568
+          }
+        },
+        {
+          "title": "cost_vk_x_with_1_input",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 12953,
+            "cpu": 187142816
+          }
+        },
+        {
+          "title": "cost_vk_x_with_5_inputs",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 29865,
+            "cpu": 713311056
+          }
+        },
+        {
+          "title": "cost_two_miller_loops_and_final_verify",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2599,
+            "cpu": 969876954
+          }
+        },
+        {
+          "title": "cost_four_miller_loops_two_muls_and_final_verify",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4705,
+            "cpu": 1482793505
+          }
+        }
+      ]
+    }
+  ]
+}
+      Summary 11 checks, 0 errors, 0 warnings

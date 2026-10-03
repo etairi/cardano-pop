@@ -1,0 +1,3 @@
+enable-kupomios
+enable-yaci-store
+create-node -o --start --epoch-length 300

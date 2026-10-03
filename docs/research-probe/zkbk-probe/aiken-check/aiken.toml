@@ -1,0 +1,13 @@
+name = "probe/zkbk-encodings"
+version = "0.0.0"
+compiler = "v1.1.24"
+plutus = "v3"
+license = "Apache-2.0"
+description = "Checks that arkworks-serialized BLS12-381 points and an arkworks Groth16 proof work with the Plutus V3 BLS builtins"
+
+[repository]
+user = "probe"
+project = "zkbk-encodings"
+platform = "github"
+
+[config]

@@ -1,0 +1,27 @@
+{
+  "title": "Should Cardano fund a personhood pilot?",
+  "description": "A personhood-weighted signal that runs alongside the stake-weighted DRep vote on the linked Info action. Persons answer as Keyholders with a zero-knowledge personhood attestation (one counted response per person); DReps answer as DReps.",
+  "eligible_roles": [
+    "drep",
+    "keyholder"
+  ],
+  "end_epoch": "auto",
+  "questions": [
+    {
+      "type": "single_choice",
+      "prompt": "Should Cardano fund a personhood pilot?",
+      "options": [
+        "Yes",
+        "No",
+        "Abstain"
+      ],
+      "required": true
+    }
+  ],
+  "personhood": {
+    "issuers": [
+      "mock-nid"
+    ],
+    "sybil_model": 0
+  }
+}

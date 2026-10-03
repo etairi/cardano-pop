@@ -1,0 +1,326 @@
+{
+ "aiken": "aiken v1.1.24+bacbeb3",
+ "variants": {
+  "shipped": {
+   "hashes": {
+    "issuer_registry": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+    "pop_attest (unapplied)": "5fa529d311aad9c950a04560af26994ad89a910ff2c25e7a9f83e930",
+    "pop_attest (applied: issuer_registry hash, real key)": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+    "pop_attest (applied: sim registry policy, sim key)": "42ec5170caac1e74e90bd747bb7aef04c90f1be0f77e36ace119c9b5"
+   },
+   "sizes": {
+    "pop_attest (unapplied)": 4072,
+    "pop_attest (applied, real key)": 4926,
+    "pop_attest (applied, sim key)": 4926,
+    "issuer_registry": 4205
+   },
+   "rows": {
+    "real": {
+     "1": {
+      "cpu": 3067433913,
+      "mem": 433889,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 5114822390,
+      "mem": 822115,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 7162210867,
+      "mem": 1210341,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 9209599344,
+      "mem": 1598567,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "5": {
+      "cpu": 10041015210,
+      "mem": 1958286,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14541714 CPU -41015210 Costs ----- cpu: 10041015210 memor"
+     }
+    },
+    "sim": {
+     "1": {
+      "cpu": 3048335609,
+      "mem": 394349,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 5087084056,
+      "mem": 765935,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 7146002047,
+      "mem": 1180692,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 9196267870,
+      "mem": 1578809,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "5": {
+      "cpu": 10012766591,
+      "mem": 1917578,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14582422 CPU -12766591 Costs ----- cpu: 10012766591 memor"
+     }
+    }
+   }
+  },
+  "per_entry": {
+   "hashes": {
+    "issuer_registry": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+    "pop_attest (unapplied)": "cc6eb3d8bfc3e0b822f96a5da6422d31c5e31e3f73b29576bfd27262",
+    "pop_attest (applied: issuer_registry hash, real key)": "4a73febce2e8cb6c87dd3e33f2467e39936c214ea107d41d7a64c0f8",
+    "pop_attest (applied: sim registry policy, sim key)": "2c627b8c6b47385380e3faeb77ede6387069d1c4b78e8e4ba03e0b4c"
+   },
+   "sizes": {
+    "pop_attest (unapplied)": 3934,
+    "pop_attest (applied, real key)": 4788,
+    "pop_attest (applied, sim key)": 4788,
+    "issuer_registry": 4205
+   },
+   "rows": {
+    "real": {
+     "1": {
+      "cpu": 3080945512,
+      "mem": 472492,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 6156629867,
+      "mem": 921737,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 9232314222,
+      "mem": 1370982,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 10148595533,
+      "mem": 1765948,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14734052 CPU -148595533 Costs ----- cpu: 10148595533 memo"
+     },
+     "5": {
+      "cpu": 10160758730,
+      "mem": 1808448,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14691552 CPU -160758730 Costs ----- cpu: 10160758730 memo"
+     }
+    },
+    "sim": {
+     "1": {
+      "cpu": 3061847208,
+      "mem": 432952,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 6128891533,
+      "mem": 865557,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 9216105402,
+      "mem": 1341333,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 10135200059,
+      "mem": 1745790,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14754210 CPU -135200059 Costs ----- cpu: 10135200059 memo"
+     },
+     "5": {
+      "cpu": 10143526154,
+      "mem": 1768034,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14731966 CPU -143526154 Costs ----- cpu: 10143526154 memo"
+     }
+    }
+   }
+  },
+  "let_closure": {
+   "hashes": {
+    "issuer_registry": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+    "pop_attest (unapplied)": "df0bf1e102d51815e48a473fbabb06da39e7b71cd0eef96fd320ba7c",
+    "pop_attest (applied: issuer_registry hash, real key)": "7149409780cba0aff1c56a3a92a8a3a331c2fa214269e9f602067a79",
+    "pop_attest (applied: sim registry policy, sim key)": "1faef25a7d2ae08d0fe78e26610fbfbfc27c9bf7a7cd8f0e718287c0"
+   },
+   "sizes": {
+    "pop_attest (unapplied)": 4072,
+    "pop_attest (applied, real key)": 4926,
+    "pop_attest (applied, sim key)": 4926,
+    "issuer_registry": 4205
+   },
+   "rows": {
+    "real": {
+     "1": {
+      "cpu": 3067433913,
+      "mem": 433889,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 5114822390,
+      "mem": 822115,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 7162210867,
+      "mem": 1210341,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 9209599344,
+      "mem": 1598567,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "5": {
+      "cpu": 10041015210,
+      "mem": 1958286,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14541714 CPU -41015210 Costs ----- cpu: 10041015210 memor"
+     }
+    },
+    "sim": {
+     "1": {
+      "cpu": 3048335609,
+      "mem": 394349,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 5087084056,
+      "mem": 765935,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 7146002047,
+      "mem": 1180692,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 9196267870,
+      "mem": 1578809,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "5": {
+      "cpu": 10012766591,
+      "mem": 1917578,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14582422 CPU -12766591 Costs ----- cpu: 10012766591 memor"
+     }
+    }
+   }
+  },
+  "g1_list": {
+   "hashes": {
+    "issuer_registry": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+    "pop_attest (unapplied)": "0cdf51e86d3278d2f84742bd6bc5da2d432b50e0daa2228357bbebd0",
+    "pop_attest (applied: issuer_registry hash, real key)": "f2b014c3b554c2ebea34cdc6ef4bc66816155c89eec358bbc8294f8a",
+    "pop_attest (applied: sim registry policy, sim key)": "c82ee51d4300f6fcb50700f1d0d1a02bebd6304779d49ecbd962fa1c"
+   },
+   "sizes": {
+    "pop_attest (unapplied)": 3954,
+    "pop_attest (applied, real key)": 4809,
+    "pop_attest (applied, sim key)": 4809,
+    "issuer_registry": 4205
+   },
+   "rows": {
+    "real": {
+     "1": {
+      "cpu": 3583754807,
+      "mem": 482251,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 6059191852,
+      "mem": 883645,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 8534628897,
+      "mem": 1285039,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 10027995361,
+      "mem": 1661512,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14838488 CPU -27995361 Costs ----- cpu: 10027995361 memor"
+     },
+     "5": {
+      "cpu": 10040158558,
+      "mem": 1704012,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14795988 CPU -40158558 Costs ----- cpu: 10040158558 memor"
+     }
+    },
+    "sim": {
+     "1": {
+      "cpu": 3564656503,
+      "mem": 442711,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "2": {
+      "cpu": 6031453518,
+      "mem": 827465,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "3": {
+      "cpu": 8518420077,
+      "mem": 1255390,
+      "ok": true,
+      "result": "(con unit ())"
+     },
+     "4": {
+      "cpu": 10014599887,
+      "mem": 1641354,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14858646 CPU -14599887 Costs ----- cpu: 10014599887 memor"
+     },
+     "5": {
+      "cpu": 10026125982,
+      "mem": 1683598,
+      "ok": false,
+      "result": "error: Error ----- execution went over budget Mem 14816402 CPU -26125982 Costs ----- cpu: 10026125982 memor"
+     }
+    }
+   }
+  }
+ },
+ "note": "rows 'real': pop-core's real attestation (H(ctx) counter 2) repeated n times under the real verifying key; rows 'sim': H(ctx) counters 0, 1, 3, 2 (sim_attest.json attestations 0-3), row 5 repeats attestation 0; '(fail)' at about 1e10 CPU = over the default budget of `aiken uplc eval` (10e9 CPU, 16.5e6 memory)"
+}

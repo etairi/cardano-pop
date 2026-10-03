@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "next_revocation_id": 2,
+  "records": {
+    "sample-id:0001": {
+      "prf_point": "e29b5d3bf774c10daf2a91789b5ad2d9fa7744340061829341f90f13bdf713ef",
+      "revocation_id": 1
+    }
+  }
+}

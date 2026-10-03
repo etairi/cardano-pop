@@ -1,0 +1,13 @@
+load before: 13:54  up 3 days,  5:54, 1 user, load averages: 15.30 9.78 7.56
+rayon threads: 10
+setup_witness (params, keygen, issuance, signatures, openings): 18.26ms
+Groth16 circuit_specific_setup: 3.92s
+proving key: 89465376 bytes compressed, 178930704 bytes uncompressed; verifying key: 632 bytes compressed (6 gamma_abc_g1 points)
+prove #0: 2.97s
+prove #1: 3.21s
+prove #2: 3.32s
+verify (incl. process_vk), median of 50: 2.78ms; verify_with_processed_vk, median of 50: 1.74ms
+prove median of 3: 3.21s
+proof: 192 bytes compressed, 384 bytes uncompressed
+wrote out/show_vrc_groth16_vectors.json
+load after: 13:55  up 3 days,  5:55, 1 user, load averages: 14.37 9.75 7.57

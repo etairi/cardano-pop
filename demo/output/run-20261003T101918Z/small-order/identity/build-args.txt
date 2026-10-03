@@ -1,0 +1,21 @@
+--tx-in
+4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0
+--tx-in-collateral
+4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0
+--tx-out
+addr_test1wr63q6ag9jqjwcm9e89seua4zdqz2le73sagxkptgdr2jygx7hjkw+1836060+1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d
+--tx-out-inline-datum-file
+/Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity/datum.json
+--mint
+1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d
+--mint-tx-in-reference
+c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#1
+--mint-plutus-script-v3
+--mint-reference-tx-in-redeemer-file
+/Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity/redeemer.json
+--policy-id
+f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+--required-signer-hash
+879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25
+--change-address
+addr_test1qzrellrdx03ja2xm6jt9lcshsz0w6dngdz9wvtyrxkw7kftflt04p09tnslz5hdmv2r473q07ccjcxmpgnrh95fllkhq3xesjx

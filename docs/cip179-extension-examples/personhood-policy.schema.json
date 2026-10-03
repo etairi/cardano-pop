@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "personhood-policy.schema.json",
+  "title": "CIP-0179 PoP amendment: survey_definition key 9 (personhood_policy)",
+  "description": "JSON representation (byte strings as hex) of personhood_policy = [verifier, circuit_id, [+ issuer_ref], sybil_model]. Structure only; the semantic rules are in CIP-0179-updated.md: key 9 is meaningful only if eligible_roles contains 4; all issuer_ref entries name one registry policy id; tools accept the policy only for an accepted deployment (trusted verifying key for circuit_id, audited registry, verifier = reference verifier applied to that registry policy id and key). An issuer_ref names a registry entry, not an issuer key: the registry checks the entry's H(ipk) at registration, survey creators SHOULD list only entries that their issuer has authorized (the Schnorr signature in the entry's info), and tools report the authorization.",
+  "type": "array",
+  "prefixItems": [
+    {
+      "$ref": "#/$defs/hex_hash28",
+      "description": "verifier: hash of the attestation verifier script (its reward account carries the attestations); tools check it against the reference verifier (CIP 'Accepted deployments')"
+    },
+    {
+      "$ref": "#/$defs/hex_hash32",
+      "description": "circuit_id: blake2b-256 of the Groth16 verifying key the verifier embeds"
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issuer_ref"
+      },
+      "minItems": 1,
+      "description": "accepted issuer entries, all under one registry policy id"
+    },
+    {
+      "type": "integer",
+      "minimum": 0,
+      "description": "sybil_model; 0 = the accepted issuers jointly certify at most one PRF key per person; other values are reserved"
+    }
+  ],
+  "items": false,
+  "minItems": 4,
+  "maxItems": 4,
+  "$defs": {
+    "hex_hash28": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{56}$"
+    },
+    "hex_hash32": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "issuer_ref": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/hex_hash28",
+          "description": "registry policy id (= issuer_registry script hash)"
+        },
+        {
+          "$ref": "#/$defs/hex_hash32",
+          "description": "registry NFT asset name"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

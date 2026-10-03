@@ -1,0 +1,39 @@
+{
+  "title": "Treasury withdrawal for the Ekklesia tooling",
+  "description": "One-person-one-vote signal on the linked Info action. Persons answer as Keyholders with a personhood attestation; DReps answer as DReps.",
+  "eligible_roles": [
+    "drep",
+    "keyholder"
+  ],
+  "end_epoch": "auto",
+  "questions": [
+    {
+      "type": "single_choice",
+      "prompt": "Do you support the proposal?",
+      "options": [
+        "Yes",
+        "No",
+        "Abstain"
+      ],
+      "required": true
+    },
+    {
+      "type": "rating",
+      "prompt": "Rate the proposal",
+      "options": [
+        "Urgency",
+        "Impact"
+      ],
+      "scale": [
+        1,
+        5
+      ]
+    }
+  ],
+  "personhood": {
+    "issuers": [
+      "gov-id"
+    ],
+    "sybil_model": 0
+  }
+}

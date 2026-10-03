@@ -1,0 +1,583 @@
+{
+ "aiken": "aiken v1.1.24+bacbeb3",
+ "results": [
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, 1 attestation, H(ctx) counter 2",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3067433913,
+   "mem": 433889,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, 2 attestations (the same one repeated), H(ctx) counter 2",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 5114822390,
+   "mem": 822115,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, 3 attestations (the same one repeated), H(ctx) counter 2",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 7162210867,
+   "mem": 1210341,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, 4 attestations (the same one repeated), H(ctx) counter 2",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 9209599344,
+   "mem": 1598567,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, 5 attestations (over the CPU budget; must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 10041015210,
+   "mem": 1958286,
+   "result": "error: Error ----- execution went over budget Mem 14541714 CPU -41015210 Costs ----- cpu: 10041015210 memor",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, today + 1, tx valid on that day (must fail: pairing)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 3065987256,
+   "mem": 426125,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3065987256 memory: 426125",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, another voter, who signs (must fail: pairing)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 3065987256,
+   "mem": 426125,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3065987256 memory: 426125",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, nullifier + q (must fail: range check)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1425218826,
+   "mem": 108641,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1425218826 memory: 108641",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, proof A and C swapped (must fail: pairing)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 3065987256,
+   "mem": 426125,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3065987256 memory: 426125",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, 4th of 4 entries with A and C swapped (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 9209000687,
+   "mem": 1596103,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 9209000687 memory: 1596103",
+   "as_expected": true
+  },
+  {
+   "key": "real",
+   "scenario": "pop_attest withdraw, voter not signing (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1431431125,
+   "mem": 129797,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1431431125 memory: 129797",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 1 attestation, H(ctx) counter 0",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3048335609,
+   "mem": 394349,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 1 attestation, H(ctx) counter 1",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3057890830,
+   "mem": 414119,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 1 attestation, H(ctx) counter 2",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3067602100,
+   "mem": 434390,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 1 attestation, H(ctx) counter 3",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3077157321,
+   "mem": 454160,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 2 attestations (counters 0, 1)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 5087084056,
+   "mem": 765935,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 3 attestations (counters 0, 1, 3)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 7146002047,
+   "mem": 1180692,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 4 attestations (counters 0, 1, 3, 2)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 9196267870,
+   "mem": 1578809,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, 5 attestations (over the CPU budget; must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 10012766591,
+   "mem": 1917578,
+   "result": "error: Error ----- execution went over budget Mem 14582422 CPU -12766591 Costs ----- cpu: 10012766591 memor",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, non-zero amount (2 ADA)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3048335609,
+   "mem": 394349,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, attack -H(ctx), nullifier q - n (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1483833979,
+   "mem": 257762,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1483833979 memory: 257762",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, attack: skip a valid h2c counter (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1483371703,
+   "mem": 257693,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1483371703 memory: 257693",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, registry datum prf_base_x + q (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1458390042,
+   "mem": 214580,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1458390042 memory: 214580",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, wrong nullifier (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 3046664952,
+   "mem": 385185,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3046664952 memory: 385185",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, nullifier + q (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1424581724,
+   "mem": 108385,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1424581724 memory: 108385",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, voter not signing (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1430794023,
+   "mem": 129541,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1430794023 memory: 129541",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, validity past the day (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1439221761,
+   "mem": 151317,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1439221761 memory: 151317",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest withdraw, no TTL (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1434359439,
+   "mem": 130736,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1434359439 memory: 130736",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest publish RegStaking (deposit Nothing)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3905896,
+   "mem": 14151,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest publish RegStaking (deposit Just 2 ADA)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 3905896,
+   "mem": 14151,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest publish UnRegStaking (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1745896,
+   "mem": 651,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1745896 memory: 651",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest publish DelegStaking to abstain (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 1745896,
+   "mem": 651,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1745896 memory: 651",
+   "as_expected": true
+  },
+  {
+   "key": "sim",
+   "scenario": "pop_attest spend (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 939695,
+   "mem": 392,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 939695 memory: 392",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, pop-core vector (H(ipk) counter 2)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 140314555,
+   "mem": 365697,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, pop-core copycat prf_base = -H(ipk) (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 139066555,
+   "mem": 357897,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 139066555 memory: 357897",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, fixture issuer (H(ipk) counter 0)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 121434526,
+   "mem": 327862,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, no admin signature (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 59052090,
+   "mem": 169807,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 59052090 memory: 169807",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, reference script on the output (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 43699773,
+   "mem": 126665,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 43699773 memory: 126665",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, prf_base = -H(ipk), honest hint (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 119690526,
+   "mem": 316962,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 119690526 memory: 316962",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, prf_base = [2]H(ipk) (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 119690526,
+   "mem": 316962,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 119690526 memory: 316962",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, hint skipping a valid counter (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 91742298,
+   "mem": 253247,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 91742298 memory: 253247",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, ipk off the curve (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 64659991,
+   "mem": 190230,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 64659991 memory: 190230",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, ipk = (0, 1), the identity (must fail: small order)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 65345213,
+   "mem": 190488,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 65345213 memory: 190488",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, ipk = (0, -1), order 2 (must fail: small order)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 65399516,
+   "mem": 190494,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 65399516 memory: 190494",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, ipk of order 4 (must fail: small order)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 65663460,
+   "mem": 190510,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 65663460 memory: 190510",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, ipk of order 8 (must fail: small order)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 66383638,
+   "mem": 190556,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 66383638 memory: 190556",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, another prime-order ipk (H(ipk) counter 3)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 149670476,
+   "mem": 384364,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, twin (x, -y) of the fixture ipk, order 2l (counter 0)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 121434526,
+   "mem": 327862,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, mixed order ipk + T4, order 4l (counter 1)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 130796516,
+   "mem": 346529,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Register, mixed order ipk + T8, order 8l (counter 5)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 168394456,
+   "mem": 421698,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry spend Update",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 62360232,
+   "mem": 186601,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry spend Update changing ipk (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 51413810,
+   "mem": 148806,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 51413810 memory: 148806",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry spend Update merging two NFTs in one output (must fail)",
+   "expected_success": false,
+   "ok": false,
+   "cpu": 43040442,
+   "mem": 127196,
+   "result": "error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 43040442 memory: 127196",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry spend Close",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 30302000,
+   "mem": 93033,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry mint Retire (same tx)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 9719090,
+   "mem": 34259,
+   "result": "(con unit ())",
+   "as_expected": true
+  },
+  {
+   "key": "-",
+   "scenario": "issuer_registry spend junk (no NFT, no signature)",
+   "expected_success": true,
+   "ok": true,
+   "cpu": 14348272,
+   "mem": 43059,
+   "result": "(con unit ())",
+   "as_expected": true
+  }
+ ],
+ "sizes": {
+  "pop_attest (unapplied)": 4072,
+  "pop_attest (applied, real key)": 4926,
+  "pop_attest (applied, sim key)": 4926,
+  "issuer_registry": 4205
+ },
+ "hashes": {
+  "issuer_registry": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+  "pop_attest (unapplied)": "5fa529d311aad9c950a04560af26994ad89a910ff2c25e7a9f83e930",
+  "pop_attest (applied: issuer_registry hash, real key)": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+  "pop_attest (applied: sim registry policy, sim key)": "42ec5170caac1e74e90bd747bb7aef04c90f1be0f77e36ace119c9b5"
+ },
+ "real_key_circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+ "keys": {
+  "real": "pop-core verifying key artifacts/keys/vk.json and its real attestation proof",
+  "sim": "TEST-ONLY simulated key of vectors/sim_attest.json (known trapdoor)",
+  "-": "no Groth16 key involved"
+ }
+}

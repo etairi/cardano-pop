@@ -1,0 +1,158 @@
+{
+ "type": "praos",
+ "era": "conway",
+ "id": "56dfb9e38263d61c756e2624c55adb4ff841e5496f7dcb4e5ac165285509e960",
+ "size": {
+  "bytes": 2178
+ },
+ "height": 1065,
+ "slot": 1067,
+ "ancestor": "bbe3c2a4f72c20ce891191dc54fc7254d95068a8d2f7937e23aeed9a93bed14d",
+ "issuer": {
+  "verificationKey": "113ea03b671f4920210598831952efa2b1709bfd1dd06639c3efab3630ef7257",
+  "vrfVerificationKey": "3180b5960691853b6c34050f6fd76501b53a1c74f4ce79ced2a7b25b507ba00b",
+  "operationalCertificate": {
+   "count": 0,
+   "sigma": "1fe7fd52f67380d6b650debf93c5d0121140058b877fba9bdfbaaef82303f3bdaabf56a441f90e95fb9fbc83fb92b043f55ef79a270c1aaa18296a8a603b6b06",
+   "kes": {
+    "period": 0,
+    "verificationKey": "b0fd3b32121e68e5c3a6513d2d399768c5b2e5fe240a7450ac6c0b09b0591669"
+   }
+  },
+  "leaderValue": {
+   "output": "41edf859a3fafba565484b87043741a89c98fa7648d2b46a2a439c5ded7d038d9f1a913cca190468d531f6a0dd75b8566d87d5e3473814ec1133d05f626bef57",
+   "proof": "c88f196361cb1d9184e18151ee55ac7bb1a4e25134a84358db6ef0ec48e5317099a3401a51bcd2d0eb6c60a61af2b098ec2d344fbb1fbdbe69d49970ee9c99ec5b225e7aa47a4081fc99f8a4b5efe705"
+  }
+ },
+ "protocol": {
+  "version": {
+   "major": 12,
+   "minor": 0
+  }
+ },
+ "transactions": [
+  {
+   "id": "3a9c44a1fd0a954cf0badf7e0154777756c898333fc7382f7223ccc3b9adf90f",
+   "spends": "collaterals",
+   "inputs": [
+    {
+     "transaction": {
+      "id": "4034169cc2b3b6856e9e321776dded76b1da4dc402096e811836fa708abf994e"
+     },
+     "index": 0
+    }
+   ],
+   "references": [
+    {
+     "transaction": {
+      "id": "aa0e3abeb33120c8d241e0b567089c53476b7b601baaa9f60c01a514374ef9ed"
+     },
+     "index": 0
+    },
+    {
+     "transaction": {
+      "id": "cce74b64718047df485245f60cc271c8ca486d47c9aca41cd4f14c321e0861e5"
+     },
+     "index": 0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "addr_test1qprk4xgay9mavxvm3u9hp76zftf3tl34m6vsz24x2w3365z723zzj7rzgvz9jfjyya0uhs0ksyuansjwz2cw7cup2ulqpuchpd",
+     "value": {
+      "ada": {
+       "lovelace": 494424730
+      }
+     }
+    }
+   ],
+   "collaterals": [
+    {
+     "transaction": {
+      "id": "4034169cc2b3b6856e9e321776dded76b1da4dc402096e811836fa708abf994e"
+     },
+     "index": 0
+    }
+   ],
+   "collateralReturn": {
+    "address": "addr_test1qprk4xgay9mavxvm3u9hp76zftf3tl34m6vsz24x2w3365z723zzj7rzgvz9jfjyya0uhs0ksyuansjwz2cw7cup2ulqpuchpd",
+    "value": {
+     "ada": {
+      "lovelace": 493674730
+     }
+    }
+   },
+   "totalCollateral": {
+    "ada": {
+     "lovelace": 2250000
+    }
+   },
+   "withdrawals": {
+    "stake_test17zw96a8fruuf3kn8gf9utrhqfw9ql3xsnlfw3pjddr0gk0cmfejdn": {
+     "ada": {
+      "lovelace": 0
+     }
+    }
+   },
+   "requiredExtraSignatories": [
+    "17a996de7fbdd8ecb25955960e995e967dc75dca5045bc3bde6c363e"
+   ],
+   "scriptIntegrityHash": "efdd1a0b6420065f346e5f2cd224ae3c1e1790441b894353fb363ed0e7aeba72",
+   "fee": {
+    "ada": {
+     "lovelace": 1500000
+    }
+   },
+   "validityInterval": {
+    "invalidBefore": 0,
+    "invalidAfter": 1664
+   },
+   "metadata": {
+    "hash": "78de6de69e61812bb7073e91f026e0a58bc9b4f98e26a164cf6e5e53325b967e",
+    "labels": {
+     "17": {
+      "json": [
+       1,
+       [
+        {
+         "0": 5,
+         "2": 4,
+         "4": [
+          [
+           1,
+           0,
+           1
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "signatories": [
+    {
+     "key": "ff2256fd22af1b54547f9d82868000cd9bf4447a3d6afc51b16255e44dd87608",
+     "signature": "40069f8c1d0c3b9516f524504a8cb1fb240f42a8b330348903fb2f766eca16e73ba276dc97a27b5d0cb1dd6f18f0012c8a2a532eff4ce5bb5ca2c6c0695b7001"
+    },
+    {
+     "key": "eb30e172d330ab2a6c3e79101b6781990b1e07c587e11b6e0b07789ede450d1d",
+     "signature": "06a8293be33a93825dbb3d1f526c62a927c3cff19298a3ae70189ecbc01f2cb537fa3f73bdfaf9d1975222752d1a4441add25858394373f416c8006638863306"
+    }
+   ],
+   "redeemers": [
+    {
+     "validator": {
+      "index": 0,
+      "purpose": "withdraw"
+     },
+     "redeemer": "9fd8799f58200f1749fac32ed95711342c82af055a7122d083f283bcb0e94b4f6c42a7a0f582005820b6983e9699b917a301e640c0fb51bd4a4342a71abae09b826410fc8af2cb02f8581c17a996de7fbdd8ecb25955960e995e967dc75dca5045bc3bde6c363e1950f9c2582004d363076b3ed15e9a66280daf9fba908cde86073311e1d3f8616231f31ad465d8799f039fc258200590222ec541a4fdba35e6d2c70b24bf64f3d7dcf4b9af2d87f2746a21adb006c258201f15ac3ef9074c1531a6f094513e493621be5d02dbe9ccb0b5b22e3c7015a77dc258200fb2b2ac32e108b6c5c5c63e8a0d7c58ccae90d5356e03bf9bd34e504a83971fffc2582029aebdb55729920659f2c31253389be58ba0a6404ea8993b408d969adc55862fc258200f18ad335dcc127d73450d2a80ea965a2220933807fcdde25c645eebd13a48c2c258203203a597441f2cda552707ea9732fc29795f5b47bf7ff3deed38bfb8844169e2c2582051d74f359ac7b62dd451c92ff5a179d4f5142509d5647476c33678f43d905bbec2582011a35d391502736ec447bfde998c3f971b699ee0cdb8766fa081d26dacde9996c25820256cf558b237ecf38184f834fafbb9019ef860ead3011425adfde30503146b0fc258206328431ea82daeb03795280aeb87f16b4a290ea24a89f28f0484c02c97ef31c4ff58308f440837aa9f0e479171ab0e44b666ec88d713e1cfa4e38e0ed3b8a07b7241b29abde742f1f1b8d82a4b5b38a11161ce5f5840a3ac76163f42f7cb147e87260a608a632d1e4fbac50a04eec660a9ac0a99872eebc65891da1e979a8fcfb67dd3c0e2b311418b8135c3135aaf6ce3b290689e83582049dd5ff1e414747b0a34893f9779685a0e6089c7427c296526811c329040e660ff58308733efd6cc2260ccd382a1d46d313b020c74d1031bfe11ae0e0a67b16a8c2f01f9d111c6cf8abf92ef11287a628c25b0ffd8799f58200f1749fac32ed95711342c82af055a7122d083f283bcb0e94b4f6c42a7a0f582005820b6983e9699b917a301e640c0fb51bd4a4342a71abae09b826410fc8af2cb02f8581cf03a220f0dcd6885afbd9371e37d6ee9029febec55a1e6651e26434b1950f9c258206a0437e8a7662c7db0fec4d8cf47cde5787eaf08520cb45e50366c8d439ce18ed8799f039fc258200590222ec541a4fdba35e6d2c70b24bf64f3d7dcf4b9af2d87f2746a21adb006c258201f15ac3ef9074c1531a6f094513e493621be5d02dbe9ccb0b5b22e3c7015a77dc258200fb2b2ac32e108b6c5c5c63e8a0d7c58ccae90d5356e03bf9bd34e504a83971fffc2582029aebdb55729920659f2c31253389be58ba0a6404ea8993b408d969adc55862fc258200f18ad335dcc127d73450d2a80ea965a2220933807fcdde25c645eebd13a48c2c258203203a597441f2cda552707ea9732fc29795f5b47bf7ff3deed38bfb8844169e2c2582051d74f359ac7b62dd451c92ff5a179d4f5142509d5647476c33678f43d905bbec2582011a35d391502736ec447bfde998c3f971b699ee0cdb8766fa081d26dacde9996c25820256cf558b237ecf38184f834fafbb9019ef860ead3011425adfde30503146b0fc258206328431ea82daeb03795280aeb87f16b4a290ea24a89f28f0484c02c97ef31c4ff5830a50cc30381f3055a361fa68c8b1eec1e90ac0c1ceeb468d3f98f53228fb368ebf84f61469f14fb17622d46aa8a50ba555f58408d711f7e0c5280d297d51f388ffb5a09d77fb321195ae871cfb18df146a3da75e5df284baa37a22c4837d0d59c2cb8730df84455c9cea93564b60b685b57a8e158207ffa37a900aa21931af1a8e0536f5afc09aae0b65b52e6772173b0f5b4c2402aff583091b74d0de2c136424f9cf5fe68192aadadfc7a57feea36f97458624559b5e2421b12e50a99b39996905d5020d2fd0338ffff",
+     "executionUnits": {
+      "memory": 1500000,
+      "cpu": 6000000000
+     }
+    }
+   ]
+  }
+ ]
+}

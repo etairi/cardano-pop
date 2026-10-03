@@ -1,0 +1,119 @@
+{
+  "survey": {
+    "tx_id": "476a43612486500e27159e89460741e994308a5fb50ec2b2cba46e92ac705f38",
+    "index": 0
+  },
+  "inputs": {
+    "complete": true,
+    "skipped_transactions": [],
+    "metadata_excluded": []
+  },
+  "actions": [
+    {
+      "action_id": {
+        "tx_id": "087c391159ab95ea12af3c42247602b8ed369742905a1e36f1177f31651b82e6",
+        "index": 0
+      },
+      "proposal_epoch": 3,
+      "expiry_epoch": 9,
+      "attached": true,
+      "dreps": [
+        {
+          "drep": {
+            "type": "key",
+            "hash": "51951be818141c329ff6bc6f212189257c521612189a3b26b347e6b5"
+          },
+          "vote": "yes",
+          "tx": "686cd3d4420e5036b52629681f6f79d0e119568d0be63cdb429520d936688e23",
+          "slot": 973,
+          "voting_power_yaci": 295616902,
+          "live_stake_yaci": [
+            295616902,
+            4
+          ],
+          "voting_power_node": 295616902
+        },
+        {
+          "drep": {
+            "type": "key",
+            "hash": "86dc563d6637a190968ad82d470ab01e5fea891d277326077f629756"
+          },
+          "vote": "no",
+          "tx": "607b32891a0df7e57ce6b2b4c616f576cbe2cfe163f6c7b1fbd6160bc0ebcbf6",
+          "slot": 971,
+          "voting_power_yaci": 8995616550,
+          "live_stake_yaci": [
+            8995616550,
+            4
+          ],
+          "voting_power_node": 8995616550
+        }
+      ],
+      "other_votes": {},
+      "totals": {
+        "no": {
+          "dreps": 1,
+          "lovelace": 8995616550
+        },
+        "yes": {
+          "dreps": 1,
+          "lovelace": 295616902
+        }
+      },
+      "power_source": "node: cardano-cli query drep-stake-distribution, epoch 4",
+      "complete": true,
+      "sources_agree": true
+    }
+  ],
+  "anchors": [
+    {
+      "action_id": {
+        "tx_id": "cc2232b450e358989a13da26229815607cc264e8ffcce7e1999f51fae67fe311",
+        "index": 0
+      },
+      "action": "protocolParametersUpdate",
+      "url": "https://devkit.yaci.xyz/plutus-costmodel-update.json",
+      "outcome": "not fetched: cannot attach to this survey (the action expires after epoch 6, the survey's end_epoch is 9)"
+    },
+    {
+      "action_id": {
+        "tx_id": "087c391159ab95ea12af3c42247602b8ed369742905a1e36f1177f31651b82e6",
+        "index": 0
+      },
+      "action": "information",
+      "url": "http://127.0.0.1:41179/info-bfee92ea8787b5d3.jsonld",
+      "outcome": "links this survey (document from the local anchor store, matched by hash)"
+    }
+  ],
+  "sources": {
+    "accepted_deployment": {
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "deployment": "/Users/etairi/dev/research/cardano/deploy/deployment.json",
+      "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+      "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+      "vk": "/Users/etairi/dev/research/cardano/artifacts/keys/attest.vk"
+    },
+    "anchors": "the local anchor store by hash; else http:// only, for actions that can attach (expiry epoch = end_epoch), at most 1 MiB, 5 s, no redirects; file:// never",
+    "chain_sync": {
+      "blocks": 1213,
+      "source": "Ogmios chain-sync from the origin",
+      "tip_epoch": 4,
+      "tip_height": 1212,
+      "tip_slot": 1214,
+      "transactions": 33,
+      "url": "ws://localhost:1337"
+    },
+    "drep_membership": "DRep registration and retirement certificates from chain-sync (complete since the origin)",
+    "gov_action_lifetime": 6,
+    "metadata": {
+      "aux_data_hash_verified": 12,
+      "label17_transactions": 13,
+      "left_out": 0,
+      "source": "Yaci Store /txs/{h}/metadata/cbor",
+      "url": "http://localhost:8080/api/v1"
+    },
+    "validity": "Ogmios spends: inputs = valid, collaterals = phase-2-invalid; any other value skips the transaction",
+    "voting_power": "cardano-cli query drep-stake-distribution --all-dreps (the node, current epoch) for the totals; Yaci Store /governance-state/dreps (all pages) and /governance/live/dreps/{hash}/stake as a cross-check"
+  },
+  "notes": []
+}

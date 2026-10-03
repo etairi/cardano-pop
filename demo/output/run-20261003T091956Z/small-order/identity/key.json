@@ -1,0 +1,44 @@
+{
+ "key": "identity",
+ "ipk": [
+  0,
+  1
+ ],
+ "order": 1,
+ "h_ipk": [
+  41036725780588864939268215414683197519881242848161805363541346147045629134406,
+  5790824095183054475265153185622091445819254540990870545168067225790740324872
+ ],
+ "prf_hint_counter": 0,
+ "seed": "04275e7c19582730f2066a5491d9b4097d53d7eccdc95d9f7709c4855611aa1e#0",
+ "asset_name": "687a52a969a393963cc1d65475cf350683176ec42ad2e97c813593effa42e578",
+ "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+ "admin": "0e99c22bfc9d0b90b752525c1eb58948c7b5afc8829c419a1d7311f5",
+ "lovelace": 1836060,
+ "rules": [
+  {
+   "rule": "datum integers in [0, q)",
+   "holds": true
+  },
+  {
+   "rule": "len(admin) = 28",
+   "holds": true
+  },
+  {
+   "rule": "admin signs",
+   "holds": true
+  },
+  {
+   "rule": "ipk on Jubjub",
+   "holds": true
+  },
+  {
+   "rule": "ipk not of small order",
+   "holds": false
+  },
+  {
+   "rule": "prf_base = H(ipk), from the hint",
+   "holds": true
+  }
+ ]
+}

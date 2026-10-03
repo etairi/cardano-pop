@@ -1,0 +1,18 @@
+
+== Poseidon over BLS12-381 Fr: alpha=5, R_F=8, R_P=57, rate=2, capacity=1 (t=3) ==
+hash of 2 field elements: CRHGadget::evaluate = 240 constraints, PoseidonSpongeVar absorb+squeeze = 240 constraints (1 permutation(s)); native == gadget: true
+hash of 3 field elements: CRHGadget::evaluate = 483 constraints, PoseidonSpongeVar absorb+squeeze = 483 constraints (2 permutation(s)); native == gadget: true
+TwoToOneCRHGadget::compress(a, b) = 240 constraints
+footgun: TwoToOneCRH::compress(a, b) == CRH::evaluate([a, b]): true
+footgun: CRH::evaluate([a]) == CRH::evaluate([a, 0]) (no length padding): true
+
+== Poseidon over BLS12-381 Fr: alpha=5, R_F=8, R_P=57, rate=3, capacity=1 (t=4) ==
+hash of 2 field elements: CRHGadget::evaluate = 261 constraints, PoseidonSpongeVar absorb+squeeze = 261 constraints (1 permutation(s)); native == gadget: true
+hash of 3 field elements: CRHGadget::evaluate = 264 constraints, PoseidonSpongeVar absorb+squeeze = 264 constraints (1 permutation(s)); native == gadget: true
+TwoToOneCRHGadget::compress(a, b) = 261 constraints
+footgun: TwoToOneCRH::compress(a, b) == CRH::evaluate([a, b]): true
+footgun: CRH::evaluate([a]) == CRH::evaluate([a, 0]) (no length padding): true
+footgun: CRH::evaluate([a]) == CRH::evaluate([a, 0, 0]): true
+
+Poseidon nullifier N = Poseidon_rate2(K, ctx), ctx & N public: KeyVar alloc 252 + pack bits->Fp 0 + hash&compare 241 = 493 constraints total
+wrote out/poseidon_t3.json (arkworks constants for t=3, R_F=8, R_P=57 and perm([0,1,2]))

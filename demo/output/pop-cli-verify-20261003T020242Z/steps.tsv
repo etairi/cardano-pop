@@ -1,0 +1,104 @@
+step	expect	exit	seconds	command
+devnet.stop	ok	0	1.8	/Users/etairi/dev/research/cardano/devnet/stop.sh
+devnet.start	ok	0	33.0	/Users/etairi/dev/research/cardano/devnet/start.sh
+setup	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop setup
+setup.check_pk	ok	0	3.6	/Users/etairi/dev/research/cardano/target/release/pop setup --check-pk
+onchain.build	ok	0	0.9	/Users/etairi/dev/research/cardano/target/release/pop onchain build
+wallet.new.funder	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new funder
+wallet.fund.funder	ok	0	1.4	/Users/etairi/dev/research/cardano/target/release/pop wallet fund funder 10000
+deploy	ok	0	4.5	/Users/etairi/dev/research/cardano/target/release/pop deploy --funder funder
+deploy.again	ok	0	0.3	/Users/etairi/dev/research/cardano/target/release/pop deploy --funder funder
+chain.tip	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop chain tip
+wallet.new.griefer	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new griefer
+wallet.fund.griefer	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund griefer 200
+grief.action	ok	0	0.1	/Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway governance action create-info --testnet --governance-action-deposit 100000000 --deposit-return-stake-address stake_test17zw96a8fruuf3kn8gf9utrhqfw9ql3xsnlfw3pjddr0gk0cmfejdn --anchor-url http://127.0.0.1:41180/grief.jsonld --anchor-data-hash adc626aa55b63cc1a359e4832da72025d0659c6b459add20baeed4b6ccf13118 --out-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.action
+grief.build	ok	0	0.6	/Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 880f1ad727f82b5129184dc15be618121ea6399916b119c892c7d1bd22905350#0 --proposal-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.action --change-address addr_test1qqch853tm6dzhpxjge2ar4ggx0xdug6gwdh6wju4pd8vsdrw5sjcfhndt30fmlfa9gmrtqy4rsy9hueyx8zp6crgww9qdqn9z5 --out-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.body
+grief.sign	ok	0	0.1	/Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction sign --tx-body-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.body --signing-key-file /Users/etairi/dev/research/cardano/demo/state/wallets/griefer/payment.skey --out-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.signed
+grief.submit	ok	0	0.1	/Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction submit --testnet-magic 42 --tx-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.signed
+issuer.init	ok	0	0.5	/Users/etairi/dev/research/cardano/target/release/pop issuer init gov-id
+wallet.fund.admin	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund gov-id-admin 100
+issuer.register	ok	0	2.7	/Users/etairi/dev/research/cardano/target/release/pop issuer register gov-id
+issuer.register.again	fail	1	0.0	/Users/etairi/dev/research/cardano/target/release/pop issuer register gov-id
+holder.init.alice	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop holder init alice
+holder.request.alice	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request alice --issuer gov-id --full-name alice --dob 1990-04-12 --citizenship 1 --id NID-001
+issuer.issue.alice	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id.json
+holder.accept.alice	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder accept alice --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid1-20261003T020339Z.json
+holder.init.bob	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop holder init bob
+holder.request.bob	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request bob --issuer gov-id --full-name bob --dob 1985-11-30 --citizenship 1 --id NID-002
+issuer.issue.bob	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/bob/requests/gov-id.json
+holder.accept.bob	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder accept bob --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid2-20261003T020339Z.json
+holder.init.carol	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop holder init carol
+holder.request.carol	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request carol --issuer gov-id --full-name carol --dob 2001-02-28 --citizenship 1 --id NID-003
+issuer.issue.carol	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/carol/requests/gov-id.json
+holder.accept.carol	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder accept carol --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid3-20261003T020340Z.json
+holder.init.dave	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop holder init dave
+holder.request.dave	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request dave --issuer gov-id --full-name dave --dob 1979-07-01 --citizenship 1 --id NID-004
+issuer.issue.dave	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/dave/requests/gov-id.json
+holder.accept.dave	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder accept dave --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid4-20261003T020340Z.json
+holder.init.mallory	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop holder init mallory
+holder.request.mallory	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request mallory --issuer gov-id --full-name mallory --dob 1990-04-12 --citizenship 1 --id NID-001
+issuer.issue.mallory_refused	fail	1	0.0	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/mallory/requests/gov-id.json
+holder.request.alice_renewal	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request alice --issuer gov-id --full-name alice --dob 1990-04-12 --citizenship 1 --id NID-001 --out /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id-renewal.json
+issuer.issue.alice_renewal	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id-renewal.json
+holder.too_young.init	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop holder init erin
+holder.too_young.request	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder request erin --issuer gov-id --full-name erin --dob 2012-01-01 --citizenship 1 --id NID-005
+holder.too_young.issue	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/erin/requests/gov-id.json
+holder.too_young.accept	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop holder accept erin --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid5-20261003T020341Z.json
+wallet.new.owner	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new owner
+wallet.new.proposer	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new proposer
+wallet.new.relayer	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new relayer
+wallet.new.drep1	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new drep1
+wallet.new.drep2	ok	0	0.4	/Users/etairi/dev/research/cardano/target/release/pop wallet new drep2
+wallet.fund.owner	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund owner 100
+wallet.fund.proposer	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund proposer 300
+wallet.fund.relayer	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund relayer 200
+wallet.fund.drep1	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund drep1 5000
+wallet.fund.drep2	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop wallet fund drep2 2000
+drep.register.drep1	ok	0	2.2	/Users/etairi/dev/research/cardano/target/release/pop drep register drep1
+drep.register.drep2	ok	0	2.2	/Users/etairi/dev/research/cardano/target/release/pop drep register drep2
+survey.create	ok	0	2.7	/Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/survey.json
+gov.info_action	ok	0	5.4	/Users/etairi/dev/research/cardano/target/release/pop gov info-action --proposer proposer --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+survey.show	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop survey show 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+survey.create.control	ok	0	2.1	/Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/survey-no-personhood.json --end-epoch 60
+gov.info_action.misaligned_refused	fail	1	0.4	/Users/etairi/dev/research/cardano/target/release/pop gov info-action --proposer proposer --survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0
+vote.prepare.alice	ok	0	7.1	/Users/etairi/dev/research/cardano/target/release/pop vote prepare alice --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes", "1": {"Urgency": 4, "Impact": 5}}
+relay.build.alice	ok	0	1.0	/Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020807Z.json
+vote.cosign.alice	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+relay.submit.alice	ok	0	1.0	/Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/witness-alice.json
+vote.prepare.bob	ok	0	6.8	/Users/etairi/dev/research/cardano/target/release/pop vote prepare bob --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes", "1": [[0, 3], [1, 3]]}
+relay.build.bob	ok	0	1.1	/Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/bob-1790cd68af9b47dc-0-attested-20261003T020816Z.json
+vote.cosign.bob	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote cosign bob --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/body.json
+relay.submit.bob	ok	0	1.7	/Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/witness-bob.json
+vote.prepare.carol	ok	0	7.1	/Users/etairi/dev/research/cardano/target/release/pop vote prepare carol --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "No"}
+relay.build.carol	ok	0	1.0	/Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/carol-1790cd68af9b47dc-0-attested-20261003T020826Z.json
+vote.cosign.carol	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote cosign carol --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/body.json
+relay.submit.carol	ok	0	1.7	/Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/witness-carol.json
+vote.prepare.erin_too_young_refused	fail	1	0.3	/Users/etairi/dev/research/cardano/target/release/pop vote prepare erin --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes"}
+vote.cosign.wrong_holder_refused	fail	1	0.0	/Users/etairi/dev/research/cardano/target/release/pop vote cosign carol --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+vote.prepare.control_refused	fail	1	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote prepare bob --survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0 --issuer gov-id --answers {"0": 0}
+drep.vote.drep1	ok	0	2.4	/Users/etairi/dev/research/cardano/target/release/pop drep vote drep1 --action af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0 --vote yes --survey-response {"survey": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0", "answers": {"0": "Yes"}}
+drep.vote.drep2	ok	0	1.6	/Users/etairi/dev/research/cardano/target/release/pop drep vote drep2 --action af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0 --vote no --survey-response {"survey": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0", "answers": {"0": "No"}}
+vote.change.alice	ok	0	0.2	/Users/etairi/dev/research/cardano/target/release/pop vote change alice --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --answers {"0": "No"}
+relay.build.alice_change	ok	0	0.7	/Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-change-20261003T020834Z.json
+vote.cosign.alice_change	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/body.json
+relay.submit.alice_change	ok	0	1.1	/Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/witness-alice.json
+vote.cosign.stale_package_refused	fail	1	0.0	/Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+vote.prepare.alice	ok	0	7.1	/Users/etairi/dev/research/cardano/target/release/pop vote prepare alice --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes"} --new-key
+relay.build.alice	ok	0	1.0	/Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020843Z.json
+vote.cosign.alice	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/body.json
+relay.submit.alice	ok	0	1.1	/Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/witness-alice.json
+tally	ok	0	1.2	/Users/etairi/dev/research/cardano/target/release/pop tally --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+tally.offline	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop tally --offline /Users/etairi/dev/research/cardano/demo/state/reports/1790cd68af9b47dc-0
+tally.control	ok	0	1.2	/Users/etairi/dev/research/cardano/target/release/pop tally --survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0
+wallet.show	ok	0	1.6	/Users/etairi/dev/research/cardano/target/release/pop wallet show
+status	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop status
+survey.create.s2	ok	0	1.9	/Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/survey.json --end-epoch 40
+vote.prepare.dave	ok	0	6.0	/Users/etairi/dev/research/cardano/target/release/pop vote prepare dave --survey b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0 --issuer gov-id --answers {"0": "Abstain"}
+relay.build.dave	ok	0	1.0	/Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/dave-b7724220288daaa9-0-attested-20261003T024256Z.json
+vote.cosign.dave	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop vote cosign dave --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/body.json
+relay.submit.dave	ok	0	1.0	/Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/witness-dave.json
+tally.s2	ok	0	1.3	/Users/etairi/dev/research/cardano/target/release/pop tally --survey b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0
+tally.s.final	ok	0	1.1	/Users/etairi/dev/research/cardano/target/release/pop tally --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+tally.s.offline	ok	0	0.0	/Users/etairi/dev/research/cardano/target/release/pop tally --offline /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/report-s
+status.final	ok	0	0.1	/Users/etairi/dev/research/cardano/target/release/pop status
+devnet.stop.final	ok	0	1.9	/Users/etairi/dev/research/cardano/devnet/stop.sh

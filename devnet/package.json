@@ -1,0 +1,10 @@
+{
+  "name": "pop-devnet",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Pinned Yaci DevKit (npm, non-Docker) for the personhood-gated CIP-179 PoC devnet. Use install.sh/start.sh, not npx.",
+  "dependencies": {
+    "@bloxbean/yaci-devkit": "0.12.0-beta5"
+  }
+}

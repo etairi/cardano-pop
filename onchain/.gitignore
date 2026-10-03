@@ -1,0 +1,10 @@
+# Aiken compilation artifacts
+artifacts/
+# Aiken's project working directory
+build/
+# Aiken's default documentation export
+docs/
+# Applied blueprints and converted scripts (README "Applying parameters")
+applied/
+# Python bytecode
+__pycache__/

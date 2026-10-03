@@ -1,0 +1,2 @@
+trapdoor (alpha, beta, gamma, delta, g1, g2) recomputed from the public seed: true
+forged proof for nullifier = 1, statement = 1234 verifies: true

@@ -1,0 +1,538 @@
+{
+  "seed": 4178701513,
+  "summary": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0,
+    "kind": {
+      "unit": 52,
+      "property": 0
+    }
+  },
+  "modules": [
+    {
+      "name": "blsprobe/bls.test",
+      "summary": {
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "kind": {
+          "unit": 38,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "bilinearity_a_p_q",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3453,
+            "cpu": 1204800942
+          }
+        },
+        {
+          "title": "bilinearity_detects_wrong_scalar",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4054,
+            "cpu": 1204972991
+          }
+        },
+        {
+          "title": "bilinearity_ab",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3871,
+            "cpu": 1281333420
+          }
+        },
+        {
+          "title": "bilinearity_stdlib_api",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3453,
+            "cpu": 1204800942
+          }
+        },
+        {
+          "title": "stdlib_neg_and_mul",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4941,
+            "cpu": 1483110051
+          }
+        },
+        {
+          "title": "g1_scalar_mul_matches_arkworks",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1443,
+            "cpu": 132434583
+          }
+        },
+        {
+          "title": "g2_scalar_mul_matches_arkworks",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1485,
+            "cpu": 236491656
+          }
+        },
+        {
+          "title": "generator_constants_match",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2675,
+            "cpu": 134190200
+          }
+        },
+        {
+          "title": "scalar_mul_reduces_mod_r",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3993,
+            "cpu": 360390199
+          }
+        },
+        {
+          "title": "public_inputs_le_bytes_decode",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 19445,
+            "cpu": 13144165
+          }
+        },
+        {
+          "title": "groth16_vk_x_matches_arkworks",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 39395,
+            "cpu": 717867493
+          }
+        },
+        {
+          "title": "groth16_vk_x_msm_matches_arkworks",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 92410,
+            "cpu": 1072551865
+          }
+        },
+        {
+          "title": "groth16_verify_scalar_mul",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 56459,
+            "cpu": 2532545132
+          }
+        },
+        {
+          "title": "groth16_verify_msm",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 109474,
+            "cpu": 2887229504
+          }
+        },
+        {
+          "title": "groth16_rejects_wrong_public_input",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 59025,
+            "cpu": 2533380867
+          }
+        },
+        {
+          "title": "groth16_rejects_swapped_a_c",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 63072,
+            "cpu": 2534830597
+          }
+        },
+        {
+          "title": "groth16_input_plus_r_rejected_by_range_check",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 1563,
+            "cpu": 819139462
+          }
+        },
+        {
+          "title": "groth16_input_plus_r_passes_without_range_check",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 28132,
+            "cpu": 374995447
+          }
+        },
+        {
+          "title": "groth16_msm_length_mismatch_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 42680,
+            "cpu": 777485350
+          }
+        },
+        {
+          "title": "cost_00_true",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 200,
+            "cpu": 16100
+          }
+        },
+        {
+          "title": "cost_g1_uncompress_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1119,
+            "cpu": 53550230
+          }
+        },
+        {
+          "title": "cost_g1_uncompress_2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1037,
+            "cpu": 106482352
+          }
+        },
+        {
+          "title": "cost_g2_uncompress_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1137,
+            "cpu": 75759594
+          }
+        },
+        {
+          "title": "cost_g2_uncompress_2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1073,
+            "cpu": 150442066
+          }
+        },
+        {
+          "title": "cost_g1_scale_255bit",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1537,
+            "cpu": 130082708
+          }
+        },
+        {
+          "title": "cost_g1_scale_64bit",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1537,
+            "cpu": 130056104
+          }
+        },
+        {
+          "title": "cost_g1_add",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1837,
+            "cpu": 54624565
+          }
+        },
+        {
+          "title": "cost_g1_neg",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1337,
+            "cpu": 53850159
+          }
+        },
+        {
+          "title": "cost_miller_loop_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1827,
+            "cpu": 715758681
+          }
+        },
+        {
+          "title": "cost_miller_loop_2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2599,
+            "cpu": 969876954
+          }
+        },
+        {
+          "title": "cost_mul_ml_result",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2599,
+            "cpu": 718044719
+          }
+        },
+        {
+          "title": "cost_blake2b_256_64b_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 805,
+            "cpu": 409308
+          }
+        },
+        {
+          "title": "cost_blake2b_256_64b_2",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1009,
+            "cpu": 709461
+          }
+        },
+        {
+          "title": "cost_bytearray_to_integer_32b_0",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1015,
+            "cpu": 486686
+          }
+        },
+        {
+          "title": "cost_bytearray_to_integer_32b_1",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1209,
+            "cpu": 1682809
+          }
+        },
+        {
+          "title": "cost_pairing_check_4ml",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 5249,
+            "cpu": 1865529358
+          }
+        },
+        {
+          "title": "cost_vk_x_5_inputs_scalar_mul",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 39407,
+            "cpu": 768447740
+          }
+        },
+        {
+          "title": "cost_vk_x_5_inputs_msm",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 92422,
+            "cpu": 1123132112
+          }
+        }
+      ]
+    },
+    {
+      "name": "blsprobe/cbor.test",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "kind": {
+          "unit": 2,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "python_cbor_encoder_matches_serialise_data_vk",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 200,
+            "cpu": 16100
+          }
+        },
+        {
+          "title": "python_cbor_encoder_matches_serialise_data_bigint",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 1001,
+            "cpu": 220149
+          }
+        }
+      ]
+    },
+    {
+      "name": "blsprobe/softcast.test",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "kind": {
+          "unit": 2,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "softcast_data_to_custom_type",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 21563,
+            "cpu": 5942823
+          }
+        },
+        {
+          "title": "softcast_rejects_other_shape",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 4032,
+            "cpu": 718475
+          }
+        }
+      ]
+    },
+    {
+      "name": "pop_vote",
+      "summary": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "kind": {
+          "unit": 10,
+          "property": 0
+        }
+      },
+      "tests": [
+        {
+          "title": "vote_valid_proof",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 163213,
+            "cpu": 2567780045
+          }
+        },
+        {
+          "title": "vote_other_payload_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 163213,
+            "cpu": 2567729909
+          }
+        },
+        {
+          "title": "vote_other_nullifier_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 163213,
+            "cpu": 2567780045
+          }
+        },
+        {
+          "title": "vote_nullifier_plus_r_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 129016,
+            "cpu": 1119497267
+          }
+        },
+        {
+          "title": "vote_after_deadline_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 86150,
+            "cpu": 28232587
+          }
+        },
+        {
+          "title": "vote_unbounded_validity_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 86852,
+            "cpu": 29845208
+          }
+        },
+        {
+          "title": "vote_without_registry_rejected",
+          "status": "pass",
+          "on_failure": "succeed_eventually",
+          "execution_units": {
+            "mem": 43634,
+            "cpu": 14385229
+          }
+        },
+        {
+          "title": "publish_register_ok",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 2066,
+            "cpu": 598965
+          }
+        },
+        {
+          "title": "publish_unregister_rejected",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 3167,
+            "cpu": 851014
+          }
+        },
+        {
+          "title": "spend_requires_withdrawal",
+          "status": "pass",
+          "on_failure": "fail_immediately",
+          "execution_units": {
+            "mem": 72804,
+            "cpu": 27994761
+          }
+        }
+      ]
+    }
+  ]
+}

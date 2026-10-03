@@ -1,0 +1,49 @@
+[package]
+name = "pop-core"
+version = "0.1.0"
+edition = "2021"
+description = "Proof-of-personhood attestations for CIP-179 surveys on Cardano, built on zkbk (fp-snark)"
+license = "Apache-2.0"
+repository = "https://github.com/etairi/cardano-pop"
+publish = false
+
+[lib]
+name = "pop_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen-vectors"
+path = "src/bin/gen_vectors.rs"
+
+[dependencies]
+# zkbk fork (read-only), branch bls12-381-credentials: credential encoding, Schnorr/Jubjub,
+# Pedersen-hash Merkle tree, DDH PRF. Default features = multi-threaded arkworks.
+fp-snark = { path = "../../../zkbk/fp-snark" }
+
+# arkworks 0.5, the versions fp-snark uses
+ark-ff = { version = "0.5.0", default-features = false }
+ark-ec = { version = "0.5.0", default-features = false }
+ark-std = { version = "0.5.0", default-features = false, features = ["getrandom"] }
+ark-serialize = { version = "0.5.0", default-features = true }
+ark-relations = { version = "0.5.0", default-features = false }
+ark-r1cs-std = { version = "0.5.0", default-features = false }
+ark-snark = { version = "0.5.0", default-features = false }
+ark-poly = { version = "0.5.0", default-features = false }
+ark-groth16 = { version = "0.5.0", default-features = false, features = ["r1cs", "std", "parallel"] }
+ark-bls12-381 = { version = "0.5.0", default-features = false, features = ["curve"] }
+ark-ed-on-bls12-381 = { version = "0.5.0", default-features = false, features = ["r1cs"] }
+
+rand = "0.8"
+rand_chacha = "0.3"
+rayon = "1"
+
+# BLAKE2b-256 / BLAKE2b-512 (SPEC §2). fp-snark itself uses blake2 0.9 for Blake2s/Blake2b-512.
+blake2 = "0.10"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+thiserror = "2"
+anyhow = "1"

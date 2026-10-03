@@ -1,0 +1,5 @@
+{
+ "type": "PlutusScriptV3",
+ "description": "(program 1.1.0 [(lam _ (lam ctx (con unit ()))) (con integer 3)]): always succeeds",
+ "cborHex": "4a49010100322499200601"
+}

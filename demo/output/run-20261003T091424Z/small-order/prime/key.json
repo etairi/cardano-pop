@@ -1,0 +1,44 @@
+{
+ "key": "prime",
+ "ipk": [
+  26001975187019340419249799018464902039668219386178085938812779437071422240129,
+  26013227221353167176688795766086717613754506755347723489663756734772785502002
+ ],
+ "order": "ell",
+ "h_ipk": [
+  47399529679856411357923705795563762025306870688618976137627335140766087894425,
+  37217472244906576963837826502834201302147213354010563976731996597900045580479
+ ],
+ "prf_hint_counter": 2,
+ "seed": "7f633a3493aac8f66e26004e5ce0d52b471057c53e73601407b0b95f2f2a5800#0",
+ "asset_name": "9fb5734ad9e98c403b4ecaf12759bfb8ef594fb909a74b0b95d08de2689c3aa4",
+ "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+ "admin": "2faf8cc5c208c5d7fae1fd46ade16921608f1e0db0f825a2659b1226",
+ "lovelace": 2129140,
+ "rules": [
+  {
+   "rule": "datum integers in [0, q)",
+   "holds": true
+  },
+  {
+   "rule": "len(admin) = 28",
+   "holds": true
+  },
+  {
+   "rule": "admin signs",
+   "holds": true
+  },
+  {
+   "rule": "ipk on Jubjub",
+   "holds": true
+  },
+  {
+   "rule": "ipk not of small order",
+   "holds": true
+  },
+  {
+   "rule": "prf_base = H(ipk), from the hint",
+   "holds": true
+  }
+ ]
+}

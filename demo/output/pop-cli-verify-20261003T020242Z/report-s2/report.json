@@ -1,0 +1,400 @@
+{
+  "report_version": 2,
+  "cip179_spec_version": 5,
+  "survey": {
+    "tx_id": "b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3",
+    "index": 0
+  },
+  "label": "Yaci DevKit devnet, network magic 42, system start 2026-10-03T01:47:48Z, tip block 3309 (slot 3311)",
+  "generated_at": "2026-10-03T02:43:00Z",
+  "current_epoch": 11,
+  "status": "provisional",
+  "status_detail": null,
+  "definition": {
+    "title": "Treasury withdrawal for the Ekklesia tooling",
+    "description": "One-person-one-vote signal on the linked Info action. Persons answer as Keyholders with a personhood attestation; DReps answer as DReps.",
+    "owner": {
+      "type": "key",
+      "hash": "caa1ed1904d77275ac4eb41ac28a0750793034b92543abcc14055e91"
+    },
+    "end_epoch": 40,
+    "eligible_roles": [
+      "drep",
+      "keyholder"
+    ],
+    "submission_mode": {
+      "mode": "public"
+    },
+    "content_anchor": null,
+    "questions": [
+      {
+        "index": 0,
+        "kind": "single-choice",
+        "prompt": "Do you support the proposal?",
+        "required": true,
+        "options": [
+          "Yes",
+          "No",
+          "Abstain"
+        ],
+        "option_count": 3,
+        "constraints": "choose 1 of 3"
+      },
+      {
+        "index": 1,
+        "kind": "rating",
+        "prompt": "Rate the proposal",
+        "required": false,
+        "options": [
+          "Urgency",
+          "Impact"
+        ],
+        "option_count": 2,
+        "constraints": "rate options on [1, 5]"
+      }
+    ],
+    "personhood_policy": {
+      "script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "issuers": [
+        {
+          "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+          "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414"
+        }
+      ],
+      "sybil_model": 0
+    },
+    "personhood_policy_error": null
+  },
+  "definition_tx": {
+    "tx_hash": "b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3",
+    "slot": 1430,
+    "block_height": 1428,
+    "tx_index": 0,
+    "epoch": 4
+  },
+  "definition_problems": [],
+  "snapshot_epoch": 11,
+  "cancellation": {
+    "effective": null,
+    "claims": []
+  },
+  "linkage": [],
+  "roles": [
+    {
+      "role": "drep",
+      "counted": 0,
+      "sealed": false,
+      "questions": [
+        {
+          "index": 0,
+          "kind": "single-choice",
+          "prompt": "Do you support the proposal?",
+          "answered": 0,
+          "abstained": 0,
+          "result": {
+            "type": "single_choice",
+            "options": [
+              {
+                "index": 0,
+                "label": "Yes",
+                "count": 0
+              },
+              {
+                "index": 1,
+                "label": "No",
+                "count": 0
+              },
+              {
+                "index": 2,
+                "label": "Abstain",
+                "count": 0
+              }
+            ],
+            "sparse": false
+          }
+        },
+        {
+          "index": 1,
+          "kind": "rating",
+          "prompt": "Rate the proposal",
+          "answered": 0,
+          "abstained": 0,
+          "result": {
+            "type": "rating",
+            "options": [
+              {
+                "index": 0,
+                "label": "Urgency",
+                "raters": 0,
+                "sum": "0",
+                "mean": null
+              },
+              {
+                "index": 1,
+                "label": "Impact",
+                "raters": 0,
+                "sum": "0",
+                "mean": null
+              }
+            ],
+            "sparse": false
+          }
+        }
+      ]
+    },
+    {
+      "role": "keyholder",
+      "counted": 1,
+      "sealed": false,
+      "questions": [
+        {
+          "index": 0,
+          "kind": "single-choice",
+          "prompt": "Do you support the proposal?",
+          "answered": 1,
+          "abstained": 0,
+          "result": {
+            "type": "single_choice",
+            "options": [
+              {
+                "index": 0,
+                "label": "Yes",
+                "count": 0
+              },
+              {
+                "index": 1,
+                "label": "No",
+                "count": 0
+              },
+              {
+                "index": 2,
+                "label": "Abstain",
+                "count": 1
+              }
+            ],
+            "sparse": false
+          }
+        },
+        {
+          "index": 1,
+          "kind": "rating",
+          "prompt": "Rate the proposal",
+          "answered": 0,
+          "abstained": 1,
+          "result": {
+            "type": "rating",
+            "options": [
+              {
+                "index": 0,
+                "label": "Urgency",
+                "raters": 0,
+                "sum": "0",
+                "mean": null
+              },
+              {
+                "index": 1,
+                "label": "Impact",
+                "raters": 0,
+                "sum": "0",
+                "mean": null
+              }
+            ],
+            "sparse": false
+          }
+        }
+      ]
+    }
+  ],
+  "personhood": {
+    "status": "applied",
+    "reason": null,
+    "status_detail": "SPEC §8 eligibility rule, downstream of CIP-179: at most one counted Keyholder response per attested key and one key per nullifier. A nullifier stands for one PRF key; under sybil_model 0 the accepted issuers jointly certify at most one PRF key per person (renewals re-certify the same P_U), so it stands for one person. Not a result produced or sanctioned by CIP-179.",
+    "accepted_deployment": {
+      "verifier_script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07"
+    },
+    "policy": {
+      "script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "issuers": [
+        {
+          "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+          "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414"
+        }
+      ],
+      "sybil_model": 0
+    },
+    "attestations_seen": 1,
+    "attestations_accepted": 1,
+    "persons": 1,
+    "eligible_keys": [
+      {
+        "voter_kh": "529f01bb6f09dab0f2ac8a87310ecf7614e78348e46ac9aa99ec27f2",
+        "nullifiers": [
+          "6d4245eecd7fdd17e7cae053040c2f3820ae2046ba9cb26b323d2edd47b2226e"
+        ],
+        "issuer": {
+          "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+          "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414"
+        },
+        "counted_response": {
+          "tx_hash": "93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26",
+          "response_index": 0
+        }
+      }
+    ],
+    "counted_responses": 1,
+    "per_issuer": [
+      {
+        "issuer": {
+          "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+          "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414"
+        },
+        "authorization": "authorized",
+        "ipk_x": "24eae703da31c5a9669b50119c19e137b96ff1fd92be7e783ecafe618eb87e14",
+        "attestations": 1,
+        "persons": 1,
+        "eligible_keys": 1,
+        "counted_responses": 1
+      }
+    ],
+    "sealed": false,
+    "questions": [
+      {
+        "index": 0,
+        "kind": "single-choice",
+        "prompt": "Do you support the proposal?",
+        "answered": 1,
+        "abstained": 0,
+        "result": {
+          "type": "single_choice",
+          "options": [
+            {
+              "index": 0,
+              "label": "Yes",
+              "count": 0
+            },
+            {
+              "index": 1,
+              "label": "No",
+              "count": 0
+            },
+            {
+              "index": 2,
+              "label": "Abstain",
+              "count": 1
+            }
+          ],
+          "sparse": false
+        }
+      },
+      {
+        "index": 1,
+        "kind": "rating",
+        "prompt": "Rate the proposal",
+        "answered": 0,
+        "abstained": 1,
+        "result": {
+          "type": "rating",
+          "options": [
+            {
+              "index": 0,
+              "label": "Urgency",
+              "raters": 0,
+              "sum": "0",
+              "mean": null
+            },
+            {
+              "index": 1,
+              "label": "Impact",
+              "raters": 0,
+              "sum": "0",
+              "mean": null
+            }
+          ],
+          "sparse": false
+        }
+      }
+    ],
+    "attestation_audit": [
+      {
+        "tx": {
+          "tx_hash": "93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26",
+          "slot": 3311,
+          "block_height": 3309,
+          "tx_index": 0,
+          "epoch": 11
+        },
+        "entry_index": 0,
+        "nullifier": "6d4245eecd7fdd17e7cae053040c2f3820ae2046ba9cb26b323d2edd47b2226e",
+        "voter_kh": "529f01bb6f09dab0f2ac8a87310ecf7614e78348e46ac9aa99ec27f2",
+        "issuer": {
+          "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+          "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414"
+        },
+        "verifier_script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+        "today": 20729,
+        "status": {
+          "status": "binding"
+        }
+      }
+    ]
+  },
+  "exclusion_summary": {},
+  "excluded": [],
+  "audit": [
+    {
+      "id": {
+        "tx_hash": "93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26",
+        "response_index": 0
+      },
+      "slot": 3311,
+      "tx_index": 0,
+      "epoch": 11,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "529f01bb6f09dab0f2ac8a87310ecf7614e78348e46ac9aa99ec27f2"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "counted",
+        "nullifiers": [
+          "6d4245eecd7fdd17e7cae053040c2f3820ae2046ba9cb26b323d2edd47b2226e"
+        ],
+        "issuer": {
+          "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+          "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414"
+        }
+      }
+    }
+  ],
+  "ignored_transactions": [],
+  "notes": [
+    "Provisional: the current epoch 11 is not past end_epoch 40; responses may still arrive and roles were re-verified at epoch 11."
+  ],
+  "rules": [
+    "payload: label-17 metadata of transactions with is_valid = true only; a batched payload is decoded item by item, each item keeping its on-chain position as survey_index / response_index (CIP-179 'Multiple responses MAY be batched ... each is validated independently'); label-17 data nested deeper than this implementation's limit (512 levels; not a CIP-179 rule) is listed as ignored, never counted",
+    "definition: decodes, passes semantic validation (spec_version 5, non-empty eligible_roles, at least one question, in-bounds constraints), its transaction proves the owner credential by mechanism A, and end_epoch > the defining transaction's epoch (README 'Survey Definition', 'Epoch Semantics')",
+    "cancellation: takes effect iff the cancelling transaction proves the owner credential by mechanism A, comes after the definition in chain order (slot, tx_index), since each cancellation 'MUST resolve to a previously published survey definition', and its epoch <= end_epoch; a cancelled survey is not tallied (README 'Survey Cancellation')",
+    "linkage: a governance action supplied by the ledger view is attached iff its expiry epoch (proposal epoch + govActionLifetime) equals end_epoch (README 'Governance Action Linkage')",
+    "window: a response counts only if its transaction is in the definition's block or a later one (slot >= definition slot), an interpretation shared with the reference implementation (Tessera cip-179 'window'); v5 itself only forbids a response naming its own transaction. Cancellations follow the stricter chain-order rule above, and so do personhood attestations (below)",
+    "status: Final once the current epoch is past end_epoch (end_epoch is inclusive), Provisional before; the current epoch is taken to be at least the epoch of the latest input transaction",
+    "response: survey_ref resolves and is not the response's own transaction; epoch <= end_epoch; passes answer validation (eligible role, matching spec_version and submission mode, unique question indices, matching tags, per-type constraints, required questions answered)",
+    "credential: mechanism B (a voting_procedures entry by the same credential, on an attached linked action, with the voter-tag role equal to the claimed role) or mechanism A (key hash in required_signers, or a witnessed / resolved native script satisfied by required_signers); a non-binding vote never invalidates",
+    "role: DRep, SPO, CC and Stakeholder membership is validated against the ledger view at the response epoch and at the snapshot epoch (end_epoch once closed; the current epoch while open); unknown membership is not validated; Keyholder needs no ledger state",
+    "dedup: among valid responses, the latest per (survey_ref, role, credential) in chain order (slot, tx_index, response_index) is counted",
+    "encoding: record map keys that are not unsigned integers, or not in ascending order, are reported as warnings and never invalidate (README 'Encoding Conventions')",
+    "personhood deployment (SPEC §8, downstream of CIP-179): key 9 is applied only if it is well formed, Keyholder is eligible, sybil_model is 0, and it names the accepted deployment configured for this tally: script_hash = the accepted verifier (pop_attest applied to (R, VK)), circuit_id = circuit_id(VK), and every issuer_ref has registry policy id R, where the operator derives the three hashes from a trusted verifying key VK, the published pop_attest template and the hash R of the published issuer_registry. Otherwise, and whenever no deployment is configured (fail closed), personhood is not applicable and no personhood tally is shown; the CIP-179 tally is unaffected",
+    "personhood attestations (SPEC §8.2): an attestation is a pop_attest withdraw-redeemer entry of a valid transaction that comes after the survey definition in chain order (slot, tx_index), names the survey, the accepted verifier and a listed issuer entry, and is in an epoch <= end_epoch; it may come before or after the response. The entry need not exist at tally time: attestations made under an entry that was closed later keep counting (a closed entry's NFT is burned, so it cannot back new ones)",
+    "personhood binding (SPEC §8.3-8.4): for each nullifier the latest attestation in chain order (slot, tx_index, entry_index) binds its voter key; a counted Keyholder response [0, kh] counts in the personhood tally iff kh is bound, so each nullifier contributes at most one counted response",
+    "sybil_model 0 (SPEC §3.1, §7): the accepted issuers jointly certify at most one PRF key per person, and renewals re-certify the same P_U (so the same K and the same nullifiers); under it a nullifier stands for one person. Issuer mis-issuance, and a person holding credentials with different PRF keys from two accepted issuers, are outside the model",
+    "issuer entries (SPEC §8.5): for each listed registry entry the report shows whether its datum's info carries a valid authorization signature by its issuer key, as checked by the data source (authorized, unauthorized or unknown). An unauthorized or unknown entry still counts, because the registry enforces prf_base = H(ipk) at registration, but carries a warning: survey creators SHOULD list only authorized entries. An entry whose ipk_x is 0 (the identity key, under which anyone can forge issuer signatures) is flagged as well; it counts all the same"
+  ]
+}

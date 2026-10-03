@@ -1,0 +1,58 @@
+{
+  "memberships": [
+    {
+      "role": "drep",
+      "credential": {
+        "type": "key",
+        "hash": "1bd3f6b2c6b0d0b75ff2d3a1f8ab94a4e0580205e21f3793fda59938"
+      },
+      "from_epoch": 3,
+      "until_epoch": null
+    },
+    {
+      "role": "drep",
+      "credential": {
+        "type": "key",
+        "hash": "a0f1aa7dca95017c11e7e373aebcf0c4568cf47ec12b94f8eb5bba8b"
+      },
+      "from_epoch": 0,
+      "until_epoch": null
+    },
+    {
+      "role": "drep",
+      "credential": {
+        "type": "key",
+        "hash": "aea7610681bb0133a4dfa7509d51b643572d44ca3dfeb0cb60724e74"
+      },
+      "from_epoch": 3,
+      "until_epoch": null
+    }
+  ],
+  "complete_roles": [
+    "drep"
+  ],
+  "links": [
+    [
+      {
+        "tx_id": "d1f036be32f6d55f114f7a07c7890406eabcc97d7030ab94fa59b2d495a380a5",
+        "index": 0
+      },
+      {
+        "action_id": {
+          "tx_id": "559e2b37b0c2d77f36cd5d28294d50fa1caef05fc79e70b5b2e0b1895be7f477",
+          "index": 0
+        },
+        "expiry_epoch": 9
+      }
+    ]
+  ],
+  "native_scripts": [],
+  "issuer_entries": [
+    {
+      "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+      "asset_name": "0fee74641f8dbef6214e9a7e4b0a5d9ffb3e049676330a2e86bc023d49ee7c5c",
+      "authorized": true,
+      "ipk_x": "538a57baa6faadf60ace6499ecab3990e60e915ad18d0eb805a3ec273f95d404"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+aiken v1.1.24+bacbeb3
+OK  [real] pop_attest withdraw, 1 attestation, H(ctx) counter 2                         cpu=    3067433913 mem=   433889  
+OK  [real] pop_attest withdraw, 2 attestations (the same one repeated), H(ctx) counter 2 cpu=    5114822390 mem=   822115  
+OK  [real] pop_attest withdraw, 3 attestations (the same one repeated), H(ctx) counter 2 cpu=    7162210867 mem=  1210341  
+OK  [real] pop_attest withdraw, 4 attestations (the same one repeated), H(ctx) counter 2 cpu=    9209599344 mem=  1598567  
+OK  [real] pop_attest withdraw, 5 attestations (over the CPU budget; must fail)         cpu=   10041015210 mem=  1958286  error: Error ----- execution went over budget Mem 14541714 CPU -41015210 Costs ----- cpu: 10041015
+OK  [real] pop_attest withdraw, today + 1, tx valid on that day (must fail: pairing)    cpu=    3065987256 mem=   426125  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3065987256 memory: 
+OK  [real] pop_attest withdraw, another voter, who signs (must fail: pairing)           cpu=    3065987256 mem=   426125  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3065987256 memory: 
+OK  [real] pop_attest withdraw, nullifier + q (must fail: range check)                  cpu=    1425218826 mem=   108641  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1425218826 memory: 
+OK  [real] pop_attest withdraw, proof A and C swapped (must fail: pairing)              cpu=    3065987256 mem=   426125  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3065987256 memory: 
+OK  [real] pop_attest withdraw, 4th of 4 entries with A and C swapped (must fail)       cpu=    9209000687 mem=  1596103  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 9209000687 memory: 
+OK  [real] pop_attest withdraw, voter not signing (must fail)                           cpu=    1431431125 mem=   129797  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1431431125 memory: 
+OK  [sim ] pop_attest withdraw, 1 attestation, H(ctx) counter 0                         cpu=    3048335609 mem=   394349  
+OK  [sim ] pop_attest withdraw, 1 attestation, H(ctx) counter 1                         cpu=    3057890830 mem=   414119  
+OK  [sim ] pop_attest withdraw, 1 attestation, H(ctx) counter 2                         cpu=    3067602100 mem=   434390  
+OK  [sim ] pop_attest withdraw, 1 attestation, H(ctx) counter 3                         cpu=    3077157321 mem=   454160  
+OK  [sim ] pop_attest withdraw, 2 attestations (counters 0, 1)                          cpu=    5087084056 mem=   765935  
+OK  [sim ] pop_attest withdraw, 3 attestations (counters 0, 1, 3)                       cpu=    7146002047 mem=  1180692  
+OK  [sim ] pop_attest withdraw, 4 attestations (counters 0, 1, 3, 2)                    cpu=    9196267870 mem=  1578809  
+OK  [sim ] pop_attest withdraw, 5 attestations (over the CPU budget; must fail)         cpu=   10012766591 mem=  1917578  error: Error ----- execution went over budget Mem 14582422 CPU -12766591 Costs ----- cpu: 10012766
+OK  [sim ] pop_attest withdraw, non-zero amount (2 ADA)                                 cpu=    3048335609 mem=   394349  
+OK  [sim ] pop_attest withdraw, attack -H(ctx), nullifier q - n (must fail)             cpu=    1483833979 mem=   257762  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1483833979 memory: 
+OK  [sim ] pop_attest withdraw, attack: skip a valid h2c counter (must fail)            cpu=    1483371703 mem=   257693  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1483371703 memory: 
+OK  [sim ] pop_attest withdraw, registry datum prf_base_x + q (must fail)               cpu=    1458390042 mem=   214580  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1458390042 memory: 
+OK  [sim ] pop_attest withdraw, wrong nullifier (must fail)                             cpu=    3046664952 mem=   385185  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 3046664952 memory: 
+OK  [sim ] pop_attest withdraw, nullifier + q (must fail)                               cpu=    1424581724 mem=   108385  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1424581724 memory: 
+OK  [sim ] pop_attest withdraw, voter not signing (must fail)                           cpu=    1430794023 mem=   129541  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1430794023 memory: 
+OK  [sim ] pop_attest withdraw, validity past the day (must fail)                       cpu=    1439221761 mem=   151317  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1439221761 memory: 
+OK  [sim ] pop_attest withdraw, no TTL (must fail)                                      cpu=    1434359439 mem=   130736  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1434359439 memory: 
+OK  [sim ] pop_attest publish RegStaking (deposit Nothing)                              cpu=       3905896 mem=    14151  
+OK  [sim ] pop_attest publish RegStaking (deposit Just 2 ADA)                           cpu=       3905896 mem=    14151  
+OK  [sim ] pop_attest publish UnRegStaking (must fail)                                  cpu=       1745896 mem=      651  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1745896 memory: 651
+OK  [sim ] pop_attest publish DelegStaking to abstain (must fail)                       cpu=       1745896 mem=      651  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 1745896 memory: 651
+OK  [sim ] pop_attest spend (must fail)                                                 cpu=        939695 mem=      392  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 939695 memory: 392
+OK  [-   ] issuer_registry mint Register, pop-core vector (H(ipk) counter 2)            cpu=     140314555 mem=   365697  
+OK  [-   ] issuer_registry mint Register, pop-core copycat prf_base = -H(ipk) (must fail) cpu=     139066555 mem=   357897  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 139066555 memory:
+OK  [-   ] issuer_registry mint Register, fixture issuer (H(ipk) counter 0)             cpu=     121434526 mem=   327862  
+OK  [-   ] issuer_registry mint Register, no admin signature (must fail)                cpu=      59052090 mem=   169807  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 59052090 memory: 16
+OK  [-   ] issuer_registry mint Register, reference script on the output (must fail)    cpu=      43699773 mem=   126665  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 43699773 memory: 12
+OK  [-   ] issuer_registry mint Register, prf_base = -H(ipk), honest hint (must fail)   cpu=     119690526 mem=   316962  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 119690526 memory: 3
+OK  [-   ] issuer_registry mint Register, prf_base = [2]H(ipk) (must fail)              cpu=     119690526 mem=   316962  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 119690526 memory: 3
+OK  [-   ] issuer_registry mint Register, hint skipping a valid counter (must fail)     cpu=      91742298 mem=   253247  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 91742298 memory: 25
+OK  [-   ] issuer_registry mint Register, ipk off the curve (must fail)                 cpu=      64659991 mem=   190230  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 64659991 memory: 19
+OK  [-   ] issuer_registry mint Register, ipk = (0, 1), the identity (must fail: small order) cpu=      65345213 mem=   190488  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 65345213 memo
+OK  [-   ] issuer_registry mint Register, ipk = (0, -1), order 2 (must fail: small order) cpu=      65399516 mem=   190494  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 65399516 memory: 
+OK  [-   ] issuer_registry mint Register, ipk of order 4 (must fail: small order)       cpu=      65663460 mem=   190510  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 65663460 memory: 19
+OK  [-   ] issuer_registry mint Register, ipk of order 8 (must fail: small order)       cpu=      66383638 mem=   190556  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 66383638 memory: 19
+OK  [-   ] issuer_registry mint Register, another prime-order ipk (H(ipk) counter 3)    cpu=     149670476 mem=   384364  
+OK  [-   ] issuer_registry mint Register, twin (x, -y) of the fixture ipk, order 2l (counter 0) cpu=     121434526 mem=   327862  
+OK  [-   ] issuer_registry mint Register, mixed order ipk + T4, order 4l (counter 1)    cpu=     130796516 mem=   346529  
+OK  [-   ] issuer_registry mint Register, mixed order ipk + T8, order 8l (counter 5)    cpu=     168394456 mem=   421698  
+OK  [-   ] issuer_registry spend Update                                                 cpu=      62360232 mem=   186601  
+OK  [-   ] issuer_registry spend Update changing ipk (must fail)                        cpu=      51413810 mem=   148806  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 51413810 memory: 14
+OK  [-   ] issuer_registry spend Update merging two NFTs in one output (must fail)      cpu=      43040442 mem=   127196  error: Error ----- the validator crashed / exited prematurely Costs ----- cpu: 43040442 memory: 12
+OK  [-   ] issuer_registry spend Close                                                  cpu=      30302000 mem=    93033  
+OK  [-   ] issuer_registry mint Retire (same tx)                                        cpu=       9719090 mem=    34259  
+OK  [-   ] issuer_registry spend junk (no NFT, no signature)                            cpu=      14348272 mem=    43059  
+script sizes (bytes of compiledCode): {'pop_attest (unapplied)': 4072, 'pop_attest (applied, real key)': 4926, 'pop_attest (applied, sim key)': 4926, 'issuer_registry': 4205}
+hash issuer_registry: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+hash pop_attest (unapplied): 5fa529d311aad9c950a04560af26994ad89a910ff2c25e7a9f83e930
+hash pop_attest (applied: issuer_registry hash, real key): af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+hash pop_attest (applied: sim registry policy, sim key): 42ec5170caac1e74e90bd747bb7aef04c90f1be0f77e36ace119c9b5
+real key circuit_id: 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+exit=0

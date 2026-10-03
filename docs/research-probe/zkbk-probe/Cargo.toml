@@ -1,0 +1,35 @@
+[package]
+name = "zkbk-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Stand-alone probe crate: a member neither of the zkbk workspace nor of this repository's root
+# workspace (the empty [workspace] table makes it its own root).
+[workspace]
+
+[dependencies]
+fp-snark = { path = "../../../../zkbk/fp-snark" }  # the zkbk fork next to this repository (../zkbk)
+
+ark-ff = { version = "0.5.0", default-features = false }
+ark-ec = { version = "0.5.0", default-features = false }
+ark-std = { version = "0.5.0", default-features = false, features = ["getrandom"] }
+ark-relations = { version = "0.5.0", default-features = false }
+ark-r1cs-std = { version = "0.5.0", default-features = false }
+ark-crypto-primitives = { version = "0.5.0", default-features = false, features = ["r1cs", "crh", "sponge", "prf"] }
+ark-snark = { version = "0.5.0", default-features = false }
+ark-groth16 = { version = "0.5.0", default-features = false, features = ["r1cs", "std", "parallel"] }
+ark-serialize = { version = "0.5.0", default-features = true }
+ark-bls12-381 = { version = "0.5.0", default-features = false, features = ["curve"] }
+ark-ed-on-bls12-381 = { version = "0.5.0", default-features = false, features = ["r1cs"] }
+
+rand = "0.8"
+rand_chacha = "0.3"
+blake2 = "0.9"
+digest = "0.9"
+hex = "0.4"
+rayon = "1"
+num-bigint = "0.4"
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,31 @@
+PASS IETF G1 base point is on y^2 = x^3 + 4
+PASS IETF G2 base point is on y^2 = x^3 + 4(u+1)
+PASS arkworks G1 generator coordinates == IETF
+PASS arkworks G2 generator coordinates == IETF (c0 = x'_0, c1 = x'_1)
+IETF-derived G1 generator compressed: 97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb
+IETF-derived G2 generator compressed: 93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8
+PASS G1: arkworks == IETF Appendix C == CIP-0381 == aiken stdlib
+PASS G2: arkworks == IETF Appendix C == CIP-0381 == aiken stdlib
+PASS -G1 (sign bit 0x20): arkworks == IETF
+PASS -G2 (sign bit 0x20): arkworks == IETF
+PASS G1 identity compressed == 0xc0 || 0^47
+PASS G2 identity compressed == 0xc0 || 0^95
+PASS G1 uncompressed == x BE48 || y BE48 (no flag bits)
+PASS Jubjub scalar modulus matches arkworks
+PASS Jubjub d == -(10240/10241)
+PASS Jubjub generator on curve and equal to arkworks'
+PASS Jubjub generator has order r_J
+PASS hash_to_curve('empty') independent re-implementation == arkworks (counter=1)
+PASS hash_to_curve('example.org/forum') independent re-implementation == arkworks (counter=0)
+PASS hash_to_curve('issuer_pk_x_le32') independent re-implementation == arkworks (counter=3)
+PASS PRF key = from_le_bytes_mod_order([42;32]) mod r_J
+PASS PRF(K, ctx) = x([K]H(ctx)) independent == arkworks
+PASS Schnorr issuer signature verifies with an independent implementation
+PASS Schnorr holder signature verifies with an independent implementation
+PASS Signature CanonicalSerialize = s LE32 || e (64 bytes)
+PASS utils::serialize(pk) = pk.x LE32 || pk.y LE32
+PASS Jubjub compressed point = y LE32 | (x > (q-1)/2) << 255
+PASS issuer message = b'PHC/v1\0\0' || root.x LE32 || root.y LE32
+PASS fp-snark RO(b'abc') == RFC 7693 BLAKE2s-256('abc') == hashlib.blake2s
+
+ALL PASS

@@ -1,0 +1,269 @@
+2026-10-03T06:30:44Z
+aiken v1.1.24+bacbeb3
+OK  H0   h2c.verify checks nothing: killed (expected killed), by 25 test(s)
+        issuer_registry.test.register_prf_base_minus_h_other_root_hint
+        issuer_registry.test.register_prf_base_of_another_key_with_its_hint
+        issuer_registry.test.register_prf_base_skip_valid_counter
+        issuer_registry.test.register_bad_hint
+        pop/attest.test.prepare_bad_h2c_hint
+        pop/attest.test.prepare_hint_of_another_survey
+        pop/h2c.test.hint_for_another_input_is_rejected
+        pop/h2c.test.neg_wrong_root
+        pop/h2c.test.neg_other_root
+        pop/h2c.test.neg_x_zero
+        pop/h2c.test.neg_x_plus_q
+        pop/h2c.test.neg_x2_off_by_one
+        pop/h2c.test.neg_y4_off_by_one
+        pop/h2c.test.neg_x8_plus_q
+        pop/h2c.test.neg_y8_plus_q
+        pop/h2c.test.neg_skip_off_by_one
+        pop/h2c.test.neg_skips_too_short
+        pop/h2c.test.neg_skips_too_long
+        pop/h2c.test.neg_counter_too_low
+        pop/h2c.test.neg_skip_valid_counter
+        pop/h2c.test.neg_skip_valid_counter_unproven
+        pop/registry.test.prf_base_ok_halts_on_a_foreign_hint
+        pop_attest.test.withdraw_bad_h2c_hint
+        pop_attest.test.attack_minus_h_rejected
+        pop_attest.test.attack_skip_valid_counter_rejected
+OK  M1   h2c.verify: no skip proofs: killed (expected killed), by 4 test(s)
+        issuer_registry.test.register_prf_base_skip_valid_counter
+        pop/h2c.test.neg_skip_off_by_one
+        pop/h2c.test.neg_skip_valid_counter
+        pop_attest.test.attack_skip_valid_counter_rejected
+OK  M2   h2c.verify: no shape check: killed (expected killed), by 2 test(s)
+        pop/h2c.test.neg_skips_too_short
+        pop/h2c.test.neg_skip_valid_counter_unproven
+OK  M2b  shape_ok: no len(skips) = counter: killed (expected killed), by 4 test(s)
+        pop/h2c.test.neg_skips_too_short
+        pop/h2c.test.neg_skip_valid_counter_unproven
+        pop/h2c.test.neg_skip_valid_counter_unproven_fails_only_the_length_pin
+        pop/h2c.test.neg_hints_fail_at_the_intended_check
+OK  M2c  shape_ok: len(skips) <= counter: killed (expected killed), by 4 test(s)
+        pop/h2c.test.neg_skips_too_short
+        pop/h2c.test.neg_skip_valid_counter_unproven
+        pop/h2c.test.neg_skip_valid_counter_unproven_fails_only_the_length_pin
+        pop/h2c.test.neg_hints_fail_at_the_intended_check
+OK  M8   root_ok: no greatest pin (the -H attack): killed (expected killed), by 8 test(s)
+        issuer_registry.test.register_prf_base_minus_h_other_root_hint
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_minus_h_hint_fails_only_the_root_choice
+        pop/h2c.test.neg_other_root
+        pop/h2c.test.neg_other_root_fails_only_the_root_choice
+        pop/h2c.test.neg_hints_fail_at_the_intended_check
+        pop/h2c.test.root_ok_on_all_vectors
+        pop_attest.test.attack_minus_h_rejected
+OK  M19  skip_ok: backdoor accepting s = 424242: survives (expected survives)
+OK  M26  cleared_ok: no identity check: killed (expected killed), by 1 test(s)
+        pop/h2c.test.small_order_candidate_is_rejected_by_identity_check
+OK  M27  doubled: no range check of the outputs: killed (expected killed), by 5 test(s)
+        pop/h2c.test.neg_x8_plus_q
+        pop/h2c.test.neg_y8_plus_q
+        pop/h2c.test.neg_hints_fail_at_the_intended_check
+        pop/h2c.test.doubled_rejects_noncanonical_outputs
+        pop_attest.test.withdraw_bad_h2c_hint
+OK  P0   attest.prepare checks nothing: killed (expected killed), by 23 test(s)
+        e2e.test.voter_not_signing_rejected
+        e2e.test.nullifier_plus_q_rejected
+        pop/attest.test.prepare_voter_not_signing
+        pop/attest.test.prepare_no_signers
+        pop/attest.test.prepare_datum_out_of_range
+        pop/attest.test.prepare_datum_revocation_root_out_of_range
+        pop/attest.test.prepare_nullifier_out_of_range
+        pop/attest.test.prepare_today_out_of_range
+        pop/attest.test.prepare_validity_before_day
+        pop/attest.test.prepare_validity_after_day
+        pop/attest.test.prepare_validity_unbounded
+        pop/attest.test.prepare_bad_h2c_hint
+        pop/attest.test.prepare_hint_of_another_survey
+        pop_attest.test.withdraw_voter_not_signing
+        pop_attest.test.withdraw_nullifier_out_of_range
+        pop_attest.test.withdraw_validity_starts_before_day
+        pop_attest.test.withdraw_validity_ends_after_day
+        pop_attest.test.withdraw_validity_unbounded
+        pop_attest.test.withdraw_bad_h2c_hint
+        pop_attest.test.withdraw_datum_prf_base_out_of_range
+        pop_attest.test.withdraw_datum_revocation_root_out_of_range
+        pop_attest.test.attack_minus_h_rejected
+        pop_attest.test.attack_skip_valid_counter_rejected
+OK  M3   prepare: no datum range check: killed (expected killed), by 4 test(s)
+        pop/attest.test.prepare_datum_out_of_range
+        pop/attest.test.prepare_datum_revocation_root_out_of_range
+        pop_attest.test.withdraw_datum_prf_base_out_of_range
+        pop_attest.test.withdraw_datum_revocation_root_out_of_range
+OK  M9   prepare: no signer check: killed (expected killed), by 4 test(s)
+        e2e.test.voter_not_signing_rejected
+        pop/attest.test.prepare_voter_not_signing
+        pop/attest.test.prepare_no_signers
+        pop_attest.test.withdraw_voter_not_signing
+OK  M10  prepare: no field lengths and ranges: killed (expected killed), by 3 test(s)
+        e2e.test.nullifier_plus_q_rejected
+        pop/attest.test.prepare_nullifier_out_of_range
+        pop_attest.test.withdraw_nullifier_out_of_range
+OK  M11  prepare: no validity-interval check: killed (expected killed), by 6 test(s)
+        pop/attest.test.prepare_validity_before_day
+        pop/attest.test.prepare_validity_after_day
+        pop/attest.test.prepare_validity_unbounded
+        pop_attest.test.withdraw_validity_starts_before_day
+        pop_attest.test.withdraw_validity_ends_after_day
+        pop_attest.test.withdraw_validity_unbounded
+OK  M24  within_day: inclusive upper bound treated as exclusive: killed (expected killed), by 1 test(s)
+        pop/attest.test.within_day_upper_inclusive_at_day_end
+OK  M20  verify_each: only the first entry is checked: killed (expected killed), by 19 test(s)
+        e2e.test.wrong_today_rejected
+        e2e.test.wrong_voter_rejected
+        e2e.test.tampered_proof_a_negated_rejected
+        e2e.test.tampered_proof_c_shifted_rejected
+        e2e.test.tampered_proof_a_c_swapped_rejected
+        e2e.test.tampered_proof_b_negated_rejected
+        e2e.test.last_of_four_tampered_rejected
+        pop/attest.test.verify_other_signing_voter_rejected
+        pop/attest.test.verify_other_today_rejected
+        pop/attest.test.verify_other_nullifier_rejected
+        pop/attest.test.verify_proof_of_another_attestation_rejected
+        pop/attest.test.verify_all_rejects_a_bad_entry_at_any_position
+        pop/attest.test.verify_all_checks_every_entry
+        pop/attest.test.verify_all_agrees_with_generic_groth16
+        pop_attest.test.withdraw_one_bad_entry_rejects_all
+        pop_attest.test.withdraw_first_entry_bad
+        pop_attest.test.withdraw_last_of_four_bad
+        pop_attest.test.withdraw_other_signing_voter
+        pop_attest.test.withdraw_other_survey
+OK  M21  verify_all: more than 9 IC points accepted: killed (expected killed), by 1 test(s)
+        pop/attest.test.verify_all_rejects_10_ic_points
+OK  M22  vk_x_8: inputs 5 and 6 swapped: killed (expected killed), by 16 test(s)
+        e2e.test.register_then_vote
+        e2e.test.real_attestation_accepted_variants
+        e2e.test.real_attestation_four_entries
+        pop/attest.test.verify_simulated_baseline
+        pop/attest.test.verify_all_four
+        pop/attest.test.verify_all_each_entry_alone
+        pop/attest.test.verify_all_checks_every_entry
+        pop/attest.test.verify_all_agrees_with_generic_groth16
+        pop/groth16.test.vk_x_8_matches_combine
+        pop/groth16.test.hoisted_path_agrees_with_verify
+        pop/groth16.test.hoisted_path_input_plus_q_passes
+        pop_attest.test.withdraw_one_attestation
+        pop_attest.test.withdraw_three_attestations
+        pop_attest.test.withdraw_four_attestations
+        pop_attest.test.withdraw_amount_is_not_checked
+        pop_attest.test.withdraw_whole_day_validity
+OK  M28  withdraw: empty redeemer accepted: killed (expected killed), by 1 test(s)
+        pop_attest.test.withdraw_empty_redeemer
+OK  M25  in_field: x <= q: killed (expected killed), by 7 test(s)
+        issuer_registry.test.update_revocation_root_out_of_range
+        pop/attest.test.well_formed_rejects_each_field
+        pop/attest.test.datum_in_field_rejects_each_integer
+        pop/attest.test.prepare_datum_revocation_root_out_of_range
+        pop/registry.test.datum_ok_rejects_each_field
+        pop/registry.test.update_ok_rejects_immutable_changes
+        pop_attest.test.withdraw_datum_revocation_root_out_of_range
+OK  M16  registry: NFT need not be alone in its output: killed (expected killed), by 3 test(s)
+        issuer_registry.test.register_next_to_existing_nft
+        issuer_registry.test.update_merging_two_entries_first
+        issuer_registry.test.update_merging_two_entries_second
+OK  M17  registry: reference script allowed on the registry output: killed (expected killed), by 2 test(s)
+        issuer_registry.test.register_with_reference_script
+        issuer_registry.test.update_adds_reference_script
+OK  M29  register: seed need not be spent: killed (expected killed), by 1 test(s)
+        issuer_registry.test.register_seed_not_spent
+OK  M30  register: ipk need not be on the curve: killed (expected killed), by 1 test(s)
+        issuer_registry.test.register_ipk_off_curve
+OK  M31  register: prf_base need not be H(ipk): killed (expected killed), by 8 test(s)
+        e2e.test.register_copycat_minus_h_rejected
+        issuer_registry.test.register_prf_base_minus_h
+        issuer_registry.test.register_prf_base_minus_h_other_root_hint
+        issuer_registry.test.register_prf_base_double_h
+        issuer_registry.test.register_prf_base_of_another_key
+        issuer_registry.test.register_prf_base_of_another_key_with_its_hint
+        issuer_registry.test.register_prf_base_skip_valid_counter
+        issuer_registry.test.register_bad_hint
+OK  M32  prf_base_ok: only the y-coordinate compared (-H(ipk) has the same y): killed (expected killed), by 5 test(s)
+        e2e.test.register_copycat_minus_h_rejected
+        e2e.test.register_copycat_fails_only_the_prf_base_check
+        issuer_registry.test.register_prf_base_minus_h
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        pop/registry.test.prf_base_ok_returns_false_for_another_point
+OK  M33  prf_base_ok: the hint verified but its output ignored: killed (expected killed), by 7 test(s)
+        e2e.test.register_copycat_minus_h_rejected
+        e2e.test.register_copycat_fails_only_the_prf_base_check
+        issuer_registry.test.register_prf_base_minus_h
+        issuer_registry.test.register_prf_base_double_h
+        issuer_registry.test.register_prf_base_of_another_key
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        pop/registry.test.prf_base_ok_returns_false_for_another_point
+OK  M34  ipk_input: BE32 instead of LE32: killed (expected killed), by 18 test(s)
+        e2e.test.register_vector_derivations
+        e2e.test.register_vector_accepted
+        e2e.test.register_copycat_fails_only_the_prf_base_check
+        e2e.test.register_then_vote
+        issuer_registry.test.register_ok
+        issuer_registry.test.register_case_baseline_is_accepted
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_off_curve_ipk_fails_only_the_curve_check
+        issuer_registry.test.register_minus_h_hint_fails_only_the_root_choice
+        issuer_registry.test.small_order_cases_fail_only_that_check
+        issuer_registry.test.register_accepts_another_prime_order_ipk
+        issuer_registry.test.register_accepts_the_twin_of_an_honest_ipk
+        issuer_registry.test.register_accepts_a_mixed_order_ipk_with_order_4_torsion
+        issuer_registry.test.register_accepts_a_mixed_order_ipk_with_order_8_torsion
+        pop/registry.test.ipk_input_matches_reference
+        pop/registry.test.ipk_input_is_t_ipk_and_le32
+        pop/registry.test.prf_base_ok_baseline
+        pop/registry.test.prf_base_ok_returns_false_for_another_point
+OK  M35  on_curve: a = +1 instead of -1: killed (expected killed), by 16 test(s)
+        e2e.test.register_vector_derivations
+        e2e.test.register_vector_accepted
+        e2e.test.register_copycat_fails_only_the_prf_base_check
+        e2e.test.register_then_vote
+        issuer_registry.test.register_ok
+        issuer_registry.test.register_case_baseline_is_accepted
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_off_curve_ipk_fails_only_the_curve_check
+        issuer_registry.test.small_order_cases_fail_only_that_check
+        issuer_registry.test.register_accepts_another_prime_order_ipk
+        issuer_registry.test.register_accepts_the_twin_of_an_honest_ipk
+        issuer_registry.test.register_accepts_a_mixed_order_ipk_with_order_4_torsion
+        issuer_registry.test.register_accepts_a_mixed_order_ipk_with_order_8_torsion
+        pop/registry.test.on_curve_accepts_curve_points
+        pop/registry.test.not_small_order_rejects_the_8_torsion
+        pop/registry.test.not_small_order_accepts_points_of_large_order
+OK  M36  register: ipk may be of small order: killed (expected killed), by 8 test(s)
+        issuer_registry.test.register_rejects_the_identity_as_ipk
+        issuer_registry.test.register_rejects_ipk_of_order_2
+        issuer_registry.test.register_rejects_ipk_of_order_4_i
+        issuer_registry.test.register_rejects_ipk_of_order_4_minus_i
+        issuer_registry.test.register_rejects_ipk_of_order_8_pp
+        issuer_registry.test.register_rejects_ipk_of_order_8_pm
+        issuer_registry.test.register_rejects_ipk_of_order_8_mp
+        issuer_registry.test.register_rejects_ipk_of_order_8_mm
+OK  M37  not_small_order: x = 0 allowed (the identity and (0, -1)): killed (expected killed), by 5 test(s)
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_rejects_the_identity_as_ipk
+        issuer_registry.test.register_rejects_ipk_of_order_2
+        issuer_registry.test.small_order_cases_fail_only_that_check
+        pop/registry.test.not_small_order_rejects_the_8_torsion
+OK  M38  not_small_order: y = 0 allowed (the points of order 4): killed (expected killed), by 5 test(s)
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_rejects_ipk_of_order_4_i
+        issuer_registry.test.register_rejects_ipk_of_order_4_minus_i
+        issuer_registry.test.small_order_cases_fail_only_that_check
+        pop/registry.test.not_small_order_rejects_the_8_torsion
+OK  M39  not_small_order: x^2 + y^2 = 0 allowed (the points of order 8): killed (expected killed), by 7 test(s)
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_rejects_ipk_of_order_8_pp
+        issuer_registry.test.register_rejects_ipk_of_order_8_pm
+        issuer_registry.test.register_rejects_ipk_of_order_8_mp
+        issuer_registry.test.register_rejects_ipk_of_order_8_mm
+        issuer_registry.test.small_order_cases_fail_only_that_check
+        pop/registry.test.not_small_order_rejects_the_8_torsion
+OK  M40  not_small_order: x^2 - y^2 instead of x^2 + y^2: killed (expected killed), by 7 test(s)
+        issuer_registry.test.register_cases_fail_at_the_intended_check
+        issuer_registry.test.register_rejects_ipk_of_order_8_pp
+        issuer_registry.test.register_rejects_ipk_of_order_8_pm
+        issuer_registry.test.register_rejects_ipk_of_order_8_mp
+        issuer_registry.test.register_rejects_ipk_of_order_8_mm
+        issuer_registry.test.small_order_cases_fail_only_that_check
+        pop/registry.test.not_small_order_rejects_the_8_torsion
+all mutants as expected
+python3 -B scripts/mutation_check.py  180.61s user 4.20s system 382% cpu 48.288 total

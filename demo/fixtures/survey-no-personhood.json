@@ -1,0 +1,8 @@
+{
+  "title": "Plain CIP-179 poll (no key 9)",
+  "description": "A control survey without a personhood policy.",
+  "eligible_roles": ["keyholder"],
+  "questions": [
+    {"type": "single_choice", "prompt": "Favourite colour?", "options": ["Red", "Blue"]}
+  ]
+}

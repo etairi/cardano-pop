@@ -1,0 +1,23 @@
+arkworks G1 generator compressed: 97f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb
+arkworks G2 generator compressed: 93e02b6052719f607dacd3a088274f65596bd0d09920b61ab5da61bbdc7f5049334cf11213945d57e5ac7d055d042b7e024aa2b2f08f0a91260805272dc51051c6e47ad4fa403b02b4510b647ae3d1770bac0326a805bbefd48056c8c121bdb8
+arkworks -G1 compressed:          b7f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb
+arkworks G1 identity compressed:  c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+arkworks G1 generator uncompressed (96 bytes): 17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb08b3f481e3aaa0f1a09e30ed741d8ae4fcf5e095d5d00af600db18cb2c04b3edd03cc744a2888ae40caa232946c5e7e1
+Schnorr: challenge recomputed independently: OK; Signature serializes to 64 bytes = s(LE32)||e(32)
+issuer message = schema.id (8) || root.x LE32 || root.y LE32 (72 bytes): OK
+credential leaves (after pad_leaves_to_pow2: 8 leaves):
+  leaf[0] (33 bytes) 00a46cf507a152df390f0411dada097258146a8764de8ae07fbd14dce71cbbd645
+  leaf[1] (33 bytes) 01c56444281258d179227f88388ad7abeed63e2b7cdac3d0c3c97b8e95a75a2643
+  leaf[2] (22 bytes) 0205416c696365000000000000000000000000000000
+  leaf[3] ( 2 bytes) 0300
+  leaf[4] ( 5 bytes) 04aace2f01
+  leaf[5] ( 2 bytes) 0500
+  leaf[6] ( 6 bytes) 06f5bb540000
+  leaf[7] ( 2 bytes) ff07
+Pedersen params: windows=256 x powers=4; same seed -> same params: true; different seed -> different: true; leaf and two-to-one generators differ: true; show_vrc params == trusted_setup(seed [0;32]): true; all generators in prime-order subgroup: true; window powers are G,2G,4G,8G: true
+Pedersen leaf hash zero-padding: H(0300) == H(030000): true; native verify_proof of the longer leaf at index 3: true
+DDH: KeyVar bit length = Jubjub Fr MODULUS_BIT_SIZE = 252
+utils::bytes_to_bits([0x01,0x80])   = [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true]
+schnorr::bytes_to_bits([0x01,0x80]) = [false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false]
+utils::serialize(Fr(1)) = 0100000000000000000000000000000000000000000000000000000000000000 (uncompressed, LE)
+wrote out/encodings.json

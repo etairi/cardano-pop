@@ -1,0 +1,65 @@
+{
+  "survey": {
+    "tx_id": "b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3",
+    "index": 0
+  },
+  "actions": [],
+  "anchors": [
+    {
+      "action_id": {
+        "tx_id": "cc2232b450e358989a13da26229815607cc264e8ffcce7e1999f51fae67fe311",
+        "index": 0
+      },
+      "action": "protocolParametersUpdate",
+      "url": "https://devkit.yaci.xyz/plutus-costmodel-update.json",
+      "outcome": "not fetched: unsupported anchor URL scheme (only file:// and http://): https://devkit.yaci.xyz/plutus-costmodel-update.json"
+    },
+    {
+      "action_id": {
+        "tx_id": "b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4",
+        "index": 0
+      },
+      "action": "information",
+      "url": "http://127.0.0.1:41180/grief.jsonld",
+      "outcome": "no survey link: missing CIP-108 body"
+    },
+    {
+      "action_id": {
+        "tx_id": "af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396",
+        "index": 0
+      },
+      "action": "information",
+      "url": "http://127.0.0.1:41179/info-409f9091c3a19137.jsonld",
+      "outcome": "links another survey (1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0)"
+    }
+  ],
+  "sources": {
+    "accepted_deployment": {
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "deployment": "/Users/etairi/dev/research/cardano/deploy/deployment.json",
+      "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+      "verifier_script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+      "vk": "/Users/etairi/dev/research/cardano/artifacts/keys/attest.vk"
+    },
+    "chain_sync": {
+      "blocks": 3310,
+      "source": "Ogmios chain-sync from the origin",
+      "tip_epoch": 11,
+      "tip_height": 3309,
+      "tip_slot": 3311,
+      "transactions": 30,
+      "url": "ws://localhost:1337"
+    },
+    "drep_membership": "DRep registration and retirement certificates from chain-sync (complete since the origin)",
+    "gov_action_lifetime": 6,
+    "metadata": {
+      "aux_data_hash_verified": 11,
+      "label17_transactions": 11,
+      "source": "Yaci Store /txs/{h}/metadata/cbor",
+      "url": "http://localhost:8080/api/v1"
+    },
+    "validity": "Ogmios: a transaction that spends its collaterals is phase-2-invalid",
+    "voting_power": "Yaci Store /governance-state/dreps voting_power and /governance/live/dreps/{hash}/stake; cardano-cli query drep-stake-distribution (current epoch)"
+  },
+  "notes": []
+}

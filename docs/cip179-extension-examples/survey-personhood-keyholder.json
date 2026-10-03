@@ -1,0 +1,46 @@
+{
+  "17": [
+    0,
+    [
+      {
+        "0": 5,
+        "1": [
+          0,
+          "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        ],
+        "2": "One-person-one-vote signal",
+        "3": "Keyholder responses count once per person (key 9).",
+        "4": [
+          0,
+          4
+        ],
+        "5": 665,
+        "6": [
+          0
+        ],
+        "7": [
+          [
+            1,
+            "Do you support the proposal?",
+            [
+              "Yes",
+              "No",
+              "Abstain"
+            ]
+          ]
+        ],
+        "9": [
+          "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+          "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+          [
+            [
+              "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+              "9f51e8b80eb1f5244fab1109a9b35b26851db5dd75439f5ceb1005bf66a2097c"
+            ]
+          ],
+          0
+        ]
+      }
+    ]
+  ]
+}

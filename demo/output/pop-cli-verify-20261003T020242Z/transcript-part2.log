@@ -1,0 +1,332 @@
+# part 2 2026-10-03T02:11:36Z: survey S = 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0, griefing proposal in epoch 3; uptime 19:11  up 3 days, 11:11, 1 user, load averages: 4.17 6.02 8.39
+
+### survey.create.s2  [02:11:36Z]  4.17 6.02 8.39
+$ /Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/survey.json --end-epoch 40
+submitted survey transaction b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3; waiting for confirmation
+confirmed b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3 in block 1428 (slot 1430) after 0.7s
+tx_id: b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3
+survey_ref: b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0
+end_epoch: 40
+[exit 0, 1.9s]
+epoch 4: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 4: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 4: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 4: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 5: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 6: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 7: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 8: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 9: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 10: pop_attest reward balance 0 lovelace, pending deposits {"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4#0": 100000000}
+epoch 11: pop_attest reward balance 100000000 lovelace, pending deposits {}
+deposit returned: epoch 11 (griefing proposal in epoch 3, expiresAfter 9), balance 100000000 lovelace
+
+### vote.prepare.dave  [02:42:50Z]  2.89 4.30 5.16
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare dave --survey b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0 --issuer gov-id --answers {"0": "Abstain"}
+voting key kh = 529f01bb6f09dab0f2ac8a87310ecf7614e78348e46ac9aa99ec27f2 for survey b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0
+proving key loaded in 3.6s; proving…
+attestation proved in 1.9s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/dave-b7724220288daaa9-0-attested-20261003T024256Z.json
+kh: 529f01bb6f09dab0f2ac8a87310ecf7614e78348e46ac9aa99ec27f2
+nullifier: 6d4245eecd7fdd17e7cae053040c2f3820ae2046ba9cb26b323d2edd47b2226e
+today: 20729 (2026-10-03)
+[exit 0, 6.0s]
+
+### relay.build.dave  [02:42:56Z]  4.50 4.61 5.26
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/dave-b7724220288daaa9-0-attested-20261003T024256Z.json
+attested vote: registry entry eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414 (2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0), withdrawal 100000000 lovelace, validity [0, 3909) = POSIX [1790992068000, 1790995977000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/body.json
+tx_id: 93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26
+[exit 0, 1.0s]
+
+### vote.cosign.dave  [02:42:58Z]  4.50 4.61 5.26
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign dave --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/witness-dave.json
+tx_id: 93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26
+[exit 0, 0.1s]
+
+### relay.submit.dave  [02:42:58Z]  4.50 4.61 5.26
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T024257Z-relay/witness-dave.json
+submitted vote transaction 93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26; waiting for confirmation
+confirmed 93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26 in block 3309 (slot 3311) after 0.7s
+tx_id: 93ff9a615112fb6432975b83d16cb81e27b78aa11c8fbdb33e9be0fb0a30ac26
+[exit 0, 1.0s]
+after dave's vote: pop_attest reward balance 0 lovelace (was 100000000)
+
+### tally.s2  [02:42:59Z]  4.62 4.63 5.27
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --survey b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0
+chain-sync: 3310 blocks, 30 transactions up to block 3309 (slot 3311) in 0.3s
+survey: b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0
+status: Provisional
+counted_DRep: 0
+counted_Keyholder: 1
+personhood: Applied (SPEC §8 eligibility rule, downstream of CIP-179: at most one counted Keyholder response per attested key and one key per nullifier. A nullifier stands for one PRF key; under sybil_model 0 the accepted issuers jointly certify at most one PRF key per person (renewals re-certify the same P_U), so it stands for one person. Not a result produced or sanctioned by CIP-179.)
+persons: 1
+personhood_counted_responses: 1
+personhood_q0: Yes=0, No=0, Abstain=1 (abstained 0)
+report: /Users/etairi/dev/research/cardano/demo/state/reports/b7724220288daaa9-0/report.html
+[exit 0, 1.3s]
+
+### tally.s.final  [02:43:00Z]  4.62 4.63 5.27
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+chain-sync: 3311 blocks, 30 transactions up to block 3310 (slot 3312) in 0.2s
+survey: 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+status: Final
+counted_DRep: 2
+counted_Keyholder: 4
+personhood: Applied (SPEC §8 eligibility rule, downstream of CIP-179: at most one counted Keyholder response per attested key and one key per nullifier. A nullifier stands for one PRF key; under sybil_model 0 the accepted issuers jointly certify at most one PRF key per person (renewals re-certify the same P_U), so it stands for one person. Not a result produced or sanctioned by CIP-179.)
+persons: 3
+personhood_counted_responses: 3
+personhood_q0: Yes=2, No=1, Abstain=0 (abstained 0)
+drep_votes af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0: no=1995.617078 ADA (1 DReps), yes=4995.616726 ADA (1 DReps)
+report: /Users/etairi/dev/research/cardano/demo/state/reports/1790cd68af9b47dc-0/report.html
+[exit 0, 1.1s]
+
+### tally.s.offline  [02:43:01Z]  4.62 4.63 5.27
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --offline /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/report-s
+reproduced: /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/report-s/report.json (status Final)
+[exit 0, 0.0s]
+
+### status.final  [02:43:04Z]  4.81 4.67 5.27
+$ /Users/etairi/dev/research/cardano/target/release/pop status
+{
+  "deployment": {
+    "built": true,
+    "chain": {
+      "deployed_at": "2026-10-03T02:03:29Z",
+      "funder": "funder",
+      "issuer_registry_ref": "4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#1",
+      "pop_attest_ref": "4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#0",
+      "reference_address": "addr_test1wr4mrzsjwa6pquu0m6480mq06kpxsht80d4nfh56dcak6lsejdm28",
+      "reference_tx": "4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d",
+      "stake_deposit": 2000000,
+      "stake_registration_tx": "153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52",
+      "system_start": "2026-10-03T01:47:48Z"
+    },
+    "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+    "deployed_on_running_chain": true,
+    "pop_attest": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+    "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07"
+  },
+  "devnet": {
+    "block": 3314,
+    "epoch": 11,
+    "running": true,
+    "slot": 3316,
+    "system_start": "2026-10-03T01:47:48Z"
+  },
+  "holders": [
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "alice",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020843Z.json",
+        "/Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020807Z.json",
+        "/Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-change-20261003T020834Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "bob",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/bob-1790cd68af9b47dc-0-attested-20261003T020816Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "carol",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/carol-1790cd68af9b47dc-0-attested-20261003T020826Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "dave",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/dave-b7724220288daaa9-0-attested-20261003T024256Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "erin",
+      "packages": []
+    },
+    {
+      "credentials": [],
+      "name": "mallory",
+      "packages": []
+    }
+  ],
+  "info_actions": [
+    {
+      "action_id": "af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0",
+      "anchor_file": "/Users/etairi/dev/research/cardano/demo/state/anchors/info-409f9091c3a19137.jsonld",
+      "anchor_hash": "409f9091c3a1913750054360ec16e393e74b667e9783a9df840a6912fb461408",
+      "anchor_url": "http://127.0.0.1:41179/info-409f9091c3a19137.jsonld",
+      "created_at": "2026-10-03T02:07:57Z",
+      "expires_after": 10,
+      "proposed_in": 4,
+      "survey": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0"
+    }
+  ],
+  "issuers": [
+    {
+      "credentials_issued": 5,
+      "name": "gov-id",
+      "registry": {
+        "admin": "5721c538f0efbbcbcc76a5d859e9b49812f61a6c81a6e9f22741383b",
+        "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414",
+        "register_tx": "2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd",
+        "registered_at": "2026-10-03T02:03:38Z",
+        "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+        "seed": "a99e07aabe450b94ec0a2447b871c6f2c0e8f6428e0ad7d443018fb06a594836#0",
+        "system_start": "2026-10-03T01:47:48Z",
+        "utxo": "2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0"
+      }
+    }
+  ],
+  "state": "/Users/etairi/dev/research/cardano/demo/state",
+  "surveys": [
+    {
+      "block": 1201,
+      "created_at": "2026-10-03T02:07:51Z",
+      "end_epoch": 10,
+      "owner": "owner",
+      "personhood": true,
+      "slot": 1203,
+      "survey_ref": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0",
+      "title": "Treasury withdrawal for the Ekklesia tooling"
+    },
+    {
+      "block": 1209,
+      "created_at": "2026-10-03T02:07:59Z",
+      "end_epoch": 60,
+      "owner": "owner",
+      "personhood": false,
+      "slot": 1211,
+      "survey_ref": "1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0",
+      "title": "Plain CIP-179 poll (no key 9)"
+    },
+    {
+      "block": 1428,
+      "created_at": "2026-10-03T02:11:38Z",
+      "end_epoch": 40,
+      "owner": "owner",
+      "personhood": true,
+      "slot": 1430,
+      "survey_ref": "b7724220288daaa943ba04b0b83a67f94087725c47d84e7c38113d776ea33ea3#0",
+      "title": "Treasury withdrawal for the Ekklesia tooling"
+    }
+  ],
+  "wallets": [
+    "drep1",
+    "drep2",
+    "funder",
+    "gov-id-admin",
+    "griefer",
+    "owner",
+    "proposer",
+    "relayer"
+  ]
+}
+[exit 0, 0.1s]
+
+### devnet.stop.final  [02:43:05Z]  4.81 4.67 5.27
+$ /Users/etairi/dev/research/cardano/devnet/stop.sh
+[02:43:05Z] tip at stop: {"stoppedAtPosixMs": 1790995385449, "slot": 3317, "block": 3315, "epoch": 11, "hash": "95b5da045801c1170f730c17678c38e91fcbc6c514be560d39feeca1e81cc3c9"}
+[02:43:05Z] kill -TERM 90979 91204 91205 91206 91237 91238 91311 91312 91322 91323 91342 (and process group 90979)
+[02:43:06Z] devnet stopped
+
+[exit 0, 1.9s]

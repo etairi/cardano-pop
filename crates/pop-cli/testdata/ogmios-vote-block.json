@@ -1,0 +1,145 @@
+{
+ "era": "conway",
+ "id": "9e7996d8dffdbdcdc28ca4bbbb9f6a18caeb4a74bdb4970f43525baabc4417e0",
+ "height": 2847,
+ "slot": 2850,
+ "transactions": [
+  {
+   "id": "ff4cfb05047b2165d5246da3b3378dba8a2d697be14dc00454e5af20b25d83e9",
+   "spends": "inputs",
+   "inputs": [
+    {
+     "transaction": {
+      "id": "cc6f772b45984e9ad7b3ff0123c74b13899a393d6632f0f5cb110b47100da8de"
+     },
+     "index": 0
+    }
+   ],
+   "references": [
+    {
+     "transaction": {
+      "id": "8c68a279fe5206c7480d60c940327569501338bd073d249a9738a8ef02414418"
+     },
+     "index": 0
+    },
+    {
+     "transaction": {
+      "id": "e4a0a0449dde5d9fa5020c5ad8cd392b740828c9b8ad1b9d0c2d9af1d3db7668"
+     },
+     "index": 0
+    }
+   ],
+   "outputs": [
+    {
+     "address": "addr_test1qqyfdxygwrlg9fvf7qc4tam0larjf3j0ljm6azw8hnh5syrdvhswxmsay4p8wc46u0yew54xjjhvqx6v5fvxrey75tts2602n4",
+     "value": {
+      "ada": {
+       "lovelace": 199454197
+      }
+     }
+    }
+   ],
+   "collaterals": [
+    {
+     "transaction": {
+      "id": "cc6f772b45984e9ad7b3ff0123c74b13899a393d6632f0f5cb110b47100da8de"
+     },
+     "index": 0
+    }
+   ],
+   "collateralReturn": {
+    "address": "addr_test1qqyfdxygwrlg9fvf7qc4tam0larjf3j0ljm6azw8hnh5syrdvhswxmsay4p8wc46u0yew54xjjhvqx6v5fvxrey75tts2602n4",
+    "value": {
+     "ada": {
+      "lovelace": 199181295
+     }
+    }
+   },
+   "totalCollateral": {
+    "ada": {
+     "lovelace": 818705
+    }
+   },
+   "withdrawals": {
+    "stake_test17zw96a8fruuf3kn8gf9utrhqfw9ql3xsnlfw3pjddr0gk0cmfejdn": {
+     "ada": {
+      "lovelace": 0
+     }
+    }
+   },
+   "requiredExtraSignatories": [
+    "5b1f1be4e0f7a8c5d04c7c61ddeb95501a32c60afe5ed6a4fbaec40d"
+   ],
+   "scriptIntegrityHash": "a7f90505be5e384539dca9915e9fe2e40ae57268402d5a5fde0a443ba8d58ace",
+   "fee": {
+    "ada": {
+     "lovelace": 545803
+    }
+   },
+   "validityInterval": {
+    "invalidBefore": 0,
+    "invalidAfter": 3444
+   },
+   "metadata": {
+    "hash": "ac60091ffcbe46c36088ff7d92419c4482dd35049eb5e42c26352ad9c804af77",
+    "labels": {
+     "17": {
+      "json": [
+       1,
+       [
+        {
+         "0": 5,
+         "2": 4,
+         "4": [
+          [
+           1,
+           0,
+           0
+          ],
+          [
+           6,
+           1,
+           [
+            [
+             1,
+             5
+            ],
+            [
+             0,
+             4
+            ]
+           ]
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    }
+   },
+   "signatories": [
+    {
+     "key": "10487875c75d5bfed5fc7e709c1e8741c896c8096f82fe7dc5f5c0be02cb931d",
+     "signature": "e7e040518bd6365d48f3878ef6a2901c67905f5bfc5b0551d671031ae2f643648c63c9bf66653354157b66098821fe7a9d0a5b8e73c11e33add5218af7863209"
+    },
+    {
+     "key": "c758637ccb05698c9033e0e44fd6c00f3ea75d37bb4a2a311a014f2b1290158f",
+     "signature": "d79c5c308f338aa3899f1d3cf7ab735db981c5acfebf1e17363b41173f7595493c0324f2d18bb6afb14c5b688290c13d92ea98488d6fff65eab62882cbe40c01"
+    }
+   ],
+   "redeemers": [
+    {
+     "validator": {
+      "index": 0,
+      "purpose": "withdraw"
+     },
+     "redeemer": "9fd8799f5820a9205b007bfcc52833c7dae2bf238ac62199af29144203964f6dee406ca4879a0058203016dfbaed12988600c26de4f265d607d6cf291877fc56d9c624df50bcc05ec2581c5b1f1be4e0f7a8c5d04c7c61ddeb95501a32c60afe5ed6a4fbaec40d1950f9c258202944603b89781412e9e44ba6f38fd1f238651d855f5323059a988c121ce9f37dd8799f019fc2582039b3138c3884244d1a469cbd8f17c9b9dbed46585ade9b5f43e8b804f49bbfe1ffc258207094578c6d08f2699128e2cb1460170b4683fc1ac014b69453d934b1483fd44ac258204108eb4221ea2e3f5dcec3005f7b6353712b02602595361f61c571b2e300f28cc258204405b4def46c3f6f145f03630f3a844287bfb73348c8de2a1cafadb2192ccfd6c25820496e69685a174c1cc4745188ff1300e04c881f9a81721d05bab4eee1462b5d15c25820546cb03d24d771130ff9141064faabfcdb7dc215c65cdb7c9bf1a0ee573a9c50c2582036308d105a64bf0fc2669a362792fbf604baefefb267058680a6dea56030a6ecc258201596084d3adcb084629a93a957e17b53d0508570e090adebf28e10c8cb011c90ff583091260f4ba855d14f5daeeaba56b2be57d249c265f3378f381186bb93fd174bf8293553d06cdd93ee9158428074286a625f584094fce54bd8c0c06658c324a1b1db805e70e9a64276efbe376249f19b1b0ae0559c7ee0631b4a6e0b26542561c9de05370f1c7e08da890c2f50710aa57effbd445820e942bde7cbfbbc6c988c8d1b82b20394c49f6929d9eec7656ba9dd9d7af33a2bff5830b609cefe18224bf70418ef751ab9670e8d755a30abe2fd8dd5dc53afb18947b0b62393b51d632b400af82d7012b30602ffff",
+     "executionUnits": {
+      "memory": 428131,
+      "cpu": 3061972339
+     }
+    }
+   ]
+  }
+ ]
+}

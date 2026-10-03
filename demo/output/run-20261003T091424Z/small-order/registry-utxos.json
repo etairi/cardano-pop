@@ -1,0 +1,41 @@
+{
+    "b3258c0bb72df8907cb741bdb1017652e51ad1e8fc1279375fbfceefd3174684#0": {
+        "address": "addr_test1wr63q6ag9jqjwcm9e89seua4zdqz2le73sagxkptgdr2jygx7hjkw",
+        "datum": null,
+        "inlineDatum": {
+            "constructor": 0,
+            "fields": [
+                {
+                    "int": 4.9014349559783966335865722066283231817305202385128928281644658856626957006193e76
+                },
+                {
+                    "int": 3.1419077674361044255907968612360228292654403694094244562931429604777353071947e76
+                },
+                {
+                    "int": 1.735618251222237404888113552083651559661846809221007534168401592342621340577e76
+                },
+                {
+                    "int": 4.6203348308231960360012089804037490589069468205345120597738886578810265854001e76
+                },
+                {
+                    "int": 0
+                },
+                {
+                    "bytes": "86a11742d161a863c3dacc503295ee0668d990ddf487159684c9ee57"
+                },
+                {
+                    "bytes": "d5a1f134f066b9b8b0dbae8b5339a6147c06a12055f92867628612300e63240231b166891e54781b326d1b5aa71130ec83c7351f5d2fd792ba2b6fa4c4b21ac9"
+                }
+            ]
+        },
+        "inlineDatumRaw": "d8799fc258206c5d23849747d6cc583d77293bb55090c4f7e021198cdb5820d9e058dcdf3571c2582045769159962f3cc7c58a0fce08ffb261e9a00e1900bf017db8e2f68373dccd4bc25820265f404d44943c8e79e53f3fd991e9ccafdff2f489ddb2738ce7e785d85ea44ac2582066262b1d45c0c271196334d8bca0ed1376de020efa8d036cceddf33924b0e03100581c86a11742d161a863c3dacc503295ee0668d990ddf487159684c9ee575840d5a1f134f066b9b8b0dbae8b5339a6147c06a12055f92867628612300e63240231b166891e54781b326d1b5aa71130ec83c7351f5d2fd792ba2b6fa4c4b21ac9ff",
+        "inlineDatumhash": "5859b7ad3ce073676b4d6b0027e582185e3f0335cb6874ef350fcb87fe7be215",
+        "referenceScript": null,
+        "value": {
+            "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911": {
+                "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f": 1
+            },
+            "lovelace": 2219650
+        }
+    }
+}

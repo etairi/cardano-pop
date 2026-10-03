@@ -1,0 +1,845 @@
+{
+  "report_version": 3,
+  "cip179_spec_version": 5,
+  "survey": {
+    "tx_id": "6a995a43c1fb0af2969261008bbbe8fb920ca77a08dbee6de3db9902d2ee677d",
+    "index": 0
+  },
+  "label": "Yaci DevKit devnet, network magic 42, system start 2026-10-03T08:59:28Z, tip block 1211 (slot 1213)",
+  "generated_at": "2026-10-03T09:19:42Z",
+  "current_epoch": 4,
+  "status": "provisional",
+  "status_detail": null,
+  "definition": {
+    "title": "Should Cardano fund a personhood pilot?",
+    "description": "A personhood-weighted signal that runs alongside the stake-weighted DRep vote on the linked Info action. Persons answer as Keyholders with a zero-knowledge personhood attestation (one counted response per person); DReps answer as DReps.",
+    "owner": {
+      "type": "key",
+      "hash": "fd5a607018e62aa4376d7a3da56ad593c20415bdf0597b8e591acfcc"
+    },
+    "end_epoch": 9,
+    "eligible_roles": [
+      "drep",
+      "keyholder"
+    ],
+    "submission_mode": {
+      "mode": "public"
+    },
+    "content_anchor": null,
+    "questions": [
+      {
+        "index": 0,
+        "kind": "single-choice",
+        "prompt": "Should Cardano fund a personhood pilot?",
+        "required": true,
+        "options": [
+          "Yes",
+          "No",
+          "Abstain"
+        ],
+        "option_count": 3,
+        "constraints": "choose 1 of 3"
+      }
+    ],
+    "personhood_policy": {
+      "script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "issuers": [
+        {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      ],
+      "sybil_model": 0
+    },
+    "personhood_policy_error": null
+  },
+  "definition_tx": {
+    "tx_hash": "6a995a43c1fb0af2969261008bbbe8fb920ca77a08dbee6de3db9902d2ee677d",
+    "slot": 975,
+    "block_height": 973,
+    "tx_index": 0,
+    "epoch": 3
+  },
+  "definition_problems": [],
+  "snapshot_epoch": 4,
+  "cancellation": {
+    "effective": null,
+    "claims": []
+  },
+  "linkage": [
+    {
+      "action_id": {
+        "tx_id": "2780d99d7dd8fed9531f6de014fb94387d28cc6c360cf2cebd1f48b34efa6cb7",
+        "index": 0
+      },
+      "expiry_epoch": 9,
+      "accepted": true,
+      "reason": null
+    }
+  ],
+  "roles": [
+    {
+      "role": "drep",
+      "counted": 2,
+      "sealed": false,
+      "questions": [
+        {
+          "index": 0,
+          "kind": "single-choice",
+          "prompt": "Should Cardano fund a personhood pilot?",
+          "answered": 2,
+          "abstained": 0,
+          "result": {
+            "type": "single_choice",
+            "options": [
+              {
+                "index": 0,
+                "label": "Yes",
+                "count": 1
+              },
+              {
+                "index": 1,
+                "label": "No",
+                "count": 1
+              },
+              {
+                "index": 2,
+                "label": "Abstain",
+                "count": 0
+              }
+            ],
+            "sparse": false
+          }
+        }
+      ]
+    },
+    {
+      "role": "keyholder",
+      "counted": 8,
+      "sealed": false,
+      "questions": [
+        {
+          "index": 0,
+          "kind": "single-choice",
+          "prompt": "Should Cardano fund a personhood pilot?",
+          "answered": 8,
+          "abstained": 0,
+          "result": {
+            "type": "single_choice",
+            "options": [
+              {
+                "index": 0,
+                "label": "Yes",
+                "count": 4
+              },
+              {
+                "index": 1,
+                "label": "No",
+                "count": 4
+              },
+              {
+                "index": 2,
+                "label": "Abstain",
+                "count": 0
+              }
+            ],
+            "sparse": false
+          }
+        }
+      ]
+    }
+  ],
+  "personhood": {
+    "status": "applied",
+    "reason": null,
+    "status_detail": "SPEC §8 eligibility rule, downstream of CIP-179: at most one counted Keyholder response per attested key and one key per nullifier. A nullifier stands for one PRF key; under sybil_model 0 the accepted issuers jointly certify at most one PRF key per person (renewals re-certify the same P_U), so it stands for one person. Not a result produced or sanctioned by CIP-179.",
+    "accepted_deployment": {
+      "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911"
+    },
+    "policy": {
+      "script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "issuers": [
+        {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      ],
+      "sybil_model": 0
+    },
+    "attestations_seen": 9,
+    "attestations_accepted": 7,
+    "persons": 5,
+    "eligible_keys": [
+      {
+        "voter_kh": "255dc8312c5c6b2ceb9aa722c75f727c41dbea819cc2348a93c9ed59",
+        "nullifiers": [
+          "478e3cfc7961b540bd9dd67963870542b29dd1e09f86a0c84102c4ac9e496bea"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "counted_response": {
+          "tx_hash": "1052313ce621e0d2407f87dfa3305ba5baa3af794b3612381acf1704b37a5d5d",
+          "response_index": 0
+        }
+      },
+      {
+        "voter_kh": "439f1de2d394d06e9777702990cccbe6a1e0c35bc9a6ef795ac96793",
+        "nullifiers": [
+          "3ab296d7d6fabf8d55ed8721bb86d918561a1f6c86ea80f27c97afe53258ac70"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "counted_response": {
+          "tx_hash": "542a570bf603c1ef7c3450432d0b592e033733073b4368e90e133854a42a8c0e",
+          "response_index": 0
+        }
+      },
+      {
+        "voter_kh": "7f594cbbba1a4ffa12213491114aad7a761461125b07c7558815e35e",
+        "nullifiers": [
+          "5f9c07e9cada1249801c2c152a654e9bb3d4a00be86141bc2e1cb277eab8961f"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "counted_response": {
+          "tx_hash": "70c8ff690c0403a257c1e2349037ce1eb91cd02d312f83d20e62978749b39d21",
+          "response_index": 0
+        }
+      },
+      {
+        "voter_kh": "c4be83de0ea3037776069f2b33aa60103025ad2be20483e1b3d43ea1",
+        "nullifiers": [
+          "2f283055ee30653427e81be1a6b8ab49d510e4326834d2fdcd36128b36adfbe2"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "counted_response": {
+          "tx_hash": "44ba7764b364ccdb6152c4eb747f5e5c4d7d6d3eceb5ea2fd76316acf137b723",
+          "response_index": 0
+        }
+      },
+      {
+        "voter_kh": "f05208c79f6b22e7ca5bc42ebd09a3d349b38fea6a9f19a967e3841e",
+        "nullifiers": [
+          "12e7d2c3d2f488923a5eb039a07e5687858aafc09d720476555f0f5d8e0b8b1d"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "counted_response": {
+          "tx_hash": "21e36925e1b4f11efb0b4bf9b23b5b141e8628754aefb3bc7f4ad76cd0a1e9ec",
+          "response_index": 0
+        }
+      }
+    ],
+    "counted_responses": 5,
+    "per_issuer": [
+      {
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "authorization": "authorized",
+        "ipk_x": "6c5d23849747d6cc583d77293bb55090c4f7e021198cdb5820d9e058dcdf3571",
+        "datum_check": "passes",
+        "attestations": 7,
+        "persons": 5,
+        "eligible_keys": 5,
+        "counted_responses": 5
+      }
+    ],
+    "sealed": false,
+    "questions": [
+      {
+        "index": 0,
+        "kind": "single-choice",
+        "prompt": "Should Cardano fund a personhood pilot?",
+        "answered": 5,
+        "abstained": 0,
+        "result": {
+          "type": "single_choice",
+          "options": [
+            {
+              "index": 0,
+              "label": "Yes",
+              "count": 3
+            },
+            {
+              "index": 1,
+              "label": "No",
+              "count": 2
+            },
+            {
+              "index": 2,
+              "label": "Abstain",
+              "count": 0
+            }
+          ],
+          "sparse": false
+        }
+      }
+    ],
+    "attestation_audit": [
+      {
+        "tx": {
+          "tx_hash": "fac21d0fd875c5fd7312be14aa3e9d494c4cc7b69e01307bac4e0fa9cd58f194",
+          "slot": 995,
+          "block_height": 993,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "2f283055ee30653427e81be1a6b8ab49d510e4326834d2fdcd36128b36adfbe2",
+        "voter_kh": "c4be83de0ea3037776069f2b33aa60103025ad2be20483e1b3d43ea1",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "binding"
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "e3746c6611aa8a3e6fe8c1e151d1f104f65ce469bf66b0f417ec6c1f8b88c613",
+          "slot": 1005,
+          "block_height": 1003,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "5f9c07e9cada1249801c2c152a654e9bb3d4a00be86141bc2e1cb277eab8961f",
+        "voter_kh": "26b398b9c46ee143464dcfb19a56ccdb9085b82f6e5b02c9f1318790",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "superseded",
+          "by_tx": "70c8ff690c0403a257c1e2349037ce1eb91cd02d312f83d20e62978749b39d21",
+          "by_entry": 0
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "1052313ce621e0d2407f87dfa3305ba5baa3af794b3612381acf1704b37a5d5d",
+          "slot": 1017,
+          "block_height": 1015,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "478e3cfc7961b540bd9dd67963870542b29dd1e09f86a0c84102c4ac9e496bea",
+        "voter_kh": "255dc8312c5c6b2ceb9aa722c75f727c41dbea819cc2348a93c9ed59",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "binding"
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "542a570bf603c1ef7c3450432d0b592e033733073b4368e90e133854a42a8c0e",
+          "slot": 1030,
+          "block_height": 1028,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "3ab296d7d6fabf8d55ed8721bb86d918561a1f6c86ea80f27c97afe53258ac70",
+        "voter_kh": "439f1de2d394d06e9777702990cccbe6a1e0c35bc9a6ef795ac96793",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "binding"
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "6c055ad52642243faf7183ad9b87cff0339dc9b3f373f9264881db78a313c0cd",
+          "slot": 1043,
+          "block_height": 1041,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "12e7d2c3d2f488923a5eb039a07e5687858aafc09d720476555f0f5d8e0b8b1d",
+        "voter_kh": "26aaeaeca6d58ba73a6675f711418fa43304525135be8370a4ad8745",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "superseded",
+          "by_tx": "21e36925e1b4f11efb0b4bf9b23b5b141e8628754aefb3bc7f4ad76cd0a1e9ec",
+          "by_entry": 0
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "70c8ff690c0403a257c1e2349037ce1eb91cd02d312f83d20e62978749b39d21",
+          "slot": 1058,
+          "block_height": 1056,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "5f9c07e9cada1249801c2c152a654e9bb3d4a00be86141bc2e1cb277eab8961f",
+        "voter_kh": "7f594cbbba1a4ffa12213491114aad7a761461125b07c7558815e35e",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "binding"
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "21e36925e1b4f11efb0b4bf9b23b5b141e8628754aefb3bc7f4ad76cd0a1e9ec",
+          "slot": 1077,
+          "block_height": 1075,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "12e7d2c3d2f488923a5eb039a07e5687858aafc09d720476555f0f5d8e0b8b1d",
+        "voter_kh": "f05208c79f6b22e7ca5bc42ebd09a3d349b38fea6a9f19a967e3841e",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "binding"
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "cad0cb1ddaec14ec5304ef4025be1081aed8f0bb43ed10ee15121a9180d2fb1b",
+          "slot": 1088,
+          "block_height": 1086,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 0,
+        "nullifier": "3ab296d7d6fabf8d55ed8721bb86d918561a1f6c86ea80f27c97afe53258ac70",
+        "voter_kh": "5fe825698a7955e12ec57e129388bdc5143b946dfbbd3075698a5d3d",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "ignored",
+          "reason": "transaction_invalid"
+        }
+      },
+      {
+        "tx": {
+          "tx_hash": "cad0cb1ddaec14ec5304ef4025be1081aed8f0bb43ed10ee15121a9180d2fb1b",
+          "slot": 1088,
+          "block_height": 1086,
+          "tx_index": 0,
+          "epoch": 3
+        },
+        "entry_index": 1,
+        "nullifier": "478e3cfc7961b540bd9dd67963870542b29dd1e09f86a0c84102c4ac9e496bea",
+        "voter_kh": "255dc8312c5c6b2ceb9aa722c75f727c41dbea819cc2348a93c9ed59",
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        },
+        "verifier_script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+        "today": 20729,
+        "status": {
+          "status": "ignored",
+          "reason": "transaction_invalid"
+        }
+      }
+    ]
+  },
+  "exclusion_summary": {
+    "superseded": 1
+  },
+  "excluded": [
+    {
+      "id": {
+        "tx_hash": "fac21d0fd875c5fd7312be14aa3e9d494c4cc7b69e01307bac4e0fa9cd58f194",
+        "response_index": 0
+      },
+      "slot": 995,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "c4be83de0ea3037776069f2b33aa60103025ad2be20483e1b3d43ea1"
+      },
+      "counted": false,
+      "reason": {
+        "code": "superseded",
+        "by": {
+          "tx_hash": "44ba7764b364ccdb6152c4eb747f5e5c4d7d6d3eceb5ea2fd76316acf137b723",
+          "response_index": 0
+        }
+      },
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": null
+    }
+  ],
+  "audit": [
+    {
+      "id": {
+        "tx_hash": "ff0143156a2003eed383cb9ad5f29c80721aa8d83985855fd1caca48cfacf6ef",
+        "response_index": 0
+      },
+      "slot": 982,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "drep",
+      "credential": {
+        "type": "key",
+        "hash": "722b7c80227254c350eaf0941e9feb3de97cb58bf7a069b43a1c6ee7"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "vote_binding",
+        "action": {
+          "tx_id": "2780d99d7dd8fed9531f6de014fb94387d28cc6c360cf2cebd1f48b34efa6cb7",
+          "index": 0
+        }
+      },
+      "personhood": null
+    },
+    {
+      "id": {
+        "tx_hash": "fd6c782e33244ee5345145cf3a950e3088c301d3ee4f114fab5dfd7808c3a49e",
+        "response_index": 0
+      },
+      "slot": 984,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "drep",
+      "credential": {
+        "type": "key",
+        "hash": "39930c0d37a8c4bc0fb700a1a20a1e7b4c98d74e5fb8d9bf8e8f8470"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "vote_binding",
+        "action": {
+          "tx_id": "2780d99d7dd8fed9531f6de014fb94387d28cc6c360cf2cebd1f48b34efa6cb7",
+          "index": 0
+        }
+      },
+      "personhood": null
+    },
+    {
+      "id": {
+        "tx_hash": "fac21d0fd875c5fd7312be14aa3e9d494c4cc7b69e01307bac4e0fa9cd58f194",
+        "response_index": 0
+      },
+      "slot": 995,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "c4be83de0ea3037776069f2b33aa60103025ad2be20483e1b3d43ea1"
+      },
+      "counted": false,
+      "reason": {
+        "code": "superseded",
+        "by": {
+          "tx_hash": "44ba7764b364ccdb6152c4eb747f5e5c4d7d6d3eceb5ea2fd76316acf137b723",
+          "response_index": 0
+        }
+      },
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": null
+    },
+    {
+      "id": {
+        "tx_hash": "e3746c6611aa8a3e6fe8c1e151d1f104f65ce469bf66b0f417ec6c1f8b88c613",
+        "response_index": 0
+      },
+      "slot": 1005,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "26b398b9c46ee143464dcfb19a56ccdb9085b82f6e5b02c9f1318790"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "attestation_superseded"
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "1052313ce621e0d2407f87dfa3305ba5baa3af794b3612381acf1704b37a5d5d",
+        "response_index": 0
+      },
+      "slot": 1017,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "255dc8312c5c6b2ceb9aa722c75f727c41dbea819cc2348a93c9ed59"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "counted",
+        "nullifiers": [
+          "478e3cfc7961b540bd9dd67963870542b29dd1e09f86a0c84102c4ac9e496bea"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "542a570bf603c1ef7c3450432d0b592e033733073b4368e90e133854a42a8c0e",
+        "response_index": 0
+      },
+      "slot": 1030,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "439f1de2d394d06e9777702990cccbe6a1e0c35bc9a6ef795ac96793"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "counted",
+        "nullifiers": [
+          "3ab296d7d6fabf8d55ed8721bb86d918561a1f6c86ea80f27c97afe53258ac70"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "6c055ad52642243faf7183ad9b87cff0339dc9b3f373f9264881db78a313c0cd",
+        "response_index": 0
+      },
+      "slot": 1043,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "26aaeaeca6d58ba73a6675f711418fa43304525135be8370a4ad8745"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "attestation_superseded"
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "44ba7764b364ccdb6152c4eb747f5e5c4d7d6d3eceb5ea2fd76316acf137b723",
+        "response_index": 0
+      },
+      "slot": 1047,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "c4be83de0ea3037776069f2b33aa60103025ad2be20483e1b3d43ea1"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "counted",
+        "nullifiers": [
+          "2f283055ee30653427e81be1a6b8ab49d510e4326834d2fdcd36128b36adfbe2"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "70c8ff690c0403a257c1e2349037ce1eb91cd02d312f83d20e62978749b39d21",
+        "response_index": 0
+      },
+      "slot": 1058,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "7f594cbbba1a4ffa12213491114aad7a761461125b07c7558815e35e"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "counted",
+        "nullifiers": [
+          "5f9c07e9cada1249801c2c152a654e9bb3d4a00be86141bc2e1cb277eab8961f"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "b40e815bfc42fbbbd1ed4a231275d6300994d5a214610df4e28f79de4c8cd2ea",
+        "response_index": 0
+      },
+      "slot": 1062,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "abf333e4cd62829f8fc0919c8acf67ac1455378c7e0014d6a39d722d"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "not_attested"
+      }
+    },
+    {
+      "id": {
+        "tx_hash": "21e36925e1b4f11efb0b4bf9b23b5b141e8628754aefb3bc7f4ad76cd0a1e9ec",
+        "response_index": 0
+      },
+      "slot": 1077,
+      "tx_index": 0,
+      "epoch": 3,
+      "role": "keyholder",
+      "credential": {
+        "type": "key",
+        "hash": "f05208c79f6b22e7ca5bc42ebd09a3d349b38fea6a9f19a967e3841e"
+      },
+      "counted": true,
+      "reason": null,
+      "proof": {
+        "mechanism": "required_signer"
+      },
+      "personhood": {
+        "verdict": "counted",
+        "nullifiers": [
+          "12e7d2c3d2f488923a5eb039a07e5687858aafc09d720476555f0f5d8e0b8b1d"
+        ],
+        "issuer": {
+          "registry_policy": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911",
+          "asset_name": "96873ecd3612defcc06c7e4daacf83e9bfc9d9a8b16dee948c3c85ced0c8e67f"
+        }
+      }
+    }
+  ],
+  "ignored_transactions": [
+    {
+      "tx": {
+        "tx_hash": "cad0cb1ddaec14ec5304ef4025be1081aed8f0bb43ed10ee15121a9180d2fb1b",
+        "slot": 1088,
+        "block_height": 1086,
+        "tx_index": 0,
+        "epoch": 3
+      },
+      "reason": "is_valid = false: label-17 metadata and redeemers of a failed transaction are ignored (SPEC §8.1)"
+    }
+  ],
+  "notes": [
+    "Provisional: the current epoch 4 is not past end_epoch 9; responses may still arrive and roles were re-verified at epoch 4."
+  ],
+  "rules": [
+    "payload: label-17 metadata of transactions with is_valid = true only; a batched payload is decoded item by item, each item keeping its on-chain position as survey_index / response_index (CIP-179 'Multiple responses MAY be batched ... each is validated independently'); label-17 data nested deeper than this implementation's limit (512 levels; not a CIP-179 rule) is listed as ignored, never counted",
+    "definition: decodes, passes semantic validation (spec_version 5, non-empty eligible_roles, at least one question, in-bounds constraints), its transaction proves the owner credential by mechanism A, and end_epoch > the defining transaction's epoch (README 'Survey Definition', 'Epoch Semantics')",
+    "cancellation: takes effect iff the cancelling transaction proves the owner credential by mechanism A, comes after the definition in chain order (slot, tx_index), since each cancellation 'MUST resolve to a previously published survey definition', and its epoch <= end_epoch; a cancelled survey is not tallied (README 'Survey Cancellation')",
+    "linkage: a governance action supplied by the ledger view is attached iff its expiry epoch (proposal epoch + govActionLifetime) equals end_epoch (README 'Governance Action Linkage')",
+    "window: a response counts only if its transaction is in the definition's block or a later one (slot >= definition slot), an interpretation shared with the reference implementation (Tessera cip-179 'window'); v5 itself only forbids a response naming its own transaction. Cancellations follow the stricter chain-order rule above, and so do personhood attestations (below)",
+    "status: Final once the current epoch is past end_epoch (end_epoch is inclusive), Provisional before; the current epoch is taken to be at least the epoch of the latest input transaction",
+    "response: survey_ref resolves and is not the response's own transaction; epoch <= end_epoch; passes answer validation (eligible role, matching spec_version and submission mode, unique question indices, matching tags, per-type constraints, required questions answered)",
+    "credential: mechanism B (a voting_procedures entry by the same credential, on an attached linked action, with the voter-tag role equal to the claimed role) or mechanism A (key hash in required_signers, or a witnessed / resolved native script satisfied by required_signers); a non-binding vote never invalidates",
+    "role: DRep, SPO, CC and Stakeholder membership is validated against the ledger view at the response epoch and at the snapshot epoch (end_epoch once closed; the current epoch while open); unknown membership is not validated; Keyholder needs no ledger state",
+    "dedup: among valid responses, the latest per (survey_ref, role, credential) in chain order (slot, tx_index, response_index) is counted",
+    "encoding: record map keys that are not unsigned integers, or not in ascending order, are reported as warnings and never invalidate (README 'Encoding Conventions')",
+    "personhood deployment (SPEC §8, downstream of CIP-179): key 9 is applied only if it is well formed, Keyholder is eligible, sybil_model is 0, and it names the accepted deployment configured for this tally: script_hash = the accepted verifier (pop_attest applied to (R, VK)), circuit_id = circuit_id(VK), and every issuer_ref has registry policy id R, where the operator derives the three hashes from a trusted verifying key VK, the published pop_attest template and the hash R of the published issuer_registry. Otherwise, and whenever no deployment is configured (fail closed), personhood is not applicable and no personhood tally is shown; the CIP-179 tally is unaffected",
+    "personhood attestations (SPEC §8.2): an attestation is a pop_attest withdraw-redeemer entry of a valid transaction that comes after the survey definition in chain order (slot, tx_index), names the survey, the accepted verifier and a listed issuer entry, and is in an epoch <= end_epoch; it may come before or after the response. The entry need not exist at tally time: attestations made under an entry that was closed later keep counting (a closed entry's NFT is burned, so it cannot back new ones)",
+    "personhood binding (SPEC §8.3-8.4): for each nullifier the latest attestation in chain order (slot, tx_index, entry_index) binds its voter key; a counted Keyholder response [0, kh] counts in the personhood tally iff kh is bound, so each nullifier contributes at most one counted response",
+    "sybil_model 0 (SPEC §3.1, §7): the accepted issuers jointly certify at most one PRF key per person, and renewals re-certify the same P_U (so the same K and the same nullifiers); under it a nullifier stands for one person. Issuer mis-issuance, and a person holding credentials with different PRF keys from two accepted issuers, are outside the model",
+    "issuer entries (SPEC §8.5): for each listed registry entry the report shows whether its datum's info carries a valid authorization signature by its issuer key, as checked by the data source (authorized, unauthorized or unknown). An unauthorized or unknown entry still counts, because the registry enforces prf_base = H(ipk) at registration, but carries a warning: survey creators SHOULD list only authorized entries",
+    "registry entries and SPEC §6.1 (SPEC §8.5): if any listed registry entry is known to violate the Register rules of SPEC §6.1 (datum integers in [0, q) and a 28-byte admin, ipk on Jubjub and not of small order, prf_base = H(ipk)), as checked by the data source, or because its ipk_x is 0 (the identity or the point of order 2 if on the curve; under the identity anyone can forge issuer signatures), the registry holding it is not the reference one: personhood is not applicable (unaccepted deployment: registry entry violates SPEC §6.1) and nothing is counted. Small order is not prime order: keys outside the prime-order subgroup that are not of small order, such as the twin (x, -y) of an honest key, satisfy SPEC §6.1 and count. An entry the data source did not check counts as for any listed entry"
+  ]
+}

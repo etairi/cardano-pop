@@ -1,0 +1,110 @@
+{
+  "survey": {
+    "tx_id": "77cd9ea287eefbebcb35bb623ad54110271fb517c8cf80c8e3b1e6f66377505f",
+    "index": 0
+  },
+  "actions": [
+    {
+      "action_id": {
+        "tx_id": "ae2cb5ea466a6adb376ff9e1b194f12757fddb4304e0356ade9b84f43d8fe863",
+        "index": 0
+      },
+      "proposal_epoch": 3,
+      "expiry_epoch": 9,
+      "attached": true,
+      "dreps": [
+        {
+          "drep": {
+            "type": "key",
+            "hash": "07f06778a2a5e1ede1ade1b87407243e9c235565b0d34bc269eebb10"
+          },
+          "vote": "yes",
+          "tx": "0984038aa802d0fbe52c68db8982f0ed8577b300d9bd3da253bcea195480f21c",
+          "slot": 976,
+          "voting_power_yaci": 295617078,
+          "live_stake_yaci": [
+            295617078,
+            4
+          ],
+          "voting_power_node": 295617078
+        },
+        {
+          "drep": {
+            "type": "key",
+            "hash": "127ad4de2bf1745f1a325befd457038fa05f6c9e1a0cba59f45bd4e9"
+          },
+          "vote": "no",
+          "tx": "6be3a7fe8b5c20717f35a012d7430418414c2196d4b0f36e456d80567118d3e4",
+          "slot": 974,
+          "voting_power_yaci": 8995616726,
+          "live_stake_yaci": [
+            8995616726,
+            4
+          ],
+          "voting_power_node": 8995616726
+        }
+      ],
+      "other_votes": {},
+      "totals": {
+        "no": {
+          "dreps": 1,
+          "lovelace": 8995616726
+        },
+        "yes": {
+          "dreps": 1,
+          "lovelace": 295617078
+        }
+      },
+      "sources_agree": true
+    }
+  ],
+  "anchors": [
+    {
+      "action_id": {
+        "tx_id": "cc2232b450e358989a13da26229815607cc264e8ffcce7e1999f51fae67fe311",
+        "index": 0
+      },
+      "action": "protocolParametersUpdate",
+      "url": "https://devkit.yaci.xyz/plutus-costmodel-update.json",
+      "outcome": "not fetched: unsupported anchor URL scheme (only file:// and http://): https://devkit.yaci.xyz/plutus-costmodel-update.json"
+    },
+    {
+      "action_id": {
+        "tx_id": "ae2cb5ea466a6adb376ff9e1b194f12757fddb4304e0356ade9b84f43d8fe863",
+        "index": 0
+      },
+      "action": "information",
+      "url": "http://127.0.0.1:41179/info-d45c5178ada9d158.jsonld",
+      "outcome": "links this survey (document from the local anchor store, matched by hash)"
+    }
+  ],
+  "sources": {
+    "accepted_deployment": {
+      "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+      "deployment": "/Users/etairi/dev/research/cardano/deploy/deployment.json",
+      "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+      "verifier_script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+      "vk": "/Users/etairi/dev/research/cardano/artifacts/keys/attest.vk"
+    },
+    "chain_sync": {
+      "blocks": 1204,
+      "source": "Ogmios chain-sync from the origin",
+      "tip_epoch": 4,
+      "tip_height": 1203,
+      "tip_slot": 1204,
+      "transactions": 29,
+      "url": "ws://localhost:1337"
+    },
+    "drep_membership": "DRep registration and retirement certificates from chain-sync (complete since the origin)",
+    "gov_action_lifetime": 6,
+    "metadata": {
+      "aux_data_hash_verified": 11,
+      "label17_transactions": 11,
+      "source": "Yaci Store /txs/{h}/metadata/cbor",
+      "url": "http://localhost:8080/api/v1"
+    },
+    "validity": "Ogmios: a transaction that spends its collaterals is phase-2-invalid",
+    "voting_power": "Yaci Store /governance-state/dreps voting_power and /governance/live/dreps/{hash}/stake; cardano-cli query drep-stake-distribution (current epoch)"
+  },
+  "notes": []
+}

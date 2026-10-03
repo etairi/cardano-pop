@@ -1,0 +1,1704 @@
+# personhood-gated CIP-179 demo — 2026-10-03T10:19:18Z
+machine: Darwin 27.0.0 arm64; 10 CPUs; uptime:  3:19  up 3 days, 19:19, 1 user, load averages: 14.07 11.29 8.13
+
+===================================================================================
+## 0. Fresh devnet, build the CLI, keys and on-chain scripts
+===================================================================================
+  A disposable single-node Conway devnet (Yaci DevKit, protocol version 11 as mainnet).
+
+### devnet.stop  [10:19:18Z]  load 14.07 11.29 8.13
+$ /Users/etairi/dev/research/cardano/devnet/stop.sh
+[10:19:18Z] devnet is not running (stale pid files removed)
+[exit 0, 0.4s]
+  ok   devnet.stop  (0.4s)
+
+### devnet.start  [10:19:18Z]  load 14.07 11.29 8.13
+$ /Users/etairi/dev/research/cardano/devnet/start.sh
+[10:19:19Z] starting devnet (fresh) with fresh.cmds; log: /Users/etairi/dev/research/cardano/devnet/logs/yaci-cli-20261003T101919Z.log
+[10:19:19Z] waiting... (0s) last log line: 
+[10:19:35Z] waiting... (16s) last log line: 💡 Waiting up to 30s for relay to sync past epoch 3...
+[10:19:51Z] waiting... (31s) last log line: [💡 OK] Yaci Store Started
+[10:20:07Z] devnet ready after 48s (fresh)
+node    ok   epoch=3 slot=944 block=941 era=Conway
+ogmios  ok   version=v7.0.0 (ef123abd) sync=1.0
+kupo    ok   version=v2.12.0+491918 checkpoint=944
+store   ok   height=941 slot=944 epoch=3
+systemStart 2026-10-03T10:04:23Z  slotLength 1000 ms  epochLength 300  k 1200  f 1.0  stability window 3600 slots  now: slot 944, epoch 3
+endpoints:  YACI_STORE_URL=http://localhost:8080/api/v1  OGMIOS_URL=http://localhost:1337  KUPO_URL=http://localhost:1442  ADMIN_URL=http://localhost:10000
+socket:     CARDANO_NODE_SOCKET_PATH=/tmp/pop-ydk/local-clusters/default/node/node.sock  (testnet magic 42)
+client env: source /Users/etairi/dev/research/cardano/devnet/env.sh
+[exit 0, 48.9s]
+  ok   devnet.start  (48.9s)
+  Building the release binary (cargo build --release -p pop-cli).
+
+### cli.build  [10:20:08Z]  load 18.12 12.63 8.79
+$ cargo build --release -p pop-cli
+   Compiling pop-core v0.1.0 (/Users/etairi/dev/research/cardano/crates/pop-core)
+   Compiling pop-cli v0.1.0 (/Users/etairi/dev/research/cardano/crates/pop-cli)
+    Finished `release` profile [optimized] target(s) in 33.04s
+[exit 0, 33.1s]
+  ok   cli.build  (33.1s)
+  pop version: pop 0.1.0; cardano-cli: cardano-cli 11.0.0.0 - darwin-x86_64 - ghc-9.6
+
+### setup  [10:20:42Z]  load 30.98 16.26 10.26
+$ /Users/etairi/dev/research/cardano/target/release/pop setup
+keeping the existing Groth16 keys in /Users/etairi/dev/research/cardano/artifacts/keys
+circuit_id: 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+[exit 0, 0.0s]
+  ok   setup  (0.0s)
+  Groth16 keys kept (the verifying key must stay stable); circuit_id 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+
+### onchain.build  [10:20:42Z]  load 30.98 16.26 10.26
+$ /Users/etairi/dev/research/cardano/target/release/pop onchain build
+compiling /Users/etairi/dev/research/cardano/onchain (23 files, sources blake2b-256 f53d97c46750187bb60597ca0bf1ae07f64a55f6f7649e93cde76da35f15417f) with aiken v1.1.24+bacbeb3
+deployment: /Users/etairi/dev/research/cardano/deploy/deployment.json
+registry_policy: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+registry_address: addr_test1wr63q6ag9jqjwcm9e89seua4zdqz2le73sagxkptgdr2jygx7hjkw
+pop_attest_hash: af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+pop_attest_reward_address: stake_test17zhn59vpjjyvsj4tkjay7xtvs9k45n5n6hh3fkjnnfu4akc4e2672
+circuit_id: 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+[exit 0, 1.8s]
+  ok   onchain.build  (1.8s)
+
+### wallet.new.funder  [10:20:44Z]  load 30.98 16.26 10.26
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new funder
+wallet: funder
+address: addr_test1qqu2hkean670wkypx50jkfuxx9p43t959gywvlxlcsnencavfwhrn8lyjks2kmfm4ygnqlq2vl67933ruy3m9yjwzkps7yljfw
+stake_address: stake_test1uzkyht3enljftg9td5a6jyfs0s9x0a0zcc37zgajjf8ptqcglujdf
+payment_key_hash: 38abdb3d9ebcf75881351f2b2786314358acb42a08e67cdfc42799e3
+[exit 0, 0.7s]
+  ok   wallet.new.funder  (0.7s)
+
+### wallet.fund.funder  [10:20:45Z]  load 30.98 16.26 10.26
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund funder 1000
+funded funder with 1000 ADA after 0.1s
+balance_lovelace: 1000000000
+[exit 0, 1.7s]
+  ok   wallet.fund.funder  (1.7s)
+
+### deploy  [10:20:47Z]  load 29.62 16.22 10.28
+$ /Users/etairi/dev/research/cardano/target/release/pop deploy --funder funder
+publishing the reference scripts at addr_test1wr4mrzsjwa6pquu0m6480mq06kpxsht80d4nfh56dcak6lsejdm28 (22136160 + 19028650 lovelace)
+submitted deploy-refs transaction c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7; waiting for confirmation
+confirmed c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7 in block 984 (slot 987) after 0.9s
+registering the reward account stake_test17zhn59vpjjyvsj4tkjay7xtvs9k45n5n6hh3fkjnnfu4akc4e2672 (deposit 2000000 lovelace; runs pop_attest's publish handler)
+submitted deploy-stake transaction 9f80c5d3350da7c82fef1a8ae87a9a14588b14842b944d31192dd08ef19b7120; waiting for confirmation
+confirmed 9f80c5d3350da7c82fef1a8ae87a9a14588b14842b944d31192dd08ef19b7120 in block 986 (slot 989) after 0.2s
+tx_id: c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7
+tx_id: 9f80c5d3350da7c82fef1a8ae87a9a14588b14842b944d31192dd08ef19b7120
+pop_attest_ref: c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#0
+issuer_registry_ref: c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#1
+stake_registration_tx: 9f80c5d3350da7c82fef1a8ae87a9a14588b14842b944d31192dd08ef19b7120
+[exit 0, 4.9s]
+  ok   deploy  (4.9s)
+  Reference scripts published and pop_attest's reward account registered (its publish handler ran).
+
+===================================================================================
+## 1. The issuer: 'Mock National ID Authority'
+===================================================================================
+  A mock personhood-credential issuer (zkbk Schnorr/Jubjub key). Its PAV oracle certifies at
+  most one PRF key per real-world identifier — the issuer's Sybil-resistance duty in the paper.
+
+### issuer.init  [10:20:52Z]  load 28.21 16.15 10.29
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer init mock-nid
+fund the admin wallet before registering: pop wallet fund mock-nid-admin 100
+issuer: mock-nid
+ipk_x: 3f823bea4b4939919c7117a734aa5d75789d9cfa244432f943c05e1e8fe1be18
+admin_wallet: mock-nid-admin
+admin_address: addr_test1qph5gq6xfenjh9k6wqfm7f6udg65r0v7lgyall3resh8rj9redzpc5z3g0nqm7umjcl4l32v8z46g2k7ruplkffkg70q9luqjh
+[exit 0, 0.7s]
+  ok   issuer.init  (0.7s)
+
+### wallet.fund.admin  [10:20:53Z]  load 28.21 16.15 10.29
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund mock-nid-admin 100
+funded mock-nid-admin with 100 ADA after 0.2s
+balance_lovelace: 100000000
+[exit 0, 1.5s]
+  ok   wallet.fund.admin  (1.5s)
+
+### issuer.register  [10:20:54Z]  load 28.21 16.15 10.29
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer register mock-nid
+registering issuer mock-nid: seed 101f898d1bcc3b61e5c0c6ba264cf755b2c6ea9069d4561bbebbc90ff57e265d#0, asset name 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300, admin 6f4403464e672b96da7013bf275c6a3541bd9efa09dffe23cc2e71c8
+submitted register-mock-nid transaction fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1; waiting for confirmation
+confirmed fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1 in block 992 (slot 995) after 1.5s
+tx_id: fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1
+asset_name: 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300
+issuer_ref: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300
+registry_utxo: fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0
+[exit 0, 3.9s]
+  ok   issuer.register  (3.9s)
+  On-chain issuer registry entry: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300
+  At registration the registry script checked that ipk is a Jubjub point not of small order and
+  that the datum's prf_base is H(ipk), from a hint (SPEC v1.2 §6.1).
+  
+  -- An adversary registers issuer keys of SMALL ORDER: the identity (0, 1) and (0, q-1) of order 2. --
+  The circuit binds the issuer key only through ipk_x and forces the key into the prime-order
+  subgroup, where x = 0 is the identity, under which anyone can sign: an entry with either key would
+  let anyone forge credentials for any number of nullifiers. Each Register is correct in every
+  other respect (the true H(ipk) with a valid hint, datum integers in [0, q), a 28-byte admin that
+  signs, the one-shot NFT named after a spent seed, an NFT-only registry output with the inline
+  datum) and is built with cardano-cli (pop-core refuses such keys before building). Control: the
+  same construction from the same seed with a key of prime order passes the evaluator; it is not
+  submitted. cardano-cli conway transaction build runs issuer_registry's minting purpose in the
+  ledger's evaluator, so nothing reaches the node.
+
+### small_order.wallet.new  [10:20:58Z]  load 29.55 16.63 10.49
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new squatter
+wallet: squatter
+address: addr_test1qzrellrdx03ja2xm6jt9lcshsz0w6dngdz9wvtyrxkw7kftflt04p09tnslz5hdmv2r473q07ccjcxmpgnrh95fllkhq3xesjx
+stake_address: stake_test1up5l4h6shj4ec032tkak9p6lgs8lvvfvrds5f3mj6yllmts554u0h
+payment_key_hash: 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25
+[exit 0, 0.7s]
+  ok   small_order.wallet.new  (0.7s)
+
+### small_order.wallet.fund  [10:20:59Z]  load 29.55 16.63 10.49
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund squatter 20
+funded squatter with 20 ADA after 0.2s
+balance_lovelace: 20000000
+[exit 0, 1.5s]
+  ok   small_order.wallet.fund  (1.5s)
+
+### small_order.prime.files  [10:21:02Z]  load 29.27 16.78 10.58
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py register-entry --key prime --seed 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --wallet /Users/etairi/dev/research/cardano/demo/state/wallets/squatter/wallet.json --deployment /Users/etairi/dev/research/cardano/deploy/deployment.json --pp /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/pp.json --out-dir /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/prime
+key: prime (order ell)
+ipk_x: 26001975187019340419249799018464902039668219386178085938812779437071422240129
+ipk_y: 26013227221353167176688795766086717613754506755347723489663756734772785502002
+h_ipk: (47399529679856411357923705795563762025306870688618976137627335140766087894425, 37217472244906576963837826502834201302147213354010563976731996597900045580479) (prf_hint counter 2)
+asset_name: 49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d (from the seed 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0)
+rule: holds  datum integers in [0, q)
+rule: holds  len(admin) = 28
+rule: holds  admin signs
+rule: holds  ipk on Jubjub
+rule: holds  ipk not of small order
+rule: holds  prf_base = H(ipk), from the hint
+build_args: /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/prime/build-args.txt
+[exit 0, 0.5s]
+  ok   small_order.prime.files  (0.5s)
+
+### small_order.prime.build  [10:21:02Z]  load 29.27 16.78 10.58
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --tx-in-collateral 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --tx-out addr_test1wr63q6ag9jqjwcm9e89seua4zdqz2le73sagxkptgdr2jygx7hjkw+2129140+1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d --tx-out-inline-datum-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/prime/datum.json --mint 1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d --mint-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#1 --mint-plutus-script-v3 --mint-reference-tx-in-redeemer-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/prime/redeemer.json --policy-id f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 --required-signer-hash 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 --change-address addr_test1qzrellrdx03ja2xm6jt9lcshsz0w6dngdz9wvtyrxkw7kftflt04p09tnslz5hdmv2r473q07ccjcxmpgnrh95fllkhq3xesjx --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/prime/body.json
+Estimated transaction fee: 317350 Lovelace
+[exit 0, 0.8s]
+  ok   small_order.prime.build  (0.8s)
+  control (prime-order key): accepted by the evaluator; Estimated transaction fee: 317350 Lovelace (not submitted)
+
+### small_order.identity.files  [10:21:03Z]  load 29.27 16.78 10.58
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py register-entry --key identity --seed 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --wallet /Users/etairi/dev/research/cardano/demo/state/wallets/squatter/wallet.json --deployment /Users/etairi/dev/research/cardano/deploy/deployment.json --pp /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/pp.json --out-dir /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity
+key: identity (order 1)
+ipk_x: 0
+ipk_y: 1
+h_ipk: (41036725780588864939268215414683197519881242848161805363541346147045629134406, 5790824095183054475265153185622091445819254540990870545168067225790740324872) (prf_hint counter 0)
+asset_name: 49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d (from the seed 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0)
+rule: holds  datum integers in [0, q)
+rule: holds  len(admin) = 28
+rule: holds  admin signs
+rule: holds  ipk on Jubjub
+rule: FAILS  ipk not of small order
+rule: holds  prf_base = H(ipk), from the hint
+build_args: /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity/build-args.txt
+[exit 0, 0.5s]
+  ok   small_order.identity.files  (0.5s)
+
+### small_order.identity.build  [10:21:04Z]  load 29.27 16.78 10.58
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --tx-in-collateral 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --tx-out addr_test1wr63q6ag9jqjwcm9e89seua4zdqz2le73sagxkptgdr2jygx7hjkw+1836060+1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d --tx-out-inline-datum-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity/datum.json --mint 1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d --mint-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#1 --mint-plutus-script-v3 --mint-reference-tx-in-redeemer-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity/redeemer.json --policy-id f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 --required-signer-hash 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 --change-address addr_test1qzrellrdx03ja2xm6jt9lcshsz0w6dngdz9wvtyrxkw7kftflt04p09tnslz5hdmv2r473q07ccjcxmpgnrh95fllkhq3xesjx --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/identity/body.json
+Command failed: transaction build
+Error: The following scripts have execution failures:
+the script for policyId 0 (in ascending order of the PolicyIds) failed with: 
+Script hash: 581cf5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+Script language: PlutusV3
+Protocol version: Version 11
+Script arguments: 
+   ScriptInfo: MintingScript f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+   TxInfo:
+     TxId: 835795a45a5976b75ecf58b452a5f968b42958037f85627fbe7f606ef77fbbc4
+     Inputs: [ 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1!0 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,20000000)]})]}} addressed to
+                                                                                       PubKeyCredential: 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 (StakingHash PubKeyCredential: 69fadf50bcab9c3e2a5dbb62875f440ff6312c1b6144c772d13ffdae)
+                                                                                       with datum
+                                                                                       no datum
+                                                                                       with referenceScript
+                                                                                        ]
+     Reference inputs: [ c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7!1 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,19028650)]})]}} addressed to
+                                                                                                 ScriptCredential: ebb18a12777410738fdeaa77ec0fd582685d677b6b34de9a6e3b6d7e (no staking credential)
+                                                                                                 with datum
+                                                                                                 no datum
+                                                                                                 with referenceScript
+                                                                                                 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 ]
+     Outputs: [ - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,1836060)]}),(f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911,Map {unMap = [(0x49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d,1)]})]}} addressed to
+                  ScriptCredential: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 (no staking credential)
+                  with datum
+                  inline datum :  <0,
+                  1,
+                  41036725780588864939268215414683197519881242848161805363541346147045629134406,
+                  5790824095183054475265153185622091445819254540990870545168067225790740324872,
+                  0,
+                  h5/8bTPjLqjb1JZf4heAnu02aGiK5iyDNZ3rJQ==,
+                  ZGVtbzogUmVnaXN0ZXIgdGVzdCBlbnRyeSwgbm8gYXV0aG9yaXphdGlvbg==>
+                  with referenceScript
+
+              , - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,18163940)]})]}} addressed to
+                  PubKeyCredential: 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 (StakingHash PubKeyCredential: 69fadf50bcab9c3e2a5dbb62875f440ff6312c1b6144c772d13ffdae)
+                  with datum
+                  no datum
+                  with referenceScript
+                   ]
+     Fee: 0
+     Value minted: UnsafeMintValue {unMintValue = Map {unMap = [(f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911,Map {unMap = [(0x49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d,1)]})]}}
+     TxCerts: []
+     Wdrl: []
+     Valid range: (-∞ , +∞)
+     Signatories: [879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25]
+     Redeemers: [ ( Minting f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+                , <<TkYNDSlJlLsLZbbeDfUWVjHU9h7kydnwTqBUcnS2DLE=, 0>,
+                <0,
+                [],
+                19420252830106758741054456608975763784190016938202432673376746795921897962253,
+                50364264458760070552390446878209800661020010176138138248639360994426358981693,
+                44352276385454568902981768901850347591131506170033599392912264808695781031218,
+                3340495849690504592988517560822968567711534103461334033366889445702188284096,
+                19315148251482845827414879312642816618168868747122923309599964086006412232562,
+                41036725780588864939268215414683197519881242848161805363541346147045629134406,
+                5790824095183054475265153185622091445819254540990870545168067225790740324872>> ) ]
+     Datums: []
+     Votes: []
+     Proposal Procedures: []
+     Current Treasury Amount: 
+     Treasury Donation: 
+   Redeemer:
+     <<TkYNDSlJlLsLZbbeDfUWVjHU9h7kydnwTqBUcnS2DLE=, 0>,
+     <0,
+     [],
+     19420252830106758741054456608975763784190016938202432673376746795921897962253,
+     50364264458760070552390446878209800661020010176138138248639360994426358981693,
+     44352276385454568902981768901850347591131506170033599392912264808695781031218,
+     3340495849690504592988517560822968567711534103461334033366889445702188284096,
+     19315148251482845827414879312642816618168868747122923309599964086006412232562,
+     41036725780588864939268215414683197519881242848161805363541346147045629134406,
+     5790824095183054475265153185622091445819254540990870545168067225790740324872>>
+Script evaluation error: An error has occurred:
+The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'.
+Caused by: (error)
+Script execution logs: 
+Script base64 encoded arguments: 2Hmf2Hmfn9h5n9h5n1ggTkYNDSlJlLsLZbbeDfUWVjHU9h7kydnwTqBUcnS2DLEA/9h5n9h5n9h5n1gch5/8bTPjLqjb1JZf4heAnu02aGiK5iyDNZ3rJf/YeZ/YeZ/YeZ9YHGn631C8q5w+Kl27YodfRA/2MSwbYUTHctE//a7/////oUChQBoBMS0A2HmA2HqA////n9h5n9h5n1ggwMtRXOIgsWnJ7HTlkWeYRJC+mXvCPxgdo1TzEsVbLrcB/9h5n9h5n9h6n1gc67GKEnd0EHOP3qp37A/VgmhdZ3trNN6abjttfv/YeoD/oUChQBoBIlqq2HmA2HmfWBz1EGuoLIEnY2XJywzztRNAJX8+jDqDWCtDRqkR/////5/YeZ/YeZ/Yep9YHPUQa6gsgSdjZcnLDPO1E0Alfz6MOoNYK0NGqRH/2HqA/6JAoUAaABwEHFgc9RBrqCyBJ2NlycsM87UTQCV/Pow6g1grQ0apEaFYIEnCldLFQ18xhEBXqJE0NsczhnEGDz4Hcatdu9enJi6NAdh7n9h5nwABwlggWrn2tLG/zURJbrSDYK2xRhDX1WbWQ+cwjuSQpAb6hkbCWCAMzX2Dg5bBBpwbonus82oN1rf6rKse3+tw5z96QxJiCABYHIef/G0z4y6o29SWX+IXgJ7tNmhoiuYsgzWd6yVYK2RlbW86IFJlZ2lzdGVyIHRlc3QgZW50cnksIG5vIGF1dGhvcml6YXRpb27//9h6gP/YeZ/YeZ/YeZ9YHIef/G0z4y6o29SWX+IXgJ7tNmhoiuYsgzWd6yX/2Hmf2Hmf2HmfWBxp+t9QvKucPipdu2KHX0QP9jEsG2FEx3LRP/2u/////6FAoUAaARUo5Nh5gNh6gP//AKFYHPUQa6gsgSdjZcnLDPO1E0Alfz6MOoNYK0NGqRGhWCBJwpXSxUNfMYRAV6iRNDbHM4ZxBg8+B3GrXbvXpyYujQGAoNh5n9h5n9h5gNh6gP/YeZ/Ye4DYeoD//59YHIef/G0z4y6o29SWX+IXgJ7tNmhoiuYsgzWd6yX/odh5n1gc9RBrqCyBJ2NlycsM87UTQCV/Pow6g1grQ0apEf/YeZ/YeZ9YIE5GDQ0pSZS7C2W23g31FlYx1PYe5MnZ8E6gVHJ0tgyxAP/YeZ8AgMJYICrveTx0D+t8dnDeaGC9QpKP5wY/gcoWvjaCo9iJ8DsNwlggb1kp2w2EymuGZnFrI2nfvZIvbIxKhgADW3eCwPyh5D3CWCBiDn+zqL8TyZmaPulHFLs+IY9zi8iqZ7nCmRr8bbZ9MsJYIAdip1WFKmacOsMLoMfUI8edyJWp9/ZHQN2HtEPvhjjAwlggKrP8ivVZarj/VeoVHfKmqUpW7mfuzEk0vU9zCpY8R3LCWCBaufa0sb/NRElutINgrbFGENfVZtZD5zCO5JCkBvqGRsJYIAzNfYODlsEGnBuie6zzag3Wt/qsqx7f63DnP3pDEmII//+gWCCDV5WkWll2t17PWLRSpflotClYA3+FYn++f2Bu93+7xKCA2HqA2HqA/9h5n9h5n1ggTkYNDSlJlLsLZbbeDfUWVjHU9h7kydnwTqBUcnS2DLEA/9h5nwCAwlggKu95PHQP63x2cN5oYL1Cko/nBj+Byha+NoKj2InwOw3CWCBvWSnbDYTKa4ZmcWsjad+9ki9sjEqGAANbd4LA/KHkPcJYIGIOf7OovxPJmZo+6UcUuz4hj3OLyKpnucKZGvxttn0ywlggB2KnVYUqZpw6wwugx9Qjx53Ilan39kdA3Ye0Q++GOMDCWCAqs/yK9VlquP9V6hUd8qapSlbuZ+7MSTS9T3MKljxHcsJYIFq59rSxv81ESW60g2CtsUYQ19Vm1kPnMI7kkKQG+oZGwlggDM19g4OWwQacG6J7rPNqDda3+qyrHt/rcOc/ekMSYgj//9h5n1gc9RBrqCyBJ2NlycsM87UTQCV/Pow6g1grQ0apEf//
+Script base64 encoded bytes: WRBqAQEAKYAKuiq6GroKq5+queqrnauaSIiIiWYAMwATADN1QBEiMjIzABABAEIlmACADADiZGSzABM3IgDAAxWYAJm48AYAGJurMAoAKAKgEImYAgAhgHABoBA3XGAQACYBYAKASFL1ve2MEjAHMAgAGbh0gApGAOYBBgEGAQADIwBzAIMAgAGbh0gAJGAOYBBgEGAQYBBgEGAQYBBgEAAzcSkABIwBzAIMAgwCDAIABkYA5gEGAQYBBgEGAQACkREREREUwATASALmAiAXIiMjMiMwAgAgASJZgAgAwA4mRkswATNyIAwAMVmACZuPAGABibrTAWACgCoCiJmAIAIYDQAaAoN1xgKAAmAuACgKjMA4AQAMUgAJERmRLMAEAGAFFZgAmAuADEyWYAJm483XGAmACAJEwDjdaYCgAMUoICQwFgAYASAoQFApQMwDQAwApEswATAHMA83VABRMjIyMjIyMpgAm64wGgAZutMBoAebrTAaAGm60wGgBZutMBoASbrTAaADm64wGgAkiIiIlmACYEQBEA+LID4YDQAJgMgAmAwACYC4AJgLAAmAqACYCBuqACiyAckRkZgAgAm6wwBzARN1QAZEswAQAYpQiswATNx5uuMBUAEAOKUYmYAQARgLAAoCBATSWYAJgCAAxM3EAApBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HRSggGkiIiIjKYAJgKm6oAGREZLMAEwHgAYmSzABM3XmA8YDZuqMB4wGzdUACZulSACMwHTdSAIl64IrMAGYAJurMBYwGzdUADAEgBoBSKzABM3XpgED2HqAADAUMBs3VAAxMlmACZuHSAEMBs3VAAxMjMAsAEQATAfMBw3VAAxZAaGAmYDZuqABiyAyiyAyiyAyMB0AGLIDYyMwAQAQBCJZgAgAxS9cETMiWYAJm4hIACYAJurMBgwHTdUAFAGgCoBqJmA+AEZgCACAAxMwBABAAUBsYDwAJgPgAoDiYDIBCREswATAQADiZGZEswATATABiZGRkswATAjACiZLMAEwFzAfN1QAMTIyMyJZgAmBQAHFZgAmA2YEZuqAGiZGRkZGRkZGRlMAE3WmBgADN1pgYAEzdaYGAA83WmBgANN1pgYACzdaYGAAk3WmBgAHN1pgYABJEREREswATA5AJiZGYAIAJusMDkBEiWYAIAMB2JkZgBgBmB4AEbrTA6ABQOEWQNgwMAATAvABMC4AEwLQATAsABMCsAEwKgATApABMCQ3VADRZAiRZAlG60wJQATdcYEoARgSgAmBAbqgAYsgPDAiADiyBAMCEAEwIQATAcN1QAkVmACYCwAMVmACYDhuqAEgBRZAdRZAaIDQVmACYCJgMm6oAKMwATAaN1QAUjAeMB8wHzAfMB8wHzAfABkREZkSzABMBUASKzABM3EACJBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HRWYAJgKgBxWYAJm4gANIIKAgIDg//////vf5f+/gaT7zqqAu+iEiLDnmYOp386ppp3tvg6KzABM3DmbhjNwQAhm4YzcCACAEkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wckEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wcZuGM3BGbgkgBABgBUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DombhzNwxm4IAMzcMZuBM3AJACABAApBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HJBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HGbhjNwAAIASQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfB0UoIDyKUEB5FKCA8ilBAeRSggPDNwxm4IAQARIIKAgIDg//////vf5f+/gaT7zqqAu+iEiLDnmYOp386ppp3tvg4zcMZuCADADSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4Om4BIAKRgPGA+YD5gPmA+YD5gPmA+ADIzcMZvKShMAFIACkD9ABXGEggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DpvJSgkRERFMAEwJAB5gSGBKAPIlmACADFIACJgDGYAQARgTgAoEiRGRm4o3KGbikiElQ0lQMTc5LVBPUC9kZGgvaGFzaC10by1jdXJ2ZS1iMjU2L3YxAAAAE3KGbikiASVDSVAxNzktUE9QL2RkaC9oYXNoLXRvLWN1cnZlLWIyNTYvdjEBAAATNxQARmAGkAQACkREZLMAEyMwAQATdYYFRgTm6oBgiWYAIAMUoRWYAJm68wKzAoN1RgVgAgDxSjEzACACMCwAFAmIFKKzABmACbqzAaMCY3VALwDYAKAqiZLMAFZgAmAmbrTAqMCc3VAAxWYAJgJm60wIjAnN1QAMVmACYCZutMB8wJzdUADFZgAmAmbrTAgMCc3VAAxWYAJgJm60wGzAnN1QAMTNw6QHBuNN1xgNGBObqgAYpQQJUUoIEqKUECVFKCBKilBAlRWYAJmAoAwbrjAaMCc3VAAxMyJZgAmZEZkRgSGbhjNwJgCmbgQAQAjNwRm4YwBgAkggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DgAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DjNwxm4IAIAJIIKAgIDg//////vf5f+/gaT7zqqAu+iEiLDnmYOp386ppp3tvg4zcMZuCABABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4ON1pgWGBSbqgAzdaYEhgUm6oAOKzABMyJZgAzABMCIAKlClFApRWYAMwATAiABpQpRQKUZgAmBEZuGM3AGbggAgAjNwQAIAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfB1KFKKBSilBApRSggUjdaYFhgUm6oAM3WmBIYFJuqADiZuvN05kswAVmACYD5utMC0wKjdUARFZgAmbiTdaYFpgVG6oAhIECJm4czAHAHN1hgSmBUbqgCDdaYFpgVG6oAiKUEChFKCBQiZLMAEymACADN1hgTmBYbqgCqQACACIiWYAIAUUoxMlmACZGSzABMCsAGKUYmbhzNwxm4IzcMZuCADADSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGAoYBQAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfByQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YzcEkAcYBIAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfByBeM3DGbggAQAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DjAQMwCwBQAozABAEmBmAHMBIAJAERSggWjdaYGIASBeiZGSzABmACYE5m4YzccAEkD8kAJN1pgSmBabqgC5m4YzcEACACkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wckRLMAEzcQkAAAFFZgAmbiAAkggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DorMAEzcOZuGM3BGbhjNwQAQASQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YwEzAJABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGAQACkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wdFZgAmbiEggICAgPD//////e/y/9+A0r2nlcCdtIKE2PPMwdSv55TTzrafBwAogBxmACAHShSigXEC5FKCBcilBAuRSggXEVmACswAZgAm60wJTAtN1QBcAGbrTAmMC03VAFzdaYEJgWm6oAtARRWYAMwATdaYExgWm6oAubrTAhMC03VAFzdaYEBgWm6oAubrTASMC03VAFoCKKzABmACbrTAgMC03VAFzdaYCRgWm6oAubrTAPMC03VAFzdaYEZgWm6oAtARRWYAMwATAkN1pgHmBabqgC6UKUUCtFKMZgAmBObrTAjMC03VAF0oUooFZArRSggVopQQK0UoIFaJmBeYB5gWm6oAszAvMCMwLTdUAWl64IsgVosgVjANABMwBwATdaYFxgVm6oAmLIFIzcUZgFJAIG40AEAGLIFAzcUkURQ0lQMTc5LVBPUC9pcGsvdjEAMwCUgQDdaYFhgUm6oAM3TmYFZgQmBSbqgAzMCswIjApN1QAaXrgilBAnRSggTjcEkHF9UPHtetfDQUx0/PVm23/tUlD+19f5w9J7V8f0xX7l53HMVIKbgEgAYpQQJUUoIEqYAJusMB4wJjdUAvANgAoB6LIEiLIEg3KGbikiARRDSVAxNzktUE9QL2lzc3Vlci92MQAzcUbrjAoMCU3VACTABSjSAEm60wIDAlN1QAi8kRMpgAgAzMBc3VmAeYDZuqAMACpRQARESzABACiADEymACAJMCIAOZLMAEAOJm4g3WmA+AEkABFKCA6N1xgOgAoAgwIAAkB4gMDAZN1QARuuMBwwGTdUAJFZgAmAmAHEyMyIzIlmACYCoAMVmACYDxuqAGgBRZAfRWYAJgMAAxWYAJgPG6oAaAFFkB9FkBwgOBMlmACYChgOG6oAGJkZLMAEwGTAeN1QAMTIzIlmACAFFKMVmACYEwAUTJZgAmA6brTAjABiZLMAEwGzAjN1QBMTIzATABFZgAmYCQCxuuMBgwJTdUADFZgAmA4YEhuqANiZLMAEzcObrTApMCY3VAAm60wKTAmN1QAUVmACZuHN1pgQmBMbqgATdaYEJgTG6oAKKzABM3Dm60wHjAmN1QAJutMB4wJjdUAFFZgAmbhzdaYD5gTG6oAE3WmA+YExuqACiswATNx5uuMBkwJjdUACbrjAZMCY3VABRMBI3WmA0YExuqABilBAkRSggSIpQQJEUoIEiKUECRMAE3WGA6YEpuqAWgDQAkA5EzcOkADMAE3VmAyYEpuqAWgDQAkBUgRosgRjAnMCQ3VAExZAiG64wIgAYASBCMCUAKACgRkCMZgOG6swGzAgN1RgNmBAbqgAwARSgbrjAiMB83VAAxZAdGBCYDxuqMCEwHjdUYDJgPG6oAEwIDAdN1QAMWQGxkZgAgAm6wwIDAdN1QBxEswAQAYpgQPYeoAAiZLMAEzdeYERgPm6oAEAWJm6VIAAzAhABS9cETMAMAMwIwAkB0YEIAKA+MBs3VACGA6ACYDpgPAAmAybqgBIsgLkBcMBgwGQByKTRNlZABE=
+
+CallStack (from HasCallStack):
+  fromExceptTCli, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:298:7 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionBuildCmd, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:102:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionCmds, called at src/Cardano/CLI/EraBased/Run.hs:61:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runCmds, called at src/Cardano/CLI/EraBased/Run.hs:35:35 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runAnyEraCommand, called at src/Cardano/CLI/Run.hs:56:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.Run
+  runClientCommand, called at app/cardano-cli.hs:58:14 in cardano-cli-11.0.0.0-DP01eOLXcc22wWHvPuOBL9-cardano-cli:Main
+
+[exit 1, 0.7s]
+  ok   small_order.identity.build  refused as expected (exit 1): issuer_registry refuses an ipk of small order (SPEC v1.2 §6.1)
+  evaluation: the script for policyId 0 (in ascending order of the PolicyIds) failed: The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'. (script f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911)
+
+### small_order.order2.files  [10:21:05Z]  load 29.27 16.78 10.58
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py register-entry --key order2 --seed 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --wallet /Users/etairi/dev/research/cardano/demo/state/wallets/squatter/wallet.json --deployment /Users/etairi/dev/research/cardano/deploy/deployment.json --pp /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/pp.json --out-dir /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/order2
+key: order2 (order 2)
+ipk_x: 0
+ipk_y: 52435875175126190479447740508185965837690552500527637822603658699938581184512
+h_ipk: (41036725780588864939268215414683197519881242848161805363541346147045629134406, 5790824095183054475265153185622091445819254540990870545168067225790740324872) (prf_hint counter 0)
+asset_name: 49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d (from the seed 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0)
+rule: holds  datum integers in [0, q)
+rule: holds  len(admin) = 28
+rule: holds  admin signs
+rule: holds  ipk on Jubjub
+rule: FAILS  ipk not of small order
+rule: holds  prf_base = H(ipk), from the hint
+build_args: /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/order2/build-args.txt
+[exit 0, 0.5s]
+  ok   small_order.order2.files  (0.5s)
+
+### small_order.order2.build  [10:21:05Z]  load 29.27 16.78 10.58
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --tx-in-collateral 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1#0 --tx-out addr_test1wr63q6ag9jqjwcm9e89seua4zdqz2le73sagxkptgdr2jygx7hjkw+1982600+1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d --tx-out-inline-datum-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/order2/datum.json --mint 1 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d --mint-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#1 --mint-plutus-script-v3 --mint-reference-tx-in-redeemer-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/order2/redeemer.json --policy-id f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 --required-signer-hash 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 --change-address addr_test1qzrellrdx03ja2xm6jt9lcshsz0w6dngdz9wvtyrxkw7kftflt04p09tnslz5hdmv2r473q07ccjcxmpgnrh95fllkhq3xesjx --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order/order2/body.json
+Command failed: transaction build
+Error: The following scripts have execution failures:
+the script for policyId 0 (in ascending order of the PolicyIds) failed with: 
+Script hash: 581cf5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+Script language: PlutusV3
+Protocol version: Version 11
+Script arguments: 
+   ScriptInfo: MintingScript f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+   TxInfo:
+     TxId: 46dea0e5e0a1f94df855eb764bd3f3d6eb78a158040210a6e8d60b4a45508a84
+     Inputs: [ 4e460d0d294994bb0b65b6de0df5165631d4f61ee4c9d9f04ea0547274b60cb1!0 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,20000000)]})]}} addressed to
+                                                                                       PubKeyCredential: 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 (StakingHash PubKeyCredential: 69fadf50bcab9c3e2a5dbb62875f440ff6312c1b6144c772d13ffdae)
+                                                                                       with datum
+                                                                                       no datum
+                                                                                       with referenceScript
+                                                                                        ]
+     Reference inputs: [ c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7!1 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,19028650)]})]}} addressed to
+                                                                                                 ScriptCredential: ebb18a12777410738fdeaa77ec0fd582685d677b6b34de9a6e3b6d7e (no staking credential)
+                                                                                                 with datum
+                                                                                                 no datum
+                                                                                                 with referenceScript
+                                                                                                 f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 ]
+     Outputs: [ - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,1982600)]}),(f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911,Map {unMap = [(0x49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d,1)]})]}} addressed to
+                  ScriptCredential: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 (no staking credential)
+                  with datum
+                  inline datum :  <0,
+                  52435875175126190479447740508185965837690552500527637822603658699938581184512,
+                  41036725780588864939268215414683197519881242848161805363541346147045629134406,
+                  5790824095183054475265153185622091445819254540990870545168067225790740324872,
+                  0,
+                  h5/8bTPjLqjb1JZf4heAnu02aGiK5iyDNZ3rJQ==,
+                  ZGVtbzogUmVnaXN0ZXIgdGVzdCBlbnRyeSwgbm8gYXV0aG9yaXphdGlvbg==>
+                  with referenceScript
+
+              , - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,18017400)]})]}} addressed to
+                  PubKeyCredential: 879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25 (StakingHash PubKeyCredential: 69fadf50bcab9c3e2a5dbb62875f440ff6312c1b6144c772d13ffdae)
+                  with datum
+                  no datum
+                  with referenceScript
+                   ]
+     Fee: 0
+     Value minted: UnsafeMintValue {unMintValue = Map {unMap = [(f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911,Map {unMap = [(0x49c295d2c5435f31844057a8913436c7338671060f3e0771ab5dbbd7a7262e8d,1)]})]}}
+     TxCerts: []
+     Wdrl: []
+     Valid range: (-∞ , +∞)
+     Signatories: [879ffc6d33e32ea8dbd4965fe217809eed3668688ae62c83359deb25]
+     Redeemers: [ ( Minting f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+                , <<TkYNDSlJlLsLZbbeDfUWVjHU9h7kydnwTqBUcnS2DLE=, 0>,
+                <0,
+                [],
+                19420252830106758741054456608975763784190016938202432673376746795921897962253,
+                50364264458760070552390446878209800661020010176138138248639360994426358981693,
+                44352276385454568902981768901850347591131506170033599392912264808695781031218,
+                3340495849690504592988517560822968567711534103461334033366889445702188284096,
+                19315148251482845827414879312642816618168868747122923309599964086006412232562,
+                41036725780588864939268215414683197519881242848161805363541346147045629134406,
+                5790824095183054475265153185622091445819254540990870545168067225790740324872>> ) ]
+     Datums: []
+     Votes: []
+     Proposal Procedures: []
+     Current Treasury Amount: 
+     Treasury Donation: 
+   Redeemer:
+     <<TkYNDSlJlLsLZbbeDfUWVjHU9h7kydnwTqBUcnS2DLE=, 0>,
+     <0,
+     [],
+     19420252830106758741054456608975763784190016938202432673376746795921897962253,
+     50364264458760070552390446878209800661020010176138138248639360994426358981693,
+     44352276385454568902981768901850347591131506170033599392912264808695781031218,
+     3340495849690504592988517560822968567711534103461334033366889445702188284096,
+     19315148251482845827414879312642816618168868747122923309599964086006412232562,
+     41036725780588864939268215414683197519881242848161805363541346147045629134406,
+     5790824095183054475265153185622091445819254540990870545168067225790740324872>>
+Script evaluation error: An error has occurred:
+The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'.
+Caused by: (error)
+Script execution logs: 
+Script base64 encoded arguments: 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
+Script base64 encoded bytes: WRBqAQEAKYAKuiq6GroKq5+queqrnauaSIiIiWYAMwATADN1QBEiMjIzABABAEIlmACADADiZGSzABM3IgDAAxWYAJm48AYAGJurMAoAKAKgEImYAgAhgHABoBA3XGAQACYBYAKASFL1ve2MEjAHMAgAGbh0gApGAOYBBgEGAQADIwBzAIMAgAGbh0gAJGAOYBBgEGAQYBBgEGAQYBBgEAAzcSkABIwBzAIMAgwCDAIABkYA5gEGAQYBBgEGAQACkREREREUwATASALmAiAXIiMjMiMwAgAgASJZgAgAwA4mRkswATNyIAwAMVmACZuPAGABibrTAWACgCoCiJmAIAIYDQAaAoN1xgKAAmAuACgKjMA4AQAMUgAJERmRLMAEAGAFFZgAmAuADEyWYAJm483XGAmACAJEwDjdaYCgAMUoICQwFgAYASAoQFApQMwDQAwApEswATAHMA83VABRMjIyMjIyMpgAm64wGgAZutMBoAebrTAaAGm60wGgBZutMBoASbrTAaADm64wGgAkiIiIlmACYEQBEA+LID4YDQAJgMgAmAwACYC4AJgLAAmAqACYCBuqACiyAckRkZgAgAm6wwBzARN1QAZEswAQAYpQiswATNx5uuMBUAEAOKUYmYAQARgLAAoCBATSWYAJgCAAxM3EAApBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HRSggGkiIiIjKYAJgKm6oAGREZLMAEwHgAYmSzABM3XmA8YDZuqMB4wGzdUACZulSACMwHTdSAIl64IrMAGYAJurMBYwGzdUADAEgBoBSKzABM3XpgED2HqAADAUMBs3VAAxMlmACZuHSAEMBs3VAAxMjMAsAEQATAfMBw3VAAxZAaGAmYDZuqABiyAyiyAyiyAyMB0AGLIDYyMwAQAQBCJZgAgAxS9cETMiWYAJm4hIACYAJurMBgwHTdUAFAGgCoBqJmA+AEZgCACAAxMwBABAAUBsYDwAJgPgAoDiYDIBCREswATAQADiZGZEswATATABiZGRkswATAjACiZLMAEwFzAfN1QAMTIyMyJZgAmBQAHFZgAmA2YEZuqAGiZGRkZGRkZGRlMAE3WmBgADN1pgYAEzdaYGAA83WmBgANN1pgYACzdaYGAAk3WmBgAHN1pgYABJEREREswATA5AJiZGYAIAJusMDkBEiWYAIAMB2JkZgBgBmB4AEbrTA6ABQOEWQNgwMAATAvABMC4AEwLQATAsABMCsAEwKgATApABMCQ3VADRZAiRZAlG60wJQATdcYEoARgSgAmBAbqgAYsgPDAiADiyBAMCEAEwIQATAcN1QAkVmACYCwAMVmACYDhuqAEgBRZAdRZAaIDQVmACYCJgMm6oAKMwATAaN1QAUjAeMB8wHzAfMB8wHzAfABkREZkSzABMBUASKzABM3EACJBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HRWYAJgKgBxWYAJm4gANIIKAgIDg//////vf5f+/gaT7zqqAu+iEiLDnmYOp386ppp3tvg6KzABM3DmbhjNwQAhm4YzcCACAEkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wckEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wcZuGM3BGbgkgBABgBUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DombhzNwxm4IAMzcMZuBM3AJACABAApBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HJBBQEBAcH/////97/L/38DSfedVQF30QkRYc8zB1O/nVNNO9t8HGbhjNwAAIASQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfB0UoIDyKUEB5FKCA8ilBAeRSggPDNwxm4IAQARIIKAgIDg//////vf5f+/gaT7zqqAu+iEiLDnmYOp386ppp3tvg4zcMZuCADADSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4Om4BIAKRgPGA+YD5gPmA+YD5gPmA+ADIzcMZvKShMAFIACkD9ABXGEggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DpvJSgkRERFMAEwJAB5gSGBKAPIlmACADFIACJgDGYAQARgTgAoEiRGRm4o3KGbikiElQ0lQMTc5LVBPUC9kZGgvaGFzaC10by1jdXJ2ZS1iMjU2L3YxAAAAE3KGbikiASVDSVAxNzktUE9QL2RkaC9oYXNoLXRvLWN1cnZlLWIyNTYvdjEBAAATNxQARmAGkAQACkREZLMAEyMwAQATdYYFRgTm6oBgiWYAIAMUoRWYAJm68wKzAoN1RgVgAgDxSjEzACACMCwAFAmIFKKzABmACbqzAaMCY3VALwDYAKAqiZLMAFZgAmAmbrTAqMCc3VAAxWYAJgJm60wIjAnN1QAMVmACYCZutMB8wJzdUADFZgAmAmbrTAgMCc3VAAxWYAJgJm60wGzAnN1QAMTNw6QHBuNN1xgNGBObqgAYpQQJUUoIEqKUECVFKCBKilBAlRWYAJmAoAwbrjAaMCc3VAAxMyJZgAmZEZkRgSGbhjNwJgCmbgQAQAjNwRm4YwBgAkggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DgAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DjNwxm4IAIAJIIKAgIDg//////vf5f+/gaT7zqqAu+iEiLDnmYOp386ppp3tvg4zcMZuCABABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4ON1pgWGBSbqgAzdaYEhgUm6oAOKzABMyJZgAzABMCIAKlClFApRWYAMwATAiABpQpRQKUZgAmBEZuGM3AGbggAgAjNwQAIAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfB1KFKKBSilBApRSggUjdaYFhgUm6oAM3WmBIYFJuqADiZuvN05kswAVmACYD5utMC0wKjdUARFZgAmbiTdaYFpgVG6oAhIECJm4czAHAHN1hgSmBUbqgCDdaYFpgVG6oAiKUEChFKCBQiZLMAEymACADN1hgTmBYbqgCqQACACIiWYAIAUUoxMlmACZGSzABMCsAGKUYmbhzNwxm4IzcMZuCADADSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGAoYBQAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfByQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YzcEkAcYBIAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfByBeM3DGbggAQAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DjAQMwCwBQAozABAEmBmAHMBIAJAERSggWjdaYGIASBeiZGSzABmACYE5m4YzccAEkD8kAJN1pgSmBabqgC5m4YzcEACACkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wckRLMAEzcQkAAAFFZgAmbiAAkggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DorMAEzcOZuGM3BGbhjNwQAQASQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YwEzAJABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGAQACkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wdFZgAmbiEggICAgPD//////e/y/9+A0r2nlcCdtIKE2PPMwdSv55TTzrafBwAogBxmACAHShSigXEC5FKCBcilBAuRSggXEVmACswAZgAm60wJTAtN1QBcAGbrTAmMC03VAFzdaYEJgWm6oAtARRWYAMwATdaYExgWm6oAubrTAhMC03VAFzdaYEBgWm6oAubrTASMC03VAFoCKKzABmACbrTAgMC03VAFzdaYCRgWm6oAubrTAPMC03VAFzdaYEZgWm6oAtARRWYAMwATAkN1pgHmBabqgC6UKUUCtFKMZgAmBObrTAjMC03VAF0oUooFZArRSggVopQQK0UoIFaJmBeYB5gWm6oAszAvMCMwLTdUAWl64IsgVosgVjANABMwBwATdaYFxgVm6oAmLIFIzcUZgFJAIG40AEAGLIFAzcUkURQ0lQMTc5LVBPUC9pcGsvdjEAMwCUgQDdaYFhgUm6oAM3TmYFZgQmBSbqgAzMCswIjApN1QAaXrgilBAnRSggTjcEkHF9UPHtetfDQUx0/PVm23/tUlD+19f5w9J7V8f0xX7l53HMVIKbgEgAYpQQJUUoIEqYAJusMB4wJjdUAvANgAoB6LIEiLIEg3KGbikiARRDSVAxNzktUE9QL2lzc3Vlci92MQAzcUbrjAoMCU3VACTABSjSAEm60wIDAlN1QAi8kRMpgAgAzMBc3VmAeYDZuqAMACpRQARESzABACiADEymACAJMCIAOZLMAEAOJm4g3WmA+AEkABFKCA6N1xgOgAoAgwIAAkB4gMDAZN1QARuuMBwwGTdUAJFZgAmAmAHEyMyIzIlmACYCoAMVmACYDxuqAGgBRZAfRWYAJgMAAxWYAJgPG6oAaAFFkB9FkBwgOBMlmACYChgOG6oAGJkZLMAEwGTAeN1QAMTIzIlmACAFFKMVmACYEwAUTJZgAmA6brTAjABiZLMAEwGzAjN1QBMTIzATABFZgAmYCQCxuuMBgwJTdUADFZgAmA4YEhuqANiZLMAEzcObrTApMCY3VAAm60wKTAmN1QAUVmACZuHN1pgQmBMbqgATdaYEJgTG6oAKKzABM3Dm60wHjAmN1QAJutMB4wJjdUAFFZgAmbhzdaYD5gTG6oAE3WmA+YExuqACiswATNx5uuMBkwJjdUACbrjAZMCY3VABRMBI3WmA0YExuqABilBAkRSggSIpQQJEUoIEiKUECRMAE3WGA6YEpuqAWgDQAkA5EzcOkADMAE3VmAyYEpuqAWgDQAkBUgRosgRjAnMCQ3VAExZAiG64wIgAYASBCMCUAKACgRkCMZgOG6swGzAgN1RgNmBAbqgAwARSgbrjAiMB83VAAxZAdGBCYDxuqMCEwHjdUYDJgPG6oAEwIDAdN1QAMWQGxkZgAgAm6wwIDAdN1QBxEswAQAYpgQPYeoAAiZLMAEzdeYERgPm6oAEAWJm6VIAAzAhABS9cETMAMAMwIwAkB0YEIAKA+MBs3VACGA6ACYDpgPAAmAybqgBIsgLkBcMBgwGQByKTRNlZABE=
+
+CallStack (from HasCallStack):
+  fromExceptTCli, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:298:7 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionBuildCmd, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:102:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionCmds, called at src/Cardano/CLI/EraBased/Run.hs:61:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runCmds, called at src/Cardano/CLI/EraBased/Run.hs:35:35 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runAnyEraCommand, called at src/Cardano/CLI/Run.hs:56:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.Run
+  runClientCommand, called at app/cardano-cli.hs:58:14 in cardano-cli-11.0.0.0-DP01eOLXcc22wWHvPuOBL9-cardano-cli:Main
+
+[exit 1, 0.9s]
+  ok   small_order.order2.build  refused as expected (exit 1): issuer_registry refuses an ipk of small order (SPEC v1.2 §6.1)
+  evaluation: the script for policyId 0 (in ascending order of the PolicyIds) failed: The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'. (script f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911)
+  The registry address afterwards: 1 UTxO(s), registry NFTs ['9712b7106c34e117…'] (the honest entry is f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300).
+  Which rule refused them: each refused build printed the script and its complete script context;
+  they are replayed offline (no devnet) with the deployed issuer_registry and with a build of it
+  without the small-order line.
+
+### small_order.replay  [10:21:06Z]  load 31.57 17.47 10.86
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/small_order_replay.py /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z
+onchain/plutus.json issuer_registry: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 (4205 bytes); rebuilt from an unmodified copy: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911, byte-identical: True
+rebuilt without `not_small_order(datum.ipk_x, datum.ipk_y),`: 816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07 (4080 bytes)
+run-20261003T101918Z identity:
+    the printed script: hash f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911, equal to the blueprint's: True; ScriptInfo MintingScript of it: True
+    deployed issuer_registry: ok=False (CPU 65,345,213, memory 190,488, consumed when it failed)
+    the same without the small-order line: ok=True (CPU 118,201,966, memory 319,503)
+run-20261003T101918Z order2:
+    the printed script: hash f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911, equal to the blueprint's: True; ScriptInfo MintingScript of it: True
+    deployed issuer_registry: ok=False (CPU 65,399,516, memory 190,494, consumed when it failed)
+    the same without the small-order line: ok=True (CPU 118,256,269, memory 319,509)
+OK: each refused Register breaks only the small-order rule
+[exit 0, 2.5s]
+  ok   small_order.replay  (2.5s)
+  replay: on each refused context the deployed issuer_registry fails and the same script without
+  the small-order line succeeds, so the small-order rule, and no other rule, refused them.
+
+===================================================================================
+## 2. Six persons get credentials; a Sybil issuance is refused
+===================================================================================
+  Issuance is entirely off-chain (Schnorr proofs of knowledge of K and of the holder key).
+
+### holder.init.alice  [10:21:09Z]  load 31.57 17.47 10.86
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init alice
+holder: alice
+holder_pk: 86ef7feac3aa7dc349a95eed8229933d28e61312f8c5e640202dbba4f1ec40ee
+[exit 0, 0.1s]
+  ok   holder.init.alice  (0.1s)
+
+### holder.request.alice  [10:21:09Z]  load 31.57 17.47 10.86
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request alice --issuer mock-nid --full-name alice --dob 1990-04-12 --citizenship 1 --id NID-001
+request: /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/mock-nid.json
+prf_point: 293246e7f7761006089cd13eccd50a9c0afc3dafab7d5bf69d2ed6eb71fc796b
+[exit 0, 0.3s]
+  ok   holder.request.alice  (0.3s)
+
+### issuer.issue.alice  [10:21:10Z]  load 31.57 17.47 10.86
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/mock-nid.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid1-20261003T102110Z.json
+admission: new
+revocation_id: 1
+adult_since: 13981 (2008-04-12)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.2s]
+  ok   issuer.issue.alice  (0.2s)
+
+### holder.accept.alice  [10:21:10Z]  load 31.57 17.47 10.86
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept alice --credential /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid1-20261003T102110Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/alice/credentials/mock-nid.json
+issuer: mock-nid
+adult_since: 13981 (2008-04-12)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+  ok   holder.accept.alice  (0.1s)
+
+### holder.init.bob  [10:21:10Z]  load 31.57 17.47 10.86
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init bob
+holder: bob
+holder_pk: 9faae630591bfe500c5ee912d0e5f6f1b535a31f2140b456d1c64e9abd800bca
+[exit 0, 0.1s]
+  ok   holder.init.bob  (0.1s)
+
+### holder.request.bob  [10:21:10Z]  load 31.57 17.47 10.86
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request bob --issuer mock-nid --full-name bob --dob 1985-11-30 --citizenship 1 --id NID-002
+request: /Users/etairi/dev/research/cardano/demo/state/holders/bob/requests/mock-nid.json
+prf_point: 20588cde1db235c0bcdbfc05bb65a681797b6f6197cb3c6212986c1019a0a325
+[exit 0, 0.2s]
+  ok   holder.request.bob  (0.2s)
+
+### issuer.issue.bob  [10:21:11Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/bob/requests/mock-nid.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid2-20261003T102111Z.json
+admission: new
+revocation_id: 2
+adult_since: 12386 (2003-11-30)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.2s]
+  ok   issuer.issue.bob  (0.2s)
+
+### holder.accept.bob  [10:21:11Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept bob --credential /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid2-20261003T102111Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/bob/credentials/mock-nid.json
+issuer: mock-nid
+adult_since: 12386 (2003-11-30)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+  ok   holder.accept.bob  (0.1s)
+
+### holder.init.carol  [10:21:11Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init carol
+holder: carol
+holder_pk: a399f8b67cb60608306e372a88c7465cab30d6dc41a32f760409b7d9d4f7802a
+[exit 0, 0.1s]
+  ok   holder.init.carol  (0.1s)
+
+### holder.request.carol  [10:21:11Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request carol --issuer mock-nid --full-name carol --dob 2001-02-28 --citizenship 1 --id NID-003
+request: /Users/etairi/dev/research/cardano/demo/state/holders/carol/requests/mock-nid.json
+prf_point: 6e76262e7d0f1f312c24f38f5fc7f035a899137dcd913daf8861b526d62a9d9d
+[exit 0, 0.2s]
+  ok   holder.request.carol  (0.2s)
+
+### issuer.issue.carol  [10:21:12Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/carol/requests/mock-nid.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid3-20261003T102112Z.json
+admission: new
+revocation_id: 3
+adult_since: 17955 (2019-02-28)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+  ok   issuer.issue.carol  (0.1s)
+
+### holder.accept.carol  [10:21:12Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept carol --credential /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid3-20261003T102112Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/carol/credentials/mock-nid.json
+issuer: mock-nid
+adult_since: 17955 (2019-02-28)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+  ok   holder.accept.carol  (0.1s)
+
+### holder.init.dave  [10:21:12Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init dave
+holder: dave
+holder_pk: 10b8277b80c255a15488fe44b6149ba7005b2dfd2e7e8885a7b45e35fb9d12f1
+[exit 0, 0.1s]
+  ok   holder.init.dave  (0.1s)
+
+### holder.request.dave  [10:21:12Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request dave --issuer mock-nid --full-name dave --dob 1979-07-01 --citizenship 1 --id NID-004
+request: /Users/etairi/dev/research/cardano/demo/state/holders/dave/requests/mock-nid.json
+prf_point: 4faf5b0d1c5ffd07c6eb842667234ea2698df44e8826bdb8d2a9a508bcab835e
+[exit 0, 0.2s]
+  ok   holder.request.dave  (0.2s)
+
+### issuer.issue.dave  [10:21:13Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/dave/requests/mock-nid.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid4-20261003T102113Z.json
+admission: new
+revocation_id: 4
+adult_since: 10043 (1997-07-01)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+  ok   issuer.issue.dave  (0.1s)
+
+### holder.accept.dave  [10:21:13Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept dave --credential /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid4-20261003T102113Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/dave/credentials/mock-nid.json
+issuer: mock-nid
+adult_since: 10043 (1997-07-01)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+  ok   holder.accept.dave  (0.1s)
+
+### holder.init.erin  [10:21:13Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init erin
+holder: erin
+holder_pk: 134e7ff7438c3b9ceae9072e6538207f2aa06876e261f7badd5c9429c221098b
+[exit 0, 0.0s]
+  ok   holder.init.erin  (0.0s)
+
+### holder.request.erin  [10:21:13Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request erin --issuer mock-nid --full-name erin --dob 1996-09-09 --citizenship 1 --id NID-005
+request: /Users/etairi/dev/research/cardano/demo/state/holders/erin/requests/mock-nid.json
+prf_point: 2099cec26b46bde70c2d18e85572126e00d91548d687ed8768fb6498537538b2
+[exit 0, 0.2s]
+  ok   holder.request.erin  (0.2s)
+
+### issuer.issue.erin  [10:21:13Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/erin/requests/mock-nid.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid5-20261003T102113Z.json
+admission: new
+revocation_id: 5
+adult_since: 16322 (2014-09-09)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+  ok   issuer.issue.erin  (0.1s)
+
+### holder.accept.erin  [10:21:14Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept erin --credential /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid5-20261003T102113Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/erin/credentials/mock-nid.json
+issuer: mock-nid
+adult_since: 16322 (2014-09-09)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+  ok   holder.accept.erin  (0.1s)
+  Alice..Erin are adults with unexpired credentials.
+  
+  Frank is underage (born 2012-01-01): he gets a credential, but cannot attest later.
+
+### holder.init.frank  [10:21:14Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init frank
+holder: frank
+holder_pk: 40ea3c010933fd3695c9d57ba057f01a7f6330dfd10957c53af86006133d8371
+[exit 0, 0.0s]
+  ok   holder.init.frank  (0.0s)
+
+### holder.request.frank  [10:21:14Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request frank --issuer mock-nid --full-name frank --dob 2012-01-01 --citizenship 1 --id NID-006
+request: /Users/etairi/dev/research/cardano/demo/state/holders/frank/requests/mock-nid.json
+prf_point: 50c91d5a1010203c0bd7ddd95b57542224d274564900b828c79785f972a4f7f1
+[exit 0, 0.2s]
+  ok   holder.request.frank  (0.2s)
+
+### issuer.issue.frank  [10:21:14Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/frank/requests/mock-nid.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid6-20261003T102114Z.json
+admission: new
+revocation_id: 6
+adult_since: 21915 (2030-01-01)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+  ok   issuer.issue.frank  (0.1s)
+
+### holder.accept.frank  [10:21:14Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept frank --credential /Users/etairi/dev/research/cardano/demo/state/credentials/mock-nid-rid6-20261003T102114Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/frank/credentials/mock-nid.json
+issuer: mock-nid
+adult_since: 21915 (2030-01-01)
+expiry: 21094 (2027-10-03)
+eligible_today: false
+[exit 0, 0.1s]
+  ok   holder.accept.frank  (0.1s)
+  
+  Mallory tries a SECOND credential under Alice's national id (NID-001) with a fresh key K.
+
+### holder.init.mallory  [10:21:15Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init mallory
+holder: mallory
+holder_pk: 62a83309797e23341f255efe3a2ef8576f3600fd24000ce550d7c9e87c4c8e2a
+[exit 0, 0.0s]
+  ok   holder.init.mallory  (0.0s)
+
+### holder.request.mallory  [10:21:15Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request mallory --issuer mock-nid --full-name mallory --dob 1988-03-03 --citizenship 1 --id NID-001
+request: /Users/etairi/dev/research/cardano/demo/state/holders/mallory/requests/mock-nid.json
+prf_point: 50a72c7981d744317a806dce7f905b5990d8fff97081853e716d6a760dd2f791
+[exit 0, 0.2s]
+  ok   holder.request.mallory  (0.2s)
+
+### issuer.issue.mallory  [10:21:15Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue mock-nid --request /Users/etairi/dev/research/cardano/demo/state/holders/mallory/requests/mock-nid.json
+error: PAV oracle: identifier already holds a credential for another PRF key (revocation_id 1); only a renewal with the same P_U is accepted
+[exit 1, 0.1s]
+  ok   issuer.issue.mallory  refused as expected (exit 1): PAV oracle: one PRF key per identifier (a different P_U for a known id is refused)
+
+===================================================================================
+## 3. Two DReps register and self-delegate
+===================================================================================
+  Whale delegates 9,000 ADA to its own DRep; Minnow delegates 300 ADA.
+
+### wallet.new.whale  [10:21:15Z]  load 30.96 17.58 10.94
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new whale
+wallet: whale
+address: addr_test1qpukfg295ywz7anr3pjawpmawadez2yf6na9zduwta7796dvkp4grs8glz7weggzh47re0yflg6hyptmq2y58n8r6l6q8ju9ve
+stake_address: stake_test1uzktq65pcr50308v5ypt6lpuhjyl5dtjq4as9z2ren3a0aqw7qcgd
+payment_key_hash: 7964a145a11c2f76638865d7077d775b912889d4fa51378e5f7de2e9
+[exit 0, 0.7s]
+  ok   wallet.new.whale  (0.7s)
+
+### wallet.new.minnow  [10:21:16Z]  load 30.16 17.63 10.99
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new minnow
+wallet: minnow
+address: addr_test1qr4xqearypylsxct42xsaxdpdspxk776a33fn88nhux22qkku8hzwypnhjhhd7rwu57c65pgplk65pn35hml6n5ejuvspcgza3
+stake_address: stake_test1urtwrm38zqemetmklphw20vd2q5qlmd2qec6talaf6vewxgusru4v
+payment_key_hash: ea6067a32049f81b0baa8d0e99a16c026b7bdaec62999cf3bf0ca502
+[exit 0, 0.6s]
+  ok   wallet.new.minnow  (0.6s)
+
+### wallet.fund.whale  [10:21:17Z]  load 30.16 17.63 10.99
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund whale 9000
+funded whale with 9000 ADA after 0.2s
+balance_lovelace: 9000000000
+[exit 0, 1.5s]
+  ok   wallet.fund.whale  (1.5s)
+
+### wallet.fund.minnow  [10:21:18Z]  load 30.16 17.63 10.99
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund minnow 300
+funded minnow with 300 ADA after 0.2s
+balance_lovelace: 300000000
+[exit 0, 1.5s]
+  ok   wallet.fund.minnow  (1.5s)
+
+### drep.register.whale  [10:21:20Z]  load 30.16 17.63 10.99
+$ /Users/etairi/dev/research/cardano/target/release/pop drep register whale
+registering DRep drep1wn8x4e0452vkzcdq8acazc5kmzdtkadzvjrxe07awah5gt8a07n (key hash 74ce6ae5f5a2996161a03f71d16296d89abb75a264866cbfdd776f44) and delegating whale's vote to it
+submitted drep-whale transaction 75acdde4babcc764af5e87d409d62fcf4558940c3cc08bc43047c88b4ffd948c; waiting for confirmation
+confirmed 75acdde4babcc764af5e87d409d62fcf4558940c3cc08bc43047c88b4ffd948c in block 1017 (slot 1020) after 0.2s
+tx_id: 75acdde4babcc764af5e87d409d62fcf4558940c3cc08bc43047c88b4ffd948c
+drep_id: drep1wn8x4e0452vkzcdq8acazc5kmzdtkadzvjrxe07awah5gt8a07n
+drep_key_hash: 74ce6ae5f5a2996161a03f71d16296d89abb75a264866cbfdd776f44
+[exit 0, 2.8s]
+  ok   drep.register.whale  (2.8s)
+
+### drep.register.minnow  [10:21:23Z]  load 28.95 17.59 11.02
+$ /Users/etairi/dev/research/cardano/target/release/pop drep register minnow
+registering DRep drep1n0skvm9cpsq7cut8yldf04uw32j8e79avuk5pxdcfgpe7var04z (key hash 9be1666cb80c01ec716727da97d78e8aa47cf8bd672d4099b84a039f) and delegating minnow's vote to it
+submitted drep-minnow transaction 8f611f03bb51ec5da29ca27d69e04b24cbfd68645a1e2abc3ea31990e1ab81c9; waiting for confirmation
+confirmed 8f611f03bb51ec5da29ca27d69e04b24cbfd68645a1e2abc3ea31990e1ab81c9 in block 1020 (slot 1023) after 0.8s
+tx_id: 8f611f03bb51ec5da29ca27d69e04b24cbfd68645a1e2abc3ea31990e1ab81c9
+drep_id: drep1n0skvm9cpsq7cut8yldf04uw32j8e79avuk5pxdcfgpe7var04z
+drep_key_hash: 9be1666cb80c01ec716727da97d78e8aa47cf8bd672d4099b84a039f
+[exit 0, 3.1s]
+  ok   drep.register.minnow  (3.1s)
+  Whale DRep 74ce6ae5f5a2996161a03f71d16296d89abb75a264866cbfdd776f44 ; Minnow DRep 9be1666cb80c01ec716727da97d78e8aa47cf8bd672d4099b84a039f
+
+===================================================================================
+## 4. The survey and the Info action
+===================================================================================
+  A CIP-179 v5 survey: single-choice 'Should Cardano fund a personhood pilot?' [Yes, No, Abstain],
+  eligible roles DRep(0) and Keyholder(4), and key 9 anchoring the issuer's registry entry.
+
+### wallet.new.owner  [10:21:26Z]  load 27.43 17.46 11.01
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new owner
+wallet: owner
+address: addr_test1qqax6yecswxr6nl5c59elq5ymycvfauh6ty8vrw6qe80lgqnjfm7akc2fgfjg5mcsmc0yrsfwlqact4kh6w3d9h5nevsecevr9
+stake_address: stake_test1uqfeyalwmv9y5yey2dugdu8jpcyh0swu96mta8gkjm6fukggqptyp
+payment_key_hash: 3a6d1338838c3d4ff4c50b9f8284d930c4f797d2c8760dda064effa0
+[exit 0, 0.8s]
+  ok   wallet.new.owner  (0.8s)
+
+### wallet.new.proposer  [10:21:27Z]  load 27.43 17.46 11.01
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new proposer
+wallet: proposer
+address: addr_test1qqdttr0waj4708tdw9tas89lnzum24udpa9l83k4pzqj7589087trkg0q828v3y7hadhkduwcgcqdg8lh9vxch3uunysu2lfe6
+stake_address: stake_test1urjhnl93my8sr4rkgj0t7kmmx78vyvqx5rlmjkrvtc7wfjgl04ajc
+payment_key_hash: 1ab58deeecabe79d6d7157d81cbf98b9b5578d0f4bf3c6d508812f50
+[exit 0, 0.8s]
+  ok   wallet.new.proposer  (0.8s)
+
+### wallet.fund.owner  [10:21:28Z]  load 27.43 17.46 11.01
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund owner 100
+funded owner with 100 ADA after 0.1s
+balance_lovelace: 100000000
+[exit 0, 1.5s]
+  ok   wallet.fund.owner  (1.5s)
+
+### wallet.fund.proposer  [10:21:29Z]  load 27.43 17.46 11.01
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund proposer 300
+funded proposer with 300 ADA after 0.2s
+balance_lovelace: 300000000
+[exit 0, 1.5s]
+  ok   wallet.fund.proposer  (1.5s)
+
+### wallet.new.relayer  [10:21:31Z]  load 26.83 17.50 11.06
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new relayer
+wallet: relayer
+address: addr_test1qpxxe78sgnrcy2sl20wjt8ak0jz6lpl9k3wgpu8yjz53pjsv9nmlp0tfvd28rpywvfw48hz9g8trkyyngc0dzavqa45q4v8h23
+stake_address: stake_test1uqxzealsh45kx4r3sj8xyh2nm3z5r43mzzf5v8k3wkqw66qad4ms3
+payment_key_hash: 4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca
+[exit 0, 0.7s]
+  ok   wallet.new.relayer  (0.7s)
+
+### wallet.fund.relayer  [10:21:32Z]  load 26.83 17.50 11.06
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund relayer 500
+funded relayer with 500 ADA after 0.2s
+balance_lovelace: 500000000
+[exit 0, 1.5s]
+  ok   wallet.fund.relayer  (1.5s)
+
+### survey.create.try1  [10:21:34Z]  load 26.83 17.50 11.06
+$ /Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/pilot-survey.json --min-epoch-slots 150
+submitted survey transaction 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268; waiting for confirmation
+confirmed 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268 in block 1031 (slot 1034) after 0.8s
+tx_id: 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268
+survey_ref: 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+end_epoch: 9
+[exit 0, 3.3s]
+  ok   survey.create.try1  (3.3s)
+
+### gov.info_action.try1  [10:21:37Z]  load 27.01 17.69 11.17
+$ /Users/etairi/dev/research/cardano/target/release/pop gov info-action --proposer proposer --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+registering the stake key of wallet proposer (deposit 2000000 lovelace)
+submitted stake-reg-proposer transaction b3d3c5dbc1c915d6e2100cd72be23bdfea8b37531ada69a05ce9aeb9b3fd399a; waiting for confirmation
+confirmed b3d3c5dbc1c915d6e2100cd72be23bdfea8b37531ada69a05ce9aeb9b3fd399a in block 1035 (slot 1038) after 0.8s
+proposing the Info action (deposit 100000000 lovelace, anchor http://127.0.0.1:41179/info-8103fc864a8efb3e.jsonld, valid until slot 1200, the end of epoch 3)
+submitted info-action transaction a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1; waiting for confirmation
+confirmed a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1 in block 1038 (slot 1041) after 1.5s
+tx_id: b3d3c5dbc1c915d6e2100cd72be23bdfea8b37531ada69a05ce9aeb9b3fd399a
+tx_id: a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1
+gov_action_id: a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0
+proposed_in: 3
+expires_after: 9
+anchor_url: http://127.0.0.1:41179/info-8103fc864a8efb3e.jsonld
+anchor_hash: 8103fc864a8efb3e273d7db12082fc59f399dbd4cb2211cdafa8de3283341232
+[exit 0, 8.0s]
+  ok   survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 ; Info action a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0
+
+### survey.show  [10:21:45Z]  load 26.37 17.72 11.21
+$ /Users/etairi/dev/research/cardano/target/release/pop survey show 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+{
+  "block": 1031,
+  "description": "A personhood-weighted signal that runs alongside the stake-weighted DRep vote on the linked Info action. Persons answer as Keyholders with a zero-knowledge personhood attestation (one counted response per person); DReps answer as DReps.",
+  "eligible_roles": [
+    "DRep",
+    "Keyholder"
+  ],
+  "end_epoch": 9,
+  "owner": "key:3a6d1338838c3d4ff4c50b9f8284d930c4f797d2c8760dda064effa0",
+  "personhood_policy": {
+    "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+    "deployment_mismatches": [],
+    "issuers": [
+      {
+        "authorized": true,
+        "issuer": "mock-nid",
+        "issuer_ref": "f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911.9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300",
+        "on_chain": true
+      }
+    ],
+    "keyholder_eligible": true,
+    "script_hash": "af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb",
+    "sybil_model": 0
+  },
+  "problems": [],
+  "questions": [
+    {
+      "index": 0,
+      "options": [
+        "Yes",
+        "No",
+        "Abstain"
+      ],
+      "prompt": "Should Cardano fund a personhood pilot?",
+      "required": true,
+      "type": "single-choice"
+    }
+  ],
+  "slot": 1034,
+  "submission_mode": "public",
+  "survey_ref": "42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0",
+  "title": "Should Cardano fund a personhood pilot?"
+}
+[exit 0, 0.2s]
+  ok   survey.show  (0.2s)
+  end_epoch = 9 = the Info action's expiry epoch (checked by 'gov info-action').
+
+===================================================================================
+## 5. The DReps vote on the Info action (ledger) and answer the survey
+===================================================================================
+  Whale votes No, Minnow votes Yes — the stake-weighted ledger signal. Each also answers the
+  survey as a DRep (role 0) in the same transaction (mechanism B binding + mechanism A).
+
+### drep.vote.whale  [10:21:45Z]  load 26.37 17.72 11.21
+$ /Users/etairi/dev/research/cardano/target/release/pop drep vote whale --action a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0 --vote no --survey-response {"survey": "42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0", "answers": {"0": "No"}}
+DRep drep1wn8x4e0452vkzcdq8acazc5kmzdtkadzvjrxe07awah5gt8a07n votes no on a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0 with a CIP-179 DRep response
+submitted drep-vote-whale transaction 5046ef90e100827fcab09bb554ed44a761cb6b961bf93b7ecf267291e1cffd9e; waiting for confirmation
+confirmed 5046ef90e100827fcab09bb554ed44a761cb6b961bf93b7ecf267291e1cffd9e in block 1042 (slot 1045) after 0.8s
+tx_id: 5046ef90e100827fcab09bb554ed44a761cb6b961bf93b7ecf267291e1cffd9e
+[exit 0, 2.6s]
+  ok   drep.vote.whale  (2.6s)
+
+### drep.vote.minnow  [10:21:48Z]  load 25.62 17.70 11.25
+$ /Users/etairi/dev/research/cardano/target/release/pop drep vote minnow --action a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0 --vote yes --survey-response {"survey": "42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0", "answers": {"0": "Yes"}}
+DRep drep1n0skvm9cpsq7cut8yldf04uw32j8e79avuk5pxdcfgpe7var04z votes yes on a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0 with a CIP-179 DRep response
+submitted drep-vote-minnow transaction 3faca30b3eb3a116953329f6b7e712bae4b608120c9aa3c5b4a3f8d536566b1e; waiting for confirmation
+confirmed 3faca30b3eb3a116953329f6b7e712bae4b608120c9aa3c5b4a3f8d536566b1e in block 1045 (slot 1048) after 0.9s
+tx_id: 3faca30b3eb3a116953329f6b7e712bae4b608120c9aa3c5b4a3f8d536566b1e
+[exit 0, 2.7s]
+  ok   drep.vote.minnow  (2.7s)
+
+===================================================================================
+## 6. Persons vote through a relayer
+===================================================================================
+  Each vote: the voter proves the Groth16 attestation (vote prepare), a relayer builds and pays
+  for the transaction (relay build: cardano-cli runs pop_attest with the ledger's evaluator), the
+  voter co-signs as its fresh key kh after checking what the body carries and that it expires
+  within the TTL (vote cosign), and the relayer submits (relay submit; the node runs pop_attest again).
+  
+  -- Alice Yes, Bob No, Carol Yes, Dave Yes, Erin No --
+
+### vote.prepare.alice  [10:21:51Z]  load 25.09 17.73 11.29
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare alice --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "Yes"}
+voting key kh = c12adbbb6ede9933c963d2cd55f33e6f9205912386da9526c40f2b8f for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 6.5s; proving…
+attestation proved in 3.4s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-e2b4e4a5c40414a6.json
+kh: c12adbbb6ede9933c963d2cd55f33e6f9205912386da9526c40f2b8f
+nullifier: 1b4364a0131be4ae82ee5e0bc95a8be37e9894db6151d77b70e2f15f49ab161c
+today: 20729 (2026-10-03)
+[exit 0, 10.6s]
+  ok   vote.prepare.alice  (10.6s)
+  alice: kh=c12adbbb6ede9933c963d2cd55f33e6f9205912386da9526c40f2b8f nullifier=1b4364a0131be4ae82ee5e0bc95a8be37e9894db6151d77b70e2f15f49ab161c
+
+### relay.build.alice  [10:22:02Z]  load 27.20 18.44 11.62
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-e2b4e4a5c40414a6.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1659) = POSIX [1791021863000, 1791023522000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102202Z-relay/body.json
+tx_id: 8aaf262401d6c3a00737f9a8a1b4b59321a46dfebefa69bd64049a5b9a4e4e97
+invalid_hereafter: 1659
+[exit 0, 1.5s]
+  ok   relay.build.alice  (1.5s)
+
+### vote.cosign.alice  [10:22:03Z]  load 27.20 18.44 11.62
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102202Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102202Z-relay/witness-alice.json
+tx_id: 8aaf262401d6c3a00737f9a8a1b4b59321a46dfebefa69bd64049a5b9a4e4e97
+invalid_hereafter: 1659
+[exit 0, 0.4s]
+  ok   vote.cosign.alice  (0.4s)
+
+### relay.submit.alice  [10:22:04Z]  load 27.20 18.44 11.62
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102202Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102202Z-relay/witness-alice.json
+submitted vote transaction 8aaf262401d6c3a00737f9a8a1b4b59321a46dfebefa69bd64049a5b9a4e4e97; waiting for confirmation
+confirmed 8aaf262401d6c3a00737f9a8a1b4b59321a46dfebefa69bd64049a5b9a4e4e97 in block 1059 (slot 1062) after 0.8s
+tx_id: 8aaf262401d6c3a00737f9a8a1b4b59321a46dfebefa69bd64049a5b9a4e4e97
+[exit 0, 1.3s]
+  ok   relay.submit.alice  (1.3s)
+
+### vote.prepare.bob  [10:22:05Z]  load 27.20 18.44 11.62
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare bob --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "No"}
+voting key kh = 93943b964a7e7fecf4ded1473834d7bf8345de0181904936f0900008 for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 5.9s; proving…
+attestation proved in 2.9s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-9bb8625fb73735ed.json
+kh: 93943b964a7e7fecf4ded1473834d7bf8345de0181904936f0900008
+nullifier: 249b9031f88cec5c21e9ce760cc9473ae4d7ee1740a0a7ad614f83ff51214be9
+today: 20729 (2026-10-03)
+[exit 0, 9.5s]
+  ok   vote.prepare.bob  (9.5s)
+  bob: kh=93943b964a7e7fecf4ded1473834d7bf8345de0181904936f0900008 nullifier=249b9031f88cec5c21e9ce760cc9473ae4d7ee1740a0a7ad614f83ff51214be9
+
+### relay.build.bob  [10:22:15Z]  load 26.01 18.46 11.71
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-9bb8625fb73735ed.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1672) = POSIX [1791021863000, 1791023535000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102215Z-relay/body.json
+tx_id: 998211d6215b2f7c23a5bb6f6ec99d28db4fe87c699c2a4348ebfc795a7afe08
+invalid_hereafter: 1672
+[exit 0, 1.2s]
+  ok   relay.build.bob  (1.2s)
+
+### vote.cosign.bob  [10:22:16Z]  load 24.64 18.30 11.69
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign bob --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102215Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102215Z-relay/witness-bob.json
+tx_id: 998211d6215b2f7c23a5bb6f6ec99d28db4fe87c699c2a4348ebfc795a7afe08
+invalid_hereafter: 1672
+[exit 0, 0.4s]
+  ok   vote.cosign.bob  (0.4s)
+
+### relay.submit.bob  [10:22:17Z]  load 24.64 18.30 11.69
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102215Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102215Z-relay/witness-bob.json
+submitted vote transaction 998211d6215b2f7c23a5bb6f6ec99d28db4fe87c699c2a4348ebfc795a7afe08; waiting for confirmation
+confirmed 998211d6215b2f7c23a5bb6f6ec99d28db4fe87c699c2a4348ebfc795a7afe08 in block 1072 (slot 1075) after 0.8s
+tx_id: 998211d6215b2f7c23a5bb6f6ec99d28db4fe87c699c2a4348ebfc795a7afe08
+[exit 0, 1.3s]
+  ok   relay.submit.bob  (1.3s)
+
+### vote.prepare.carol  [10:22:18Z]  load 24.64 18.30 11.69
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare carol --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "Yes"}
+voting key kh = 51d603c8b0cadb3b22f72d429d99424d7c331bda88450ece6bda74e9 for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 7.3s; proving…
+attestation proved in 4.0s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-4398359dd3e94261.json
+kh: 51d603c8b0cadb3b22f72d429d99424d7c331bda88450ece6bda74e9
+nullifier: 3e660fac63acf2306ec62a4d52388bb209794790d0b247e63691596d1b5eb8cd
+today: 20729 (2026-10-03)
+[exit 0, 12.0s]
+  ok   vote.prepare.carol  (12.0s)
+  carol: kh=51d603c8b0cadb3b22f72d429d99424d7c331bda88450ece6bda74e9 nullifier=3e660fac63acf2306ec62a4d52388bb209794790d0b247e63691596d1b5eb8cd
+
+### relay.build.carol  [10:22:30Z]  load 25.01 18.59 11.87
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-4398359dd3e94261.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1687) = POSIX [1791021863000, 1791023550000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102230Z-relay/body.json
+tx_id: bde69210747ece38d6e8465b105b587f6bde091407fdd8dc902fd12b5a3db1d6
+invalid_hereafter: 1687
+[exit 0, 1.7s]
+  ok   relay.build.carol  (1.7s)
+
+### vote.cosign.carol  [10:22:32Z]  load 23.72 18.43 11.85
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign carol --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102230Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102230Z-relay/witness-carol.json
+tx_id: bde69210747ece38d6e8465b105b587f6bde091407fdd8dc902fd12b5a3db1d6
+invalid_hereafter: 1687
+[exit 0, 0.4s]
+  ok   vote.cosign.carol  (0.4s)
+
+### relay.submit.carol  [10:22:32Z]  load 23.72 18.43 11.85
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102230Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102230Z-relay/witness-carol.json
+submitted vote transaction bde69210747ece38d6e8465b105b587f6bde091407fdd8dc902fd12b5a3db1d6; waiting for confirmation
+confirmed bde69210747ece38d6e8465b105b587f6bde091407fdd8dc902fd12b5a3db1d6 in block 1088 (slot 1091) after 0.9s
+tx_id: bde69210747ece38d6e8465b105b587f6bde091407fdd8dc902fd12b5a3db1d6
+[exit 0, 1.5s]
+  ok   relay.submit.carol  (1.5s)
+
+### vote.prepare.dave  [10:22:34Z]  load 23.72 18.43 11.85
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare dave --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "Yes"}
+voting key kh = a61cc883a330f4e9bdc85eaad8e97b529f44b7b58a1184067d688642 for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 6.9s; proving…
+attestation proved in 2.9s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-b3b05c812b185359.json
+kh: a61cc883a330f4e9bdc85eaad8e97b529f44b7b58a1184067d688642
+nullifier: 385d5c5a67140d01f06557421fb8ef6bc0576de89aa59ed27104af1d47f3f74f
+today: 20729 (2026-10-03)
+[exit 0, 10.6s]
+  ok   vote.prepare.dave  (10.6s)
+  dave: kh=a61cc883a330f4e9bdc85eaad8e97b529f44b7b58a1184067d688642 nullifier=385d5c5a67140d01f06557421fb8ef6bc0576de89aa59ed27104af1d47f3f74f
+
+### relay.build.dave  [10:22:45Z]  load 28.52 19.59 12.34
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-b3b05c812b185359.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1702) = POSIX [1791021863000, 1791023565000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102245Z-relay/body.json
+tx_id: eda99974ec6a93b8b77d60e2170d6cae8109e26b00bdd74f0a0e49083c4c15cf
+invalid_hereafter: 1702
+[exit 0, 1.6s]
+  ok   relay.build.dave  (1.6s)
+
+### vote.cosign.dave  [10:22:46Z]  load 26.88 19.40 12.31
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign dave --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102245Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102245Z-relay/witness-dave.json
+tx_id: eda99974ec6a93b8b77d60e2170d6cae8109e26b00bdd74f0a0e49083c4c15cf
+invalid_hereafter: 1702
+[exit 0, 0.4s]
+  ok   vote.cosign.dave  (0.4s)
+
+### relay.submit.dave  [10:22:47Z]  load 26.88 19.40 12.31
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102245Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102245Z-relay/witness-dave.json
+submitted vote transaction eda99974ec6a93b8b77d60e2170d6cae8109e26b00bdd74f0a0e49083c4c15cf; waiting for confirmation
+confirmed eda99974ec6a93b8b77d60e2170d6cae8109e26b00bdd74f0a0e49083c4c15cf in block 1102 (slot 1105) after 0.7s
+tx_id: eda99974ec6a93b8b77d60e2170d6cae8109e26b00bdd74f0a0e49083c4c15cf
+[exit 0, 1.2s]
+  ok   relay.submit.dave  (1.2s)
+
+### vote.prepare.erin  [10:22:48Z]  load 26.88 19.40 12.31
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare erin --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "No"}
+voting key kh = 026f908ee48feab56889879a270ebea785102ae2c38afbf8a89dbe46 for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 6.2s; proving…
+attestation proved in 3.4s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-515a2cc96b88da7a.json
+kh: 026f908ee48feab56889879a270ebea785102ae2c38afbf8a89dbe46
+nullifier: 32e1555075413002d8741494ea73c0817a23f843867bcd149958ebf5e92ed866
+today: 20729 (2026-10-03)
+[exit 0, 10.2s]
+  ok   vote.prepare.erin  (10.2s)
+  erin: kh=026f908ee48feab56889879a270ebea785102ae2c38afbf8a89dbe46 nullifier=32e1555075413002d8741494ea73c0817a23f843867bcd149958ebf5e92ed866
+
+### relay.build.erin  [10:22:58Z]  load 26.53 19.58 12.46
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-515a2cc96b88da7a.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1716) = POSIX [1791021863000, 1791023579000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102259Z-relay/body.json
+tx_id: e7dfb722d7f6e473e7b034f7659ffe848f52b07f4840dcc1bcf3b75a747cf49c
+invalid_hereafter: 1716
+[exit 0, 1.6s]
+  ok   relay.build.erin  (1.6s)
+
+### vote.cosign.erin  [10:23:00Z]  load 26.53 19.58 12.46
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign erin --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102259Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102259Z-relay/witness-erin.json
+tx_id: e7dfb722d7f6e473e7b034f7659ffe848f52b07f4840dcc1bcf3b75a747cf49c
+invalid_hereafter: 1716
+[exit 0, 0.6s]
+  ok   vote.cosign.erin  (0.6s)
+
+### relay.submit.erin  [10:23:01Z]  load 25.93 19.57 12.50
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102259Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102259Z-relay/witness-erin.json
+submitted vote transaction e7dfb722d7f6e473e7b034f7659ffe848f52b07f4840dcc1bcf3b75a747cf49c; waiting for confirmation
+confirmed e7dfb722d7f6e473e7b034f7659ffe848f52b07f4840dcc1bcf3b75a747cf49c in block 1116 (slot 1119) after 0.8s
+tx_id: e7dfb722d7f6e473e7b034f7659ffe848f52b07f4840dcc1bcf3b75a747cf49c
+[exit 0, 1.3s]
+  ok   relay.submit.erin  (1.3s)
+  
+  -- Frank is underage: 'vote prepare' refuses before any proof (the circuit would be unsatisfiable) --
+
+### vote.prepare.frank  [10:23:02Z]  load 25.93 19.57 12.50
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare frank --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "Yes"}
+error: the credential does not make the holder eligible on day 20729 (2026-10-03): adult since 2030-01-01, expires 2027-10-03
+[exit 1, 0.3s]
+  ok   vote.prepare.frank  refused as expected (exit 1): credential not adult on the voting day
+  
+  -- Alice changes her vote to No: a plain Keyholder response by her existing kh, no new proof --
+
+### vote.change.alice  [10:23:02Z]  load 25.93 19.57 12.50
+$ /Users/etairi/dev/research/cardano/target/release/pop vote change alice --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --answers {"0": "No"}
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-c82f8bd2b764ddd9.json
+kh: c12adbbb6ede9933c963d2cd55f33e6f9205912386da9526c40f2b8f
+[exit 0, 0.3s]
+  ok   vote.change.alice  (0.3s)
+
+### relay.build.alice_change  [10:23:03Z]  load 25.93 19.57 12.50
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-c82f8bd2b764ddd9.json
+vote change: valid until slot 1720 (the TTL; tip 1120)
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102303Z-relay/body.json
+tx_id: f753bc6eeee210a7d8a432a219b6ce921c180d39d9acb6e2651a2e9f12c59c99
+invalid_hereafter: 1720
+[exit 0, 1.0s]
+  ok   relay.build.alice_change  (1.0s)
+
+### vote.cosign.alice_change  [10:23:04Z]  load 25.93 19.57 12.50
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102303Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102303Z-relay/witness-alice.json
+tx_id: f753bc6eeee210a7d8a432a219b6ce921c180d39d9acb6e2651a2e9f12c59c99
+invalid_hereafter: 1720
+[exit 0, 0.2s]
+  ok   vote.cosign.alice_change  (0.2s)
+
+### relay.submit.alice_change  [10:23:04Z]  load 25.93 19.57 12.50
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102303Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102303Z-relay/witness-alice.json
+submitted vote transaction f753bc6eeee210a7d8a432a219b6ce921c180d39d9acb6e2651a2e9f12c59c99; waiting for confirmation
+confirmed f753bc6eeee210a7d8a432a219b6ce921c180d39d9acb6e2651a2e9f12c59c99 in block 1120 (slot 1123) after 1.4s
+tx_id: f753bc6eeee210a7d8a432a219b6ce921c180d39d9acb6e2651a2e9f12c59c99
+[exit 0, 2.0s]
+  ok   relay.submit.alice_change  (2.0s)
+  
+  -- Bob double-votes: a SECOND fresh key kh2 and a second attestation for the same survey
+     (same nullifier), answering Yes. The tally must count only his LATEST key. --
+
+### vote.prepare.bob  [10:23:06Z]  load 25.29 19.54 12.53
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare bob --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "Yes"} --new-key
+voting key kh = 3a1f843f97f6dd54e63e2360571cc531071fe4689606b9266e175950 for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 6.6s; proving…
+attestation proved in 5.3s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-b88d8d9cc57120fb.json
+kh: 3a1f843f97f6dd54e63e2360571cc531071fe4689606b9266e175950
+nullifier: 249b9031f88cec5c21e9ce760cc9473ae4d7ee1740a0a7ad614f83ff51214be9
+today: 20729 (2026-10-03)
+[exit 0, 12.7s]
+  ok   vote.prepare.bob  (12.7s)
+  bob: kh=3a1f843f97f6dd54e63e2360571cc531071fe4689606b9266e175950 nullifier=249b9031f88cec5c21e9ce760cc9473ae4d7ee1740a0a7ad614f83ff51214be9
+
+### relay.build.bob  [10:23:19Z]  load 24.15 19.49 12.59
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-b88d8d9cc57120fb.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1736) = POSIX [1791021863000, 1791023599000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102319Z-relay/body.json
+tx_id: 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564
+invalid_hereafter: 1736
+[exit 0, 2.0s]
+  ok   relay.build.bob  (2.0s)
+
+### vote.cosign.bob  [10:23:21Z]  load 23.57 19.45 12.62
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign bob --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102319Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102319Z-relay/witness-bob.json
+tx_id: 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564
+invalid_hereafter: 1736
+[exit 0, 0.6s]
+  ok   vote.cosign.bob  (0.6s)
+
+### relay.submit.bob  [10:23:22Z]  load 23.57 19.45 12.62
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102319Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102319Z-relay/witness-bob.json
+submitted vote transaction 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564; waiting for confirmation
+confirmed 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564 in block 1138 (slot 1141) after 1.5s
+tx_id: 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564
+[exit 0, 2.1s]
+  ok   relay.submit.bob  (2.1s)
+  Bob kh1=93943b964a7e7fecf4ded1473834d7bf8345de0181904936f0900008 (No) superseded by kh2=3a1f843f97f6dd54e63e2360571cc531071fe4689606b9266e175950 (Yes) — same person, one nullifier.
+  
+  -- A Sybil with no personhood: wallet 'sybil1' answers as a Keyholder WITHOUT any attestation. --
+
+### wallet.new.sybil1  [10:23:24Z]  load 23.57 19.45 12.62
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new sybil1
+wallet: sybil1
+address: addr_test1qqpmum62u5dlfhmnwehdcguqq8m7qgr4sn6xs7042dj3kdjnvr5qgzecks88xzymnmvkls25h7k592lve6nng9j3lgqsfq4lhc
+stake_address: stake_test1upfkp6qypvutgrnnpzdeakt0c92tlt2z40kvafe5zegl5qgphed8d
+payment_key_hash: 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36
+[exit 0, 0.7s]
+  ok   wallet.new.sybil1  (0.7s)
+
+### wallet.fund.sybil1  [10:23:25Z]  load 23.57 19.45 12.62
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund sybil1 50
+funded sybil1 with 50 ADA after 0.2s
+balance_lovelace: 50000000
+[exit 0, 1.7s]
+  ok   wallet.fund.sybil1  (1.7s)
+
+### sybil.response.cbor  [10:23:27Z]  load 22.41 19.28 12.60
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py plain-response --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --kh 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36 --option 0 --out /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/sybil/response.cbor
+[exit 0, 0.1s]
+  ok   sybil.response.cbor  (0.1s)
+
+### sybil.build  [10:23:27Z]  load 22.41 19.28 12.60
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 471fd6e2af8559748a4bea49dd020491fe46b5607b6b0609ddf48b9d41fdfd04#0 --metadata-cbor-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/sybil/response.cbor --required-signer-hash 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36 --change-address addr_test1qqpmum62u5dlfhmnwehdcguqq8m7qgr4sn6xs7042dj3kdjnvr5qgzecks88xzymnmvkls25h7k592lve6nng9j3lgqsfq4lhc --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/sybil/body.json
+Estimated transaction fee: 181165 Lovelace
+[exit 0, 0.8s]
+  ok   sybil.build  (0.8s)
+
+### sybil.sign  [10:23:28Z]  load 22.41 19.28 12.60
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction sign --tx-body-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/sybil/body.json --signing-key-file /Users/etairi/dev/research/cardano/demo/state/wallets/sybil1/payment.skey --testnet-magic 42 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/sybil/signed.json
+[exit 0, 0.2s]
+  ok   sybil.sign  (0.2s)
+
+### sybil.submit  [10:23:29Z]  load 22.41 19.28 12.60
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction submit --testnet-magic 42 --tx-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/sybil/signed.json
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"80d769bf11b6330df10531af1d64f70f9d2911adff8ca42091f02fdb7b323c15"}
+[exit 0, 0.2s]
+  ok   sybil.submit  (0.2s)
+  Sybil response tx 80d769bf11b6330df10531af1d64f70f9d2911adff8ca42091f02fdb7b323c15 (kh 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36) — valid CIP-179, but no attestation binds its key.
+  
+  -- Regression 1: a second script withdrawal whose redeemer looks like an attestation. --
+  A script that accepts anything (whose reward account sorts BEFORE pop_attest's by bytes, the
+  ledger's order, but AFTER it as a bech32 string, the order of a JSON map sorted by key) gets a
+  withdrawal whose redeemer is an attestation-shaped entry for
+  the Sybil's key; pop_attest's withdrawal in the same transaction carries Erin's honest attestation
+  for a second key (answer No again). The tally must map each redeemer to its reward account in the
+  ledger's order: the fake entry must not count, Erin's new key must bind.
+
+### regress.rogue_script  [10:23:31Z]  load 22.21 19.29 12.64
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py rogue-script --below af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb --out /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue.plutus
+script_hash: 99d82f1da9d1895e0b2de263872f9effc9aecde9beded025f7170ff5
+reward_address: stake_test17zvastca48gcjhst9h3x8pe0nmluntkdaxlda5p97utslagsf78gn
+k: 3
+[exit 0, 0.2s]
+  ok   regress.rogue_script  (0.2s)
+
+### wallet.new.tester  [10:23:31Z]  load 22.21 19.29 12.64
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new tester
+wallet: tester
+address: addr_test1qz00tvvdh7furs6m8nkxunnn32n7dvz6se5teylt50dwra3qmmj4x8y3guatqfafq95gushxgqg07m8rz47fvds77mdqp6ng0v
+stake_address: stake_test1uqsdae2nrjg5ww4sy75sz6ywgtnyqy8ldn332lykxc00dksza7m34
+payment_key_hash: 9ef5b18dbf93c1c35b3cec6e4e738aa7e6b05a8668bc93eba3dae1f6
+[exit 0, 0.7s]
+  ok   wallet.new.tester  (0.7s)
+
+### wallet.fund.tester  [10:23:32Z]  load 22.21 19.29 12.64
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund tester 100
+funded tester with 100 ADA after 0.2s
+balance_lovelace: 100000000
+[exit 0, 1.5s]
+  ok   wallet.fund.tester  (1.5s)
+
+### regress.rogue_cert  [10:23:34Z]  load 22.21 19.29 12.64
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway stake-address registration-certificate --stake-script-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue.plutus --key-reg-deposit-amt 2000000 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue.reg.cert
+[exit 0, 0.2s]
+  ok   regress.rogue_cert  (0.2s)
+
+### regress.rogue_register.build  [10:23:34Z]  load 22.21 19.29 12.64
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 34b402d7956da70ff211d1833fa48001cdf5bd3e9049ef9abbc3a5e43f0f1ce3#0 --tx-in-collateral 34b402d7956da70ff211d1833fa48001cdf5bd3e9049ef9abbc3a5e43f0f1ce3#0 --certificate-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue.reg.cert --certificate-script-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue.plutus --certificate-redeemer-cbor-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/redeemer-0.cbor --change-address addr_test1qz00tvvdh7furs6m8nkxunnn32n7dvz6se5teylt50dwra3qmmj4x8y3guatqfafq95gushxgqg07m8rz47fvds77mdqp6ng0v --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue-reg.body
+Estimated transaction fee: 184212 Lovelace
+[exit 0, 0.9s]
+  ok   regress.rogue_register.build  (0.9s)
+
+### regress.rogue_register.sign  [10:23:35Z]  load 22.21 19.29 12.64
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction sign --tx-body-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue-reg.body --signing-key-file /Users/etairi/dev/research/cardano/demo/state/wallets/tester/payment.skey --testnet-magic 42 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue-reg.signed
+[exit 0, 0.2s]
+  ok   regress.rogue_register.sign  (0.2s)
+
+### regress.rogue_register.submit  [10:23:36Z]  load 22.21 19.29 12.64
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction submit --testnet-magic 42 --tx-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue-reg.signed
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"7354d9a78b7c9b707193a9ef1a668c620c7a4f7fa93559f08697176d567e5049"}
+[exit 0, 0.2s]
+  ok   regress.rogue_register.submit  (0.2s)
+
+### regress.erin.prepare  [10:23:37Z]  load 23.00 19.50 12.75
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare erin --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "No"} --new-key
+voting key kh = 665fd37f4cd51a571e4a17a3268d04e062df3b0841c4b9000b40112f for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 7.0s; proving…
+attestation proved in 5.5s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-780af7533cdf71ad.json
+kh: 665fd37f4cd51a571e4a17a3268d04e062df3b0841c4b9000b40112f
+nullifier: 32e1555075413002d8741494ea73c0817a23f843867bcd149958ebf5e92ed866
+today: 20729 (2026-10-03)
+[exit 0, 13.4s]
+  ok   regress.erin.prepare  (13.4s)
+
+### regress.erin.relay_build  [10:23:50Z]  load 29.26 20.99 13.36
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-780af7533cdf71ad.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1768) = POSIX [1791021863000, 1791023631000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102351Z-relay/body.json
+tx_id: a396a3bdd49e945fea1282c2047ce1925b256c7d73cd236570df4ba55c217b4e
+invalid_hereafter: 1768
+[exit 0, 1.9s]
+  ok   regress.erin.relay_build  (1.9s)
+
+### regress.fake_redeemer  [10:23:52Z]  load 28.84 21.04 13.43
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py fake-redeemer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-780af7533cdf71ad.json --voter 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36 --nullifier 12345 --out /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/fake-redeemer.cbor
+[exit 0, 0.2s]
+  ok   regress.fake_redeemer  (0.2s)
+
+### regress.two_withdrawals.build  [10:23:53Z]  load 28.84 21.04 13.43
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564#0 --tx-in-collateral 6e61c0b40cc60869373ca00d808a7c20141ecec517145249e6173f521642d564#0 --read-only-tx-in-reference fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0 --withdrawal stake_test17zhn59vpjjyvsj4tkjay7xtvs9k45n5n6hh3fkjnnfu4akc4e2672+0 --withdrawal-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#0 --withdrawal-plutus-script-v3 --withdrawal-reference-tx-in-redeemer-cbor-file /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102351Z-relay/withdraw-redeemer.cbor --invalid-before 0 --invalid-hereafter 1768 --metadata-cbor-file /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102351Z-relay/response.metadata.cbor --required-signer-hash 665fd37f4cd51a571e4a17a3268d04e062df3b0841c4b9000b40112f --change-address addr_test1qpxxe78sgnrcy2sl20wjt8ak0jz6lpl9k3wgpu8yjz53pjsv9nmlp0tfvd28rpywvfw48hz9g8trkyyngc0dzavqa45q4v8h23 --witness-override 2 --withdrawal stake_test17zvastca48gcjhst9h3x8pe0nmluntkdaxlda5p97utslagsf78gn+0 --withdrawal-script-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/rogue.plutus --withdrawal-redeemer-cbor-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/fake-redeemer.cbor --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-withdrawals.body
+Estimated transaction fee: 579451 Lovelace
+[exit 0, 0.9s]
+  ok   regress.two_withdrawals.build  (0.9s)
+
+### regress.two_withdrawals.sign  [10:23:54Z]  load 28.84 21.04 13.43
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction sign --tx-body-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-withdrawals.body --signing-key-file /Users/etairi/dev/research/cardano/demo/state/wallets/relayer/payment.skey --signing-key-file /Users/etairi/dev/research/cardano/demo/state/holders/erin/keys/42f0efb0aa8de4d0-0/kh2/kh.skey --testnet-magic 42 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-withdrawals.signed
+[exit 0, 0.2s]
+  ok   regress.two_withdrawals.sign  (0.2s)
+
+### regress.two_withdrawals.submit  [10:23:54Z]  load 28.84 21.04 13.43
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction submit --testnet-magic 42 --tx-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-withdrawals.signed
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"b605af4a706647c4ac11074f01bc9ffbdaf157d95529f8b55ae9a49410f5d8b1"}
+[exit 0, 0.2s]
+  ok   regress.two_withdrawals.submit  (0.2s)
+  two-withdrawal transaction b605af4a706647c4ac11074f01bc9ffbdaf157d95529f8b55ae9a49410f5d8b1 (block 1169): rogue stake_test17zvastca48gcjhst9h3x8pe0nmluntkdaxlda5p97utslagsf78gn, Erin kh2=665fd37f4cd51a571e4a17a3268d04e062df3b0841c4b9000b40112f
+  
+  -- Regression 2: a phase-2-invalid transaction that carries an attestation (SPEC §8 rule 1). --
+  Dave proves a second key (answer No); the relayer's transaction carries that attestation next to
+  Carol's (whose key does not sign, so pop_attest fails) and is submitted with is_valid = false. The
+  node accepts it and takes the collateral; the tally must ignore it, so Dave's Yes keeps counting.
+
+### regress.dave.prepare  [10:23:55Z]  load 28.84 21.04 13.43
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare dave --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0 --issuer mock-nid --answers {"0": "No"} --new-key
+voting key kh = 0f04f501c94dd3059b10489b5fa7e0aa173726391484efe6028d5fe7 for survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+proving key loaded in 7.6s; proving…
+attestation proved in 4.8s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/pkg-caaf053ac961715a.json
+kh: 0f04f501c94dd3059b10489b5fa7e0aa173726391484efe6028d5fe7
+nullifier: 385d5c5a67140d01f06557421fb8ef6bc0576de89aa59ed27104af1d47f3f74f
+today: 20729 (2026-10-03)
+[exit 0, 13.2s]
+  ok   regress.dave.prepare  (13.2s)
+
+### regress.dave.relay_build  [10:24:08Z]  load 28.62 21.39 13.69
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-caaf053ac961715a.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1786) = POSIX [1791021863000, 1791023649000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102409Z-relay/body.json
+tx_id: c210da8924aa2495074fc6c9fc556a0c180502e5d009437708a99267d0d4f5b8
+invalid_hereafter: 1786
+[exit 0, 2.1s]
+  ok   regress.dave.relay_build  (2.1s)
+
+### regress.two_entry_redeemer  [10:24:10Z]  load 28.62 21.39 13.69
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py two-entry-redeemer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-caaf053ac961715a.json --package2 /Users/etairi/dev/research/cardano/demo/state/packages/pkg-4398359dd3e94261.json --out /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-entry-redeemer.cbor
+[exit 0, 0.2s]
+  ok   regress.two_entry_redeemer  (0.2s)
+
+### regress.invalid.build  [10:24:11Z]  load 28.62 21.39 13.69
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py build-invalid --build-args /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102409Z-relay/build-args.txt --redeemer /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-entry-redeemer.cbor --pp /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/pp.json --out /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/invalid.body
+$ cardano-cli conway transaction build-raw --tx-in b605af4a706647c4ac11074f01bc9ffbdaf157d95529f8b55ae9a49410f5d8b1#0 --tx-in-collateral b605af4a706647c4ac11074f01bc9ffbdaf157d95529f8b55ae9a49410f5d8b1#0 --read-only-tx-in-reference fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0 --withdrawal stake_test17zhn59vpjjyvsj4tkjay7xtvs9k45n5n6hh3fkjnnfu4akc4e2672+0 --withdrawal-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#0 --withdrawal-plutus-script-v3 --withdrawal-reference-tx-in-redeemer-cbor-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/two-entry-redeemer.cbor --withdrawal-reference-tx-in-execution-units (6000000000, 1500000) --invalid-before 0 --invalid-hereafter 1786 --metadata-cbor-file /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102409Z-relay/response.metadata.cbor --required-signer-hash 0f04f501c94dd3059b10489b5fa7e0aa173726391484efe6028d5fe7 --tx-out addr_test1qpxxe78sgnrcy2sl20wjt8ak0jz6lpl9k3wgpu8yjz53pjsv9nmlp0tfvd28rpywvfw48hz9g8trkyyngc0dzavqa45q4v8h23+494442126 --fee 1500000 --tx-total-collateral 2250000 --tx-out-return-collateral addr_test1qpxxe78sgnrcy2sl20wjt8ak0jz6lpl9k3wgpu8yjz53pjsv9nmlp0tfvd28rpywvfw48hz9g8trkyyngc0dzavqa45q4v8h23+493692126 --protocol-params-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/pp.json --script-invalid --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/invalid.body
+tx_body: /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/invalid.body
+[exit 0, 1.1s]
+  ok   regress.invalid.build  (1.1s)
+
+### regress.invalid.sign  [10:24:12Z]  load 27.69 21.32 13.70
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction sign --tx-body-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/invalid.body --signing-key-file /Users/etairi/dev/research/cardano/demo/state/wallets/relayer/payment.skey --signing-key-file /Users/etairi/dev/research/cardano/demo/state/holders/dave/keys/42f0efb0aa8de4d0-0/kh2/kh.skey --testnet-magic 42 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/invalid.signed
+[exit 0, 0.2s]
+  ok   regress.invalid.sign  (0.2s)
+
+### regress.invalid.submit  [10:24:12Z]  load 27.69 21.32 13.70
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction submit --testnet-magic 42 --tx-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/regress/invalid.signed
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee"}
+[exit 0, 0.3s]
+  ok   regress.invalid.submit  (0.3s)
+  phase-2-invalid transaction a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee (block 1188): collateral taken, Dave kh2=0f04f501c94dd3059b10489b5fa7e0aa173726391484efe6028d5fe7
+  
+  -- Two forgeries that pop_attest rejects when the relayer builds them (reusing Carol's package). --
+  (cardano-cli conway transaction build runs the ledger's Plutus evaluator with the node's
+   protocol parameters and UTxO before anything is submitted; neither forgery reaches the node)
+
+### relay.build.carol_for_attacks  [10:24:14Z]  load 27.69 21.32 13.70
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-4398359dd3e94261.json
+attested vote: registry entry 9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300 (fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0), withdrawal 0 lovelace, validity [0, 1792) = POSIX [1791021863000, 1791023655000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102415Z-relay/body.json
+tx_id: 285fb7461592965d5b4229d2cf494ca5bec2c0a0ff193b7fdcf7550e1c6d8978
+invalid_hereafter: 1792
+[exit 0, 1.9s]
+  ok   relay.build.carol_for_attacks  (1.9s)
+  (a) relay Carol's attestation but require a DIFFERENT signer (Carol's kh missing):
+
+### attack.wrong_signer  [10:24:17Z]  load 27.00 21.28 13.73
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee#1 --tx-in-collateral a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee#1 --read-only-tx-in-reference fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0 --withdrawal stake_test17zhn59vpjjyvsj4tkjay7xtvs9k45n5n6hh3fkjnnfu4akc4e2672+0 --withdrawal-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#0 --withdrawal-plutus-script-v3 --withdrawal-reference-tx-in-redeemer-cbor-file /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102415Z-relay/withdraw-redeemer.cbor --invalid-before 0 --invalid-hereafter 1792 --metadata-cbor-file /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102415Z-relay/response.metadata.cbor --required-signer-hash 4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca --change-address addr_test1qpxxe78sgnrcy2sl20wjt8ak0jz6lpl9k3wgpu8yjz53pjsv9nmlp0tfvd28rpywvfw48hz9g8trkyyngc0dzavqa45q4v8h23 --witness-override 2 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/attack_a.body
+Command failed: transaction build
+Error: The following scripts have execution failures:
+the script for withdrawal 0 (in ascending order of the StakeAddresses) failed with: 
+Script hash: 581caf3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+Script language: PlutusV3
+Protocol version: Version 11
+Script arguments: 
+   ScriptInfo: RewardingScript (ScriptCredential af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb)
+   TxInfo:
+     TxId: eedff4973c12e57d249265e641496d089933f6ebc06006a067d340e4ef46dc56
+     Inputs: [ a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee!1 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,493692126)]})]}} addressed to
+                                                                                       PubKeyCredential: 4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca (StakingHash PubKeyCredential: 0c2cf7f0bd69635471848e625d53dc4541d63b1093461ed17580ed68)
+                                                                                       with datum
+                                                                                       no datum
+                                                                                       with referenceScript
+                                                                                        ]
+     Reference inputs: [ c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7!0 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,22136160)]})]}} addressed to
+                                                                                                 ScriptCredential: ebb18a12777410738fdeaa77ec0fd582685d677b6b34de9a6e3b6d7e (no staking credential)
+                                                                                                 with datum
+                                                                                                 no datum
+                                                                                                 with referenceScript
+                                                                                                 af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+                       , fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1!0 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,2219650)]}),(f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911,Map {unMap = [(0x9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300,1)]})]}} addressed to
+                                                                                                 ScriptCredential: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 (no staking credential)
+                                                                                                 with datum
+                                                                                                 inline datum :  <28725813098757498029675537745335075606628493231518155505386216566305648131608,
+                                                                                                 51617251493163180826829258747180606522892277000642989862149622871944764693457,
+                                                                                                 41061433057531427927982859653793450609510788483067327734141875400668663764375,
+                                                                                                 40261733764038730417835011582997695662300602621929053918618508309886319029114,
+                                                                                                 0,
+                                                                                                 b0QDRk5nK5bacBO/J1xqNUG9nvoJ3/4jzC5xyA==,
+                                                                                                 YwKJ4nrgwdCr6AQKosMAsm3SEV6Z0c/ILlWWmb53CQogsU10WNFtV1sOIjXzU7N+T139eDmYQTqp/AHAtNC4xQ==>
+                                                                                                 with referenceScript
+                                                                                                  ]
+     Outputs: [ - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,493692126)]})]}} addressed to
+                  PubKeyCredential: 4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca (StakingHash PubKeyCredential: 0c2cf7f0bd69635471848e625d53dc4541d63b1093461ed17580ed68)
+                  with datum
+                  no datum
+                  with referenceScript
+                   ]
+     Fee: 0
+     Value minted: UnsafeMintValue {unMintValue = Map {unMap = []}}
+     TxCerts: []
+     Wdrl: [ ( ScriptCredential: af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+           , 0 ) ]
+     Valid range: [ POSIXTime 1791021863000 , POSIXTime 1791023655000 )
+     Signatories: [4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca]
+     Redeemers: [ ( Rewarding (ScriptCredential af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb)
+                , [<QvDvsKqN5NC8gG0M4EpMB2QwrKg7/+EzZ/Jmr11Xomg=,
+                0,
+                lxK3EGw04RdJm/fCibvm+zT9bnQEI/tXsii9popgswA=,
+                UdYDyLDK2zsi9y1CnZlCTXwzG9qIRQ7Oa9p06Q==,
+                20729,
+                28223723186573002643306190409358624404873915841356660430771276447803733096653,
+                <2,
+                [6315123798438793877604274841913158643802309734026819449296437050124021960777,
+                6757100581244076274052590746431769065903494414271937161494242319053369120630],
+                24857666771384238611747820485618175049984178511711418414289964802270062877918,
+                45565951406405940805602516112555796250402691351981188620212969893210713516342,
+                40480182876137348184505597592604565173414316917964212717188199091474307706846,
+                52304871709163660660880680234005510319429476013322076179924958204589227775874,
+                43464476639168032695837610495535234031348198017506866639878227528731252076484,
+                11204012817658843412460074805700315957105964053524559170029287841298790367950,
+                558088830802019162655984785091456824534299656415323645469820980269362022624>,
+                pdBv9ZCV4dWtMdRB8s/jCleG1TkMg21j/N4THihOYSYrxgt6Vo998F2/keqoF9WL,
+                k748toZ7B/i6qGjShiii2YVsJ5m6MFjKp02WB1+/cMDRz/sOz8ie2rXm4p20+e/8DPuhwG+llffLRMEH7wVSk1lY1MZTK+p4qgsbJCz83FCAL8/BT+66KfCIiV/Z1XJw,
+                hhjJdzPuHQX3aQqDHtfi4L+o0bRueBduaabE8fEcFpdNrfhjRvOZs7N+Kh12Vj66>] ) ]
+     Datums: []
+     Votes: []
+     Proposal Procedures: []
+     Current Treasury Amount: 
+     Treasury Donation: 
+   Redeemer:
+     [<QvDvsKqN5NC8gG0M4EpMB2QwrKg7/+EzZ/Jmr11Xomg=,
+     0,
+     lxK3EGw04RdJm/fCibvm+zT9bnQEI/tXsii9popgswA=,
+     UdYDyLDK2zsi9y1CnZlCTXwzG9qIRQ7Oa9p06Q==,
+     20729,
+     28223723186573002643306190409358624404873915841356660430771276447803733096653,
+     <2,
+     [6315123798438793877604274841913158643802309734026819449296437050124021960777,
+     6757100581244076274052590746431769065903494414271937161494242319053369120630],
+     24857666771384238611747820485618175049984178511711418414289964802270062877918,
+     45565951406405940805602516112555796250402691351981188620212969893210713516342,
+     40480182876137348184505597592604565173414316917964212717188199091474307706846,
+     52304871709163660660880680234005510319429476013322076179924958204589227775874,
+     43464476639168032695837610495535234031348198017506866639878227528731252076484,
+     11204012817658843412460074805700315957105964053524559170029287841298790367950,
+     558088830802019162655984785091456824534299656415323645469820980269362022624>,
+     pdBv9ZCV4dWtMdRB8s/jCleG1TkMg21j/N4THihOYSYrxgt6Vo998F2/keqoF9WL,
+     k748toZ7B/i6qGjShiii2YVsJ5m6MFjKp02WB1+/cMDRz/sOz8ie2rXm4p20+e/8DPuhwG+llffLRMEH7wVSk1lY1MZTK+p4qgsbJCz83FCAL8/BT+66KfCIiV/Z1XJw,
+     hhjJdzPuHQX3aQqDHtfi4L+o0bRueBduaabE8fEcFpdNrfhjRvOZs7N+Kh12Vj66>]
+Script evaluation error: An error has occurred:
+The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'.
+Caused by: (error)
+Script execution logs: 
+Script base64 encoded arguments: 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
+Script base64 encoded bytes: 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wOjdUBiZuCSCA8LJSN1pgUmB0bqgAomSzABWYAJgOG60wPjA7N1QAMVmACYDhutMCIwOzdUADFZgAmA4brTAgMDs3VAAxWYAJgOG60wJzA7N1QAMTAcN1pgVGB2bqgAYpQQOUUoIHKKUEDlFKCByjMAEzeUlCYAKQAFID6blDNxSRRdDSVAxNzktUE9QL3N0YXRlbWVudC92MQAzcUbrjA+MDs3VABmbipgApRpACTdaYERgdm6oANeSN1xgTmB2bqgA1xibrTArMDs3VABzMiWYAKzABMCs3WmCAYHpuqABiswATNxJutMEAwPTdUACkCBEzcOYChusMCQwPTdUACbrTBAMD03VAAxSggdopQQO0TJZgAmUwAQAZusMCYwPzdUAHSAAQARESzABACilGJkswATIyWYAJgFgAxSjEzcOZuGM3BGbhjNwQAYAaQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YwMTNwSQcX1Q8e1618NBTHT89Wbbf+1SUP7X1/nD0ntXx/TFfuXnccxUgoAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfByQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YzcEkAcZuASABABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OQQhm4YzcEACACkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wcYFZmBUAKAFGYAIAkwRgA5gXgBIAiKUEEAbrTBEACQQkTIyWYAMwATAHM3DGbjgAkgfkgBJutMCUwQDdUAJM3DGbggAQAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DkiJZgAmbiEgAAAorMAEzcQAEkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wdFZgAmbhzNwxm4IzcMZuCACACSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGBgZuCSDi+qHj2vWvhoKY6fnqzbb/2qSh/a+v84ek9q+P6Yr9y87jmKkFABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGbgEgAQAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DorMAEzcQkEBAQEB4f/////73+X/vwGle08rgTtpBQmx55mDqV/PKaedbT4OAFEAOMwAQA6UKUUEEggopQQQUUoIIKKUEEEiswAVmADMAE3WmBKYIBuqAEgAzdaYFhggG6oASbrTAvMEA3VACIEaKzABmACbrTAsMEA3VACTdaYF5ggG6oASbrTAwMEA3VACTdaYGJggG6oARAjRWYAMwATdaYGBggG6oASbrTAxMEA3VACTdaYFRggG6oASbrTArMEA3VACIEaKzABmACYHButMCowQDdUAJShSigfIpRjMAEwBzdaYFZggG6oASlClFA+IHyKUED5FKCB8ilBA+RMwQjAqMEA3VACGYIRgVmCAbqgBEvXBFkD5FkD4YFAAJmBMACbrTBBMD43VABRZA8GbipgApQpAITcaAEvJABRZA7GbikiRhDSVAxNzktUE9QL2N0eC9zdXJ2ZXkvdjEAM3FG64wPjA7N1QAcwAUo0gBJutMCIwOzdUAGvJGBYYHZuqADSIjMEAwQTA+N1QAhmCAbqAAzMEA3UABGYIBgRmB8bqgBDMEAwKjA+N1QAhmCAYIIAJmCAYIJghAAmYIBgWmB8bqgBkvXAiyByMyIyWYAJgamB4bqgAYmSzABM3DpACGB6bqgAYmSzABMDcwPjdUADEyMjIyMjIymACbrjBJABm60wSQB5utMEkAabrTBJAFm60wSQBJutMEkAObrjBJACSIiIiWYAJgogERAPiyCcGCSACYJAAJgjgAmCMACYIoAJgiAAmB+bqgAYsgejBBMD43VAAxZA8GBEYHpuqMCQwPTdUYIBgem6oAGLIHYyMwAQAQAyJZgAgAxTAED2HqAAImSzABM3EJAAGRmRGYAQAQAJEswAQAYAcTIyWYAJm5EAkAGKzABM3HgEgAxN1pgiABQBUEJEzAEAEMEgANBCG64wQgATBFABQQxkZGYAIAJurMCkwQjdUYFJghG6oAQiWYAIAMAOJkZLMAEzciCEADFZgAmbjwQgAYm6swRQAoAqCGiZgCACGCSAGghjdcYIYAJgjAAoIgUvW97YwCkABEzdKkAAZgggApeuCJmAGAGYIYASB6MEEAFA/G6wwITA6N1QGJuuMB8wOjdUAFFkDgbh0gAosgbosgbgDjN4hu7N1xgPmBybqgAQDYmYAYAZgegBRSggbjA7ABQOSLIFYwLAATAKAKMCsAEwKgATApABMCgAEwJwATAmABMCUAEQEETJZgAmAQYB5uqABiZGRkZGRkZGRkZTABN1xgOgAzdcYDoBU3WmA6ATN1xgOgETdcYDoA83WmA6ANN1pgOgCzdcYDoAc3XGA6AEkRERERLMAEwJwComSzABMBwwIzdUADEyMjIyMjIyMjKYAJutMDAAGbrTAwAJm60wMAB5utMDAAabrTAwAFm60wMABJutMDAAObrTAwACSIiIiJZgAmByATEzApN1hgcAIESzABACiYFJgdgVRMjACMDwAM3WmB0AEgcIsgbBgYAAmBeACYFwAJgWgAmBYACYFYAJgVAAmBSACYEhuqABiyBEMCYA2LIEgYDoAJgOAAmA2ACYDQAJgMgAmAwACYC4AJgLAAmAqACYCBuqABiyAcMBIAJAQIrMAEzcOkAMAHEyMlmACYAhgFm6owDzAQACilGKUEAobrTAOABMAo3VACRZAIIBAYBJgFAAmASACYAhuqAJik0TZWQAhMBHlgc9RBrqCyBJ2NlycsM87UTQCV/Pow6g1grQ0apEQBMAf/YeZ9YMLIkUbkhPVVTrWGrsfa4hJq3Q05TQfko0JZMOXmjaX1locIm11ECnT/+i9KT1RlQil9YQK5Vh5dKlg1fB2ESt1v2goDh/H9m2Q8JiDDedVTahF3QL/Ja0acrxQDMeDSTXZS3hxX/7swnV7MOpxu8Xi5l8phYIEDFTJzUwZdD5MIEFXA3U7ylrj6oGQm3PinZYa2/gF4f/19YQJVdAAujRychSCPEdgHGhQVd4Wvxfz0xDI2tbYhLec+HQjFDeFzv8CBOYHHy6qsZ1BP6QgkkZocHqeLkII2/8+hYIPBbg1iLhv73HsUCq9K2IZSCyks4Uf9Om6Lg450Z23j/af9fWECppO7fzGQ0knRgXLg2JgNfyVHEix4zo2Yu7Y9sfHyD9SbwVO5MkUURFd2BgFfuvOAUcDWtjQlzhxZ8iO8Nc+N0WCCq8L6V1tM1hL3TJZd0GlpRp8xO6bXmVXVRiMR1X+S+Kv+fWDCl+kVju0ajf7YDmqlTsf1u2fjxTeC9iQGoSuZCUxRTRiFeU109jXkxfc7BBDNlEa5YMKA7+w4peuBwEQ4rsNiUMrDr7NbfVwgu8L7wPB6upNDiJqO2GsrOx25i+wRnnwKytVgwgZ6fF6+OqPsAChc5wEh5cVZX+ZrbHzN/47MFDlAYzD1e8+ETrFDFD220Y6yV0aXw/1gwgo1iz7mSG0AqZPzA8BQlso8YagE+70TEaiaqG+C+NO/uqENMq3a/tJdyMA2unedLWDCvyrvijdThnnGaygM5tGm0TbvUdztAPLN6cNbMOrlYFMV9GGhG7BazzrwJjNujk2dYMLVZvvFSIeqy2MB1p41RFZ+kEE6VZ00/9hbVCB7FIUzFRg3SzMMYcLahQm/lj5qAjlgwl07jTcP4SVd80eqJMMtlj3CIHEzKer97GvhZRDzAMVKrXyffunt41B1LMiAyYh0fWDCErkDEdFlWY7wJwjPcU5O4QwHNRb3dWGkxDk+Qkt1+8uuD0M0UgFEfNzTbZEpjC9xYMLR9Ay8q92sOCOVv///1B5c5PQYjWF82O2Qvn3qSBWvSIOfLdvCJaeEpdvxduZBjUqz//wAB
+
+CallStack (from HasCallStack):
+  fromExceptTCli, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:298:7 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionBuildCmd, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:102:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionCmds, called at src/Cardano/CLI/EraBased/Run.hs:61:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runCmds, called at src/Cardano/CLI/EraBased/Run.hs:35:35 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runAnyEraCommand, called at src/Cardano/CLI/Run.hs:56:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.Run
+  runClientCommand, called at app/cardano-cli.hs:58:14 in cardano-cli-11.0.0.0-DP01eOLXcc22wWHvPuOBL9-cardano-cli:Main
+
+[exit 1, 0.9s]
+  ok   attack.wrong_signer  refused as expected (exit 1): pop_attest requires att.voter in required_signers (SPEC §6.2 item 3)
+  evaluation: the script for withdrawal 0 (in ascending order of the StakeAddresses) failed: The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'.
+  (b) relay Carol's attestation with a tampered nullifier (+ q): blocked by the range check:
+
+### attack.tamper_redeemer  [10:24:18Z]  load 27.00 21.28 13.73
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/adversary.py tamper-redeemer --package /Users/etairi/dev/research/cardano/demo/state/packages/pkg-4398359dd3e94261.json --bump q --out /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/tampered-redeemer.cbor
+# nullifier 28223723186573002643306190409358624404873915841356660430771276447803733096653 -> 80659598361699193122753930917544590242564468341884298253374935147742314281166 (+q)
+[exit 0, 0.1s]
+  ok   attack.tamper_redeemer  (0.1s)
+
+### attack.tampered_nullifier  [10:24:18Z]  load 27.00 21.28 13.73
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee#1 --tx-in-collateral a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee#1 --read-only-tx-in-reference fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1#0 --withdrawal stake_test17zhn59vpjjyvsj4tkjay7xtvs9k45n5n6hh3fkjnnfu4akc4e2672+0 --withdrawal-tx-in-reference c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7#0 --withdrawal-plutus-script-v3 --withdrawal-reference-tx-in-redeemer-cbor-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/tampered-redeemer.cbor --invalid-before 0 --invalid-hereafter 1792 --metadata-cbor-file /Users/etairi/dev/research/cardano/demo/state/tx/20261003T102415Z-relay/response.metadata.cbor --required-signer-hash 51d603c8b0cadb3b22f72d429d99424d7c331bda88450ece6bda74e9 --change-address addr_test1qpxxe78sgnrcy2sl20wjt8ak0jz6lpl9k3wgpu8yjz53pjsv9nmlp0tfvd28rpywvfw48hz9g8trkyyngc0dzavqa45q4v8h23 --witness-override 2 --out-file /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/attack_b.body
+Command failed: transaction build
+Error: The following scripts have execution failures:
+the script for withdrawal 0 (in ascending order of the StakeAddresses) failed with: 
+Script hash: 581caf3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+Script language: PlutusV3
+Protocol version: Version 11
+Script arguments: 
+   ScriptInfo: RewardingScript (ScriptCredential af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb)
+   TxInfo:
+     TxId: f91d7ce02e5394214700dec87a6d78ece0d695e94eaf3667672739666db2907e
+     Inputs: [ a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee!1 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,493692126)]})]}} addressed to
+                                                                                       PubKeyCredential: 4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca (StakingHash PubKeyCredential: 0c2cf7f0bd69635471848e625d53dc4541d63b1093461ed17580ed68)
+                                                                                       with datum
+                                                                                       no datum
+                                                                                       with referenceScript
+                                                                                        ]
+     Reference inputs: [ c0cb515ce220b169c9ec74e59167984490be997bc23f181da354f312c55b2eb7!0 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,22136160)]})]}} addressed to
+                                                                                                 ScriptCredential: ebb18a12777410738fdeaa77ec0fd582685d677b6b34de9a6e3b6d7e (no staking credential)
+                                                                                                 with datum
+                                                                                                 no datum
+                                                                                                 with referenceScript
+                                                                                                 af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+                       , fa0d2d5654fab0be3456a8e5241255bde85d67304f42797d1b10dfaa2c46fad1!0 -> - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,2219650)]}),(f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911,Map {unMap = [(0x9712b7106c34e117499bf7c289bbe6fb34fd6e740423fb57b228bda68a60b300,1)]})]}} addressed to
+                                                                                                 ScriptCredential: f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911 (no staking credential)
+                                                                                                 with datum
+                                                                                                 inline datum :  <28725813098757498029675537745335075606628493231518155505386216566305648131608,
+                                                                                                 51617251493163180826829258747180606522892277000642989862149622871944764693457,
+                                                                                                 41061433057531427927982859653793450609510788483067327734141875400668663764375,
+                                                                                                 40261733764038730417835011582997695662300602621929053918618508309886319029114,
+                                                                                                 0,
+                                                                                                 b0QDRk5nK5bacBO/J1xqNUG9nvoJ3/4jzC5xyA==,
+                                                                                                 YwKJ4nrgwdCr6AQKosMAsm3SEV6Z0c/ILlWWmb53CQogsU10WNFtV1sOIjXzU7N+T139eDmYQTqp/AHAtNC4xQ==>
+                                                                                                 with referenceScript
+                                                                                                  ]
+     Outputs: [ - Value {getValue = Map {unMap = [(,Map {unMap = [(0x,493692126)]})]}} addressed to
+                  PubKeyCredential: 4c6cf8f044c7822a1f53dd259fb67c85af87e5b45c80f0e490a910ca (StakingHash PubKeyCredential: 0c2cf7f0bd69635471848e625d53dc4541d63b1093461ed17580ed68)
+                  with datum
+                  no datum
+                  with referenceScript
+                   ]
+     Fee: 0
+     Value minted: UnsafeMintValue {unMintValue = Map {unMap = []}}
+     TxCerts: []
+     Wdrl: [ ( ScriptCredential: af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb
+           , 0 ) ]
+     Valid range: [ POSIXTime 1791021863000 , POSIXTime 1791023655000 )
+     Signatories: [51d603c8b0cadb3b22f72d429d99424d7c331bda88450ece6bda74e9]
+     Redeemers: [ ( Rewarding (ScriptCredential af3a15819488c84aabb4ba4f196c816d5a4e93d5ef14da539a795edb)
+                , [<QvDvsKqN5NC8gG0M4EpMB2QwrKg7/+EzZ/Jmr11Xomg=,
+                0,
+                lxK3EGw04RdJm/fCibvm+zT9bnQEI/tXsii9popgswA=,
+                UdYDyLDK2zsi9y1CnZlCTXwzG9qIRQ7Oa9p06Q==,
+                20729,
+                80659598361699193122753930917544590242564468341884298253374935147742314281166,
+                <2,
+                [6315123798438793877604274841913158643802309734026819449296437050124021960777,
+                6757100581244076274052590746431769065903494414271937161494242319053369120630],
+                24857666771384238611747820485618175049984178511711418414289964802270062877918,
+                45565951406405940805602516112555796250402691351981188620212969893210713516342,
+                40480182876137348184505597592604565173414316917964212717188199091474307706846,
+                52304871709163660660880680234005510319429476013322076179924958204589227775874,
+                43464476639168032695837610495535234031348198017506866639878227528731252076484,
+                11204012817658843412460074805700315957105964053524559170029287841298790367950,
+                558088830802019162655984785091456824534299656415323645469820980269362022624>,
+                pdBv9ZCV4dWtMdRB8s/jCleG1TkMg21j/N4THihOYSYrxgt6Vo998F2/keqoF9WL,
+                k748toZ7B/i6qGjShiii2YVsJ5m6MFjKp02WB1+/cMDRz/sOz8ie2rXm4p20+e/8DPuhwG+llffLRMEH7wVSk1lY1MZTK+p4qgsbJCz83FCAL8/BT+66KfCIiV/Z1XJw,
+                hhjJdzPuHQX3aQqDHtfi4L+o0bRueBduaabE8fEcFpdNrfhjRvOZs7N+Kh12Vj66>] ) ]
+     Datums: []
+     Votes: []
+     Proposal Procedures: []
+     Current Treasury Amount: 
+     Treasury Donation: 
+   Redeemer:
+     [<QvDvsKqN5NC8gG0M4EpMB2QwrKg7/+EzZ/Jmr11Xomg=,
+     0,
+     lxK3EGw04RdJm/fCibvm+zT9bnQEI/tXsii9popgswA=,
+     UdYDyLDK2zsi9y1CnZlCTXwzG9qIRQ7Oa9p06Q==,
+     20729,
+     80659598361699193122753930917544590242564468341884298253374935147742314281166,
+     <2,
+     [6315123798438793877604274841913158643802309734026819449296437050124021960777,
+     6757100581244076274052590746431769065903494414271937161494242319053369120630],
+     24857666771384238611747820485618175049984178511711418414289964802270062877918,
+     45565951406405940805602516112555796250402691351981188620212969893210713516342,
+     40480182876137348184505597592604565173414316917964212717188199091474307706846,
+     52304871709163660660880680234005510319429476013322076179924958204589227775874,
+     43464476639168032695837610495535234031348198017506866639878227528731252076484,
+     11204012817658843412460074805700315957105964053524559170029287841298790367950,
+     558088830802019162655984785091456824534299656415323645469820980269362022624>,
+     pdBv9ZCV4dWtMdRB8s/jCleG1TkMg21j/N4THihOYSYrxgt6Vo998F2/keqoF9WL,
+     k748toZ7B/i6qGjShiii2YVsJ5m6MFjKp02WB1+/cMDRz/sOz8ie2rXm4p20+e/8DPuhwG+llffLRMEH7wVSk1lY1MZTK+p4qgsbJCz83FCAL8/BT+66KfCIiV/Z1XJw,
+     hhjJdzPuHQX3aQqDHtfi4L+o0bRueBduaabE8fEcFpdNrfhjRvOZs7N+Kh12Vj66>]
+Script evaluation error: An error has occurred:
+The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'.
+Caused by: (error)
+Script execution logs: 
+Script base64 encoded arguments: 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
+Script base64 encoded bytes: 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wOjdUBiZuCSCA8LJSN1pgUmB0bqgAomSzABWYAJgOG60wPjA7N1QAMVmACYDhutMCIwOzdUADFZgAmA4brTAgMDs3VAAxWYAJgOG60wJzA7N1QAMTAcN1pgVGB2bqgAYpQQOUUoIHKKUEDlFKCByjMAEzeUlCYAKQAFID6blDNxSRRdDSVAxNzktUE9QL3N0YXRlbWVudC92MQAzcUbrjA+MDs3VABmbipgApRpACTdaYERgdm6oANeSN1xgTmB2bqgA1xibrTArMDs3VABzMiWYAKzABMCs3WmCAYHpuqABiswATNxJutMEAwPTdUACkCBEzcOYChusMCQwPTdUACbrTBAMD03VAAxSggdopQQO0TJZgAmUwAQAZusMCYwPzdUAHSAAQARESzABACilGJkswATIyWYAJgFgAxSjEzcOZuGM3BGbhjNwQAYAaQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YwMTNwSQcX1Q8e1618NBTHT89Wbbf+1SUP7X1/nD0ntXx/TFfuXnccxUgoAKQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfByQQUBAQHB//////e/y/9/A0n3nVUBd9EJEWHPMwdTv51TTTvbfBxm4YzcEkAcZuASABABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OQQhm4YzcEACACkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wcYFZmBUAKAFGYAIAkwRgA5gXgBIAiKUEEAbrTBEACQQkTIyWYAMwATAHM3DGbjgAkgfkgBJutMCUwQDdUAJM3DGbggAQAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DkiJZgAmbiEgAAAorMAEzcQAEkEFAQEBwf/////3v8v/fwNJ951VAXfRCRFhzzMHU7+dU00723wdFZgAmbhzNwxm4IzcMZuCACACSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGBgZuCSDi+qHj2vWvhoKY6fnqzbb/2qSh/a+v84ek9q+P6Yr9y87jmKkFABSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OSCCgICA4P/////73+X/v4Gk+86qgLvohIiw55mDqd/Oqaad7b4OM3DGbgEgAQAUggoCAgOD/////+9/l/7+BpPvOqoC76ISIsOeZg6nfzqmmne2+DorMAEzcQkEBAQEB4f/////73+X/vwGle08rgTtpBQmx55mDqV/PKaedbT4OAFEAOMwAQA6UKUUEEggopQQQUUoIIKKUEEEiswAVmADMAE3WmBKYIBuqAEgAzdaYFhggG6oASbrTAvMEA3VACIEaKzABmACbrTAsMEA3VACTdaYF5ggG6oASbrTAwMEA3VACTdaYGJggG6oARAjRWYAMwATdaYGBggG6oASbrTAxMEA3VACTdaYFRggG6oASbrTArMEA3VACIEaKzABmACYHButMCowQDdUAJShSigfIpRjMAEwBzdaYFZggG6oASlClFA+IHyKUED5FKCB8ilBA+RMwQjAqMEA3VACGYIRgVmCAbqgBEvXBFkD5FkD4YFAAJmBMACbrTBBMD43VABRZA8GbipgApQpAITcaAEvJABRZA7GbikiRhDSVAxNzktUE9QL2N0eC9zdXJ2ZXkvdjEAM3FG64wPjA7N1QAcwAUo0gBJutMCIwOzdUAGvJGBYYHZuqADSIjMEAwQTA+N1QAhmCAbqAAzMEA3UABGYIBgRmB8bqgBDMEAwKjA+N1QAhmCAYIIAJmCAYIJghAAmYIBgWmB8bqgBkvXAiyByMyIyWYAJgamB4bqgAYmSzABM3DpACGB6bqgAYmSzABMDcwPjdUADEyMjIyMjIymACbrjBJABm60wSQB5utMEkAabrTBJAFm60wSQBJutMEkAObrjBJACSIiIiWYAJgogERAPiyCcGCSACYJAAJgjgAmCMACYIoAJgiAAmB+bqgAYsgejBBMD43VAAxZA8GBEYHpuqMCQwPTdUYIBgem6oAGLIHYyMwAQAQAyJZgAgAxTAED2HqAAImSzABM3EJAAGRmRGYAQAQAJEswAQAYAcTIyWYAJm5EAkAGKzABM3HgEgAxN1pgiABQBUEJEzAEAEMEgANBCG64wQgATBFABQQxkZGYAIAJurMCkwQjdUYFJghG6oAQiWYAIAMAOJkZLMAEzciCEADFZgAmbjwQgAYm6swRQAoAqCGiZgCACGCSAGghjdcYIYAJgjAAoIgUvW97YwCkABEzdKkAAZgggApeuCJmAGAGYIYASB6MEEAFA/G6wwITA6N1QGJuuMB8wOjdUAFFkDgbh0gAosgbosgbgDjN4hu7N1xgPmBybqgAQDYmYAYAZgegBRSggbjA7ABQOSLIFYwLAATAKAKMCsAEwKgATApABMCgAEwJwATAmABMCUAEQEETJZgAmAQYB5uqABiZGRkZGRkZGRkZTABN1xgOgAzdcYDoBU3WmA6ATN1xgOgETdcYDoA83WmA6ANN1pgOgCzdcYDoAc3XGA6AEkRERERLMAEwJwComSzABMBwwIzdUADEyMjIyMjIyMjKYAJutMDAAGbrTAwAJm60wMAB5utMDAAabrTAwAFm60wMABJutMDAAObrTAwACSIiIiJZgAmByATEzApN1hgcAIESzABACiYFJgdgVRMjACMDwAM3WmB0AEgcIsgbBgYAAmBeACYFwAJgWgAmBYACYFYAJgVAAmBSACYEhuqABiyBEMCYA2LIEgYDoAJgOAAmA2ACYDQAJgMgAmAwACYC4AJgLAAmAqACYCBuqABiyAcMBIAJAQIrMAEzcOkAMAHEyMlmACYAhgFm6owDzAQACilGKUEAobrTAOABMAo3VACRZAIIBAYBJgFAAmASACYAhuqAJik0TZWQAhMBHlgc9RBrqCyBJ2NlycsM87UTQCV/Pow6g1grQ0apEQBMAf/YeZ9YMLIkUbkhPVVTrWGrsfa4hJq3Q05TQfko0JZMOXmjaX1locIm11ECnT/+i9KT1RlQil9YQK5Vh5dKlg1fB2ESt1v2goDh/H9m2Q8JiDDedVTahF3QL/Ja0acrxQDMeDSTXZS3hxX/7swnV7MOpxu8Xi5l8phYIEDFTJzUwZdD5MIEFXA3U7ylrj6oGQm3PinZYa2/gF4f/19YQJVdAAujRychSCPEdgHGhQVd4Wvxfz0xDI2tbYhLec+HQjFDeFzv8CBOYHHy6qsZ1BP6QgkkZocHqeLkII2/8+hYIPBbg1iLhv73HsUCq9K2IZSCyks4Uf9Om6Lg450Z23j/af9fWECppO7fzGQ0knRgXLg2JgNfyVHEix4zo2Yu7Y9sfHyD9SbwVO5MkUURFd2BgFfuvOAUcDWtjQlzhxZ8iO8Nc+N0WCCq8L6V1tM1hL3TJZd0GlpRp8xO6bXmVXVRiMR1X+S+Kv+fWDCl+kVju0ajf7YDmqlTsf1u2fjxTeC9iQGoSuZCUxRTRiFeU109jXkxfc7BBDNlEa5YMKA7+w4peuBwEQ4rsNiUMrDr7NbfVwgu8L7wPB6upNDiJqO2GsrOx25i+wRnnwKytVgwgZ6fF6+OqPsAChc5wEh5cVZX+ZrbHzN/47MFDlAYzD1e8+ETrFDFD220Y6yV0aXw/1gwgo1iz7mSG0AqZPzA8BQlso8YagE+70TEaiaqG+C+NO/uqENMq3a/tJdyMA2unedLWDCvyrvijdThnnGaygM5tGm0TbvUdztAPLN6cNbMOrlYFMV9GGhG7BazzrwJjNujk2dYMLVZvvFSIeqy2MB1p41RFZ+kEE6VZ00/9hbVCB7FIUzFRg3SzMMYcLahQm/lj5qAjlgwl07jTcP4SVd80eqJMMtlj3CIHEzKer97GvhZRDzAMVKrXyffunt41B1LMiAyYh0fWDCErkDEdFlWY7wJwjPcU5O4QwHNRb3dWGkxDk+Qkt1+8uuD0M0UgFEfNzTbZEpjC9xYMLR9Ay8q92sOCOVv///1B5c5PQYjWF82O2Qvn3qSBWvSIOfLdvCJaeEpdvxduZBjUqz//wAB
+
+CallStack (from HasCallStack):
+  fromExceptTCli, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:298:7 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionBuildCmd, called at src/Cardano/CLI/EraBased/Transaction/Run.hs:102:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Transaction.Run
+  runTransactionCmds, called at src/Cardano/CLI/EraBased/Run.hs:61:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runCmds, called at src/Cardano/CLI/EraBased/Run.hs:35:35 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.EraBased.Run
+  runAnyEraCommand, called at src/Cardano/CLI/Run.hs:56:5 in cardano-cli-11.0.0.0-DbgJAJWdTSWmMNUHLqpe:Cardano.CLI.Run
+  runClientCommand, called at app/cardano-cli.hs:58:14 in cardano-cli-11.0.0.0-DP01eOLXcc22wWHvPuOBL9-cardano-cli:Main
+
+[exit 1, 0.9s]
+  ok   attack.tampered_nullifier  refused as expected (exit 1): 0 <= nullifier < q fails, so no second nullifier for one credential (SPEC §2.3, §6.2 item 2)
+  evaluation: the script for withdrawal 0 (in ascending order of the StakeAddresses) failed: The machine terminated because of an error, either from a built-in function or from an explicit use of 'error'.
+
+===================================================================================
+## 7. Tally: stake-weighted next to one-person-one-vote
+===================================================================================
+  Waiting until the DRep stake distribution reflects both delegations (an epoch snapshot): the
+  node's distribution, which the tally sums, and Yaci Store's, which it cross-checks (and which lags
+  the epoch boundary)...
+  drep stake distribution ready after 11s (node and Yaci Store agree)
+
+### tally  [10:24:30Z]  load 25.08 21.06 13.74
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --survey 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+chain-sync: 1205 blocks, 34 transactions up to block 1204 (slot 1207) in 0.3s
+survey: 42f0efb0aa8de4d0bc806d0ce04a4c076430aca83bffe13367f266af5d57a268#0
+status: Provisional
+counted_DRep: 2
+counted_Keyholder: 8
+personhood: Applied (SPEC §8 eligibility rule, downstream of CIP-179: at most one counted Keyholder response per attested key and one key per nullifier. A nullifier stands for one PRF key; under sybil_model 0 the accepted issuers jointly certify at most one PRF key per person (renewals re-certify the same P_U), so it stands for one person. Not a result produced or sanctioned by CIP-179.)
+persons: 5
+personhood_counted_responses: 5
+personhood_q0: Yes=3, No=2, Abstain=0 (abstained 0)
+inputs_complete: true
+drep_votes a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0: no=8995.616550 ADA (1 DReps), yes=295.616902 ADA (1 DReps)
+drep_power a7b61c5ac9c6d93d16988c7ff6c5871821306b58814e585c85f61b2e94018cd1#0: node: cardano-cli query drep-stake-distribution, epoch 4 (complete: true, Yaci Store agrees: true)
+report: /Users/etairi/dev/research/cardano/demo/state/reports/42f0efb0aa8de4d0-0/report.html
+[exit 0, 2.6s]
+  ok   tally  (2.6s)
+
+### tally.offline  [10:24:32Z]  load 25.15 21.14 13.82
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --offline /Users/etairi/dev/research/cardano/demo/state/reports/42f0efb0aa8de4d0-0
+reproduced: /Users/etairi/dev/research/cardano/demo/state/reports/42f0efb0aa8de4d0-0/report.json (status Provisional; equal as a value and byte for byte)
+[exit 0, 0.0s]
+  ok   tally.offline  (0.0s)
+  
+  Checking the expected outcome (self-verifying):
+
+### check.outcome  [10:24:33Z]  load 25.15 21.14 13.82
+$ python3 /Users/etairi/dev/research/cardano/demo/lib/check_report.py /Users/etairi/dev/research/cardano/demo/state/reports/42f0efb0aa8de4d0-0 --sybil-kh 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36 --expect-person-yes 3 --expect-person-no 2 --expect-persons 5 --expect-stake-winner No --invalid-tx a22c49f80703cd58c3034028583ea5d770b43c1f1945d450a3466d0590136fee --invalid-voter 0f04f501c94dd3059b10489b5fa7e0aa173726391484efe6028d5fe7 --rogue-tx b605af4a706647c4ac11074f01bc9ffbdaf157d95529f8b55ae9a49410f5d8b1 --fake-voter 03be6f4ae51bf4df73766edc238001f7e0207584f46879f553651b36 --fake-nullifier 0000000000000000000000000000000000000000000000000000000000003039 --honest-voter 665fd37f4cd51a571e4a17a3268d04e062df3b0841c4b9000b40112f --small-order /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/small-order --registry-policy f5106ba82c81276365c9cb0cf3b51340257f3e8c3a83582b4346a911
+==============================================================================
+RESULTS (survey 42f0efb0aa8de4d0#0)
+==============================================================================
+
+Stake-weighted DRep vote on the linked Info action (ledger; the node's DRep stake distribution):
+    yes            295.616902 ADA
+    no            8995.616550 ADA
+    -> stake-weighted winner: No
+
+CIP-179 v5 responses by role (no personhood dedup):
+    DRep (0)      : {'Yes': 1, 'No': 1, 'Abstain': 0}
+    Keyholder (4) : {'Yes': 4, 'No': 4, 'Abstain': 0}
+
+Personhood, one person one vote (SPEC §8):
+    persons (distinct nullifiers): 5
+    counted responses           : 5
+    Q0 results                  : {'Yes': 3, 'No': 2, 'Abstain': 0}
+    -> person-weighted winner: Yes
+
+Sybil (no attestation): CIP-179-counted=True, personhood verdict='not_attested'
+Keyholder responses whose key's attestation was superseded (double votes): 2
+
+Registry entries (SPEC v1.2 §6.1, §8 rule 5): report_version 3; registry-entry rule stated: True; datum_check of the 1 listed entry: ['passes']
+Issuer keys of small order, Register refused at build by the ledger's evaluator (cardano-cli transaction build; not submitted):
+    control, a key of order ell: rules all hold; transaction build exit 0, body written: True (not submitted)
+    ipk = (0, 1), the identity: rules failing ['ipk not of small order']; transaction build exit 1, refused by issuer_registry's minting purpose: True
+    ipk = (0, q - 1), of order 2: rules failing ['ipk not of small order']; transaction build exit 1, refused by issuer_registry's minting purpose: True
+    registry address afterwards: 1 UTxO(s), 1 with a registry NFT, ipk_x = 0 in none: True; the adversary's NFT 49c295d2c5435f31… in none: True
+
+Phase-2-invalid transaction a22c49f80703cd58…: listed as ignored=True; its attestation entries: ['ignored:{"status": "ignored", "reason": "transaction_invalid"}', 'ignored:{"status": "ignored", "reason": "transaction_invalid"}']
+Two-withdrawal transaction b605af4a706647c4…: fake entries in the audit: 0; honest entry: ['binding']
+==============================================================================
+
+OK: person-weighted result (Yes 3 / No 2) DIFFERS from the stake-weighted result (winner No: no 8995.616550 vs yes 295.616902 ADA, node distribution, Yaci Store agrees); Sybil excluded; double votes counted once; regression transactions handled; report_version 3 with the SPEC §6.1 registry-entry rule, listed entries pass it; issuer keys of small order refused by issuer_registry.
+[exit 0, 0.1s]
+  The stake-weighted DRep outcome (No, Whale outweighs Minnow) DISAGREES with the
+  person-weighted outcome (Yes, 3 vs 2): the personhood signal is not the stake signal.
+
+===================================================================================
+## 8. Save the report and the costs
+===================================================================================
+  report.md / report.html / report.json -> demo/output/
+  
+  Per-transaction cost of the attested vote transactions (fee, size, pop_attest execution units):
+  tx (UTC)          fee(lovelace) bytes  pop_attest CPU steps / memory
+  20261003T102202   548773        1435   3071683609 / 448402
+  20261003T102215   548773        1435   3071683609 / 448402
+  20261003T102230   548773        1435   3071683609 / 448402
+  20261003T102245   548773        1435   3071683609 / 448402
+  20261003T102259   548773        1435   3071683609 / 448402
+  20261003T102319   548773        1435   3071683609 / 448402
+
+===================================================================================
+## 9. Stop the devnet
+===================================================================================
+stopping the devnet
+[10:24:39Z] tip at stop: {"stoppedAtPosixMs": 1791023079118, "slot": 1215, "block": 1212, "epoch": 4, "hash": "646a79fd4a693fb550396545c0a2f618b7d3b64cfc558488ac8a639853751b30"}
+[10:24:39Z] kill -TERM 71805 72166 72167 72168 72220 72221 72458 72459 72506 72508 72568 (and process group 71805)
+[10:24:41Z] devnet stopped
+
+===================================================================================
+## DONE in 323s
+===================================================================================
+  transcript : demo/output/transcript.log (archive: /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/transcript.log)
+  report     : demo/output/report.{md,html,json}
+  step times : /Users/etairi/dev/research/cardano/demo/output/run-20261003T101918Z/steps.tsv ; costs: demo/output/costs.tsv
+  uptime     :  3:24  up 3 days, 19:24, 1 user, load averages: 24.66 21.10 13.85

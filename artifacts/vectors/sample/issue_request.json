@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "issuer_pk": "08ba2c6fd8ccf1058c7849ec6d5147e7a6106a2ca26484d1ea4b99c98ab24fbb",
+  "prf_point": "e29b5d3bf774c10daf2a91789b5ad2d9fa7744340061829341f90f13bdf713ef",
+  "holder_pk": "919b1978cc3f988e8943fd7ea50d090e47c09f15489ce96dd6495380fb6c2cd6",
+  "attributes": {
+    "name": "Sample Holder",
+    "date_of_birth": "1990-05-17",
+    "citizenship": 2
+  },
+  "identifier": "sample-id:0001",
+  "pok_prf": {
+    "r": "78b04b719b9342e34c6dd3daa9cc6a92af68cee6dd1fbd47a26cd5ffd6fb588d",
+    "s": "01f1e4b0cb496d41f09e2095c99016c038313105fff8eb9a17baf984c09e49d1"
+  },
+  "pok_pk": "cb1217c4bec81cc6b87d6dfafea2793a8fd8a2fb29e4612368fbf34e60fdc20d5d6e6fed80808e03a1a7d47a67184075b05872665f1c439b3d0bacea763e5ba9"
+}

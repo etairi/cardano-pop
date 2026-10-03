@@ -1,0 +1,13 @@
+[workspace]
+members = ["crates/pop-core", "crates/cip179", "crates/pop-cli"]
+resolver = "2"
+
+# arkworks is unusable without optimizations; match the zkbk workspace.
+[profile.dev]
+opt-level = 3
+
+[profile.test]
+opt-level = 3
+
+[profile.release]
+opt-level = 3

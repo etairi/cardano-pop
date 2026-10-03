@@ -1,0 +1,2 @@
+# Local state of the devnet scripts (the project .gitignore already covers .home/, node_modules/ and logs/).
+.userhome/

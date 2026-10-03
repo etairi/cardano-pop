@@ -1,0 +1,10 @@
+(a) same credential, key K2 != K, base' = [K/K2]H(ipk): circuit satisfied = true; nullifier differs from the honest one = true
+    Groth16: verifies with the prover-supplied base' = true; verifies when the verifier derives H(ipk) itself = false
+(b) new_witness(G + T): satisfied = true, allocated value == G (projected) = true, == G + T = false
+    new_input(G + T): satisfied = true (on-curve check only), coordinates == G + T = true (AffineVar::value() would panic: TEAffine::new asserts subgroup)
+(c) key bits = K       : DDH PRF outputs match K's: true; Poseidon(K_bits_as_Fp, ctx) = 16a3d571f724ba02…
+(c) key bits = K + r_J : DDH PRF outputs match K's: true; Poseidon(K_bits_as_Fp, ctx) = 50ffa1fcebaae779…
+    two different Poseidon nullifiers for one certified key: true
+    keys with a second 252-bit representation: K < 2^252 - r_J (decimal digits: 75 vs r_J 76)
+(d) Schnorr gadget with prover_response = s: satisfied = true
+(d) Schnorr gadget with prover_response = s + r_J: satisfied = true

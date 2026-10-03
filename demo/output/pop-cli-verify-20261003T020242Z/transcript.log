@@ -1,0 +1,1022 @@
+# pop-cli verification run 2026-10-03T02:02:43Z
+machine: Darwin 27.0.0 arm64; 10 CPUs; uptime: 19:02  up 3 days, 11:02, 1 user, load averages: 8.11 8.20 10.80
+pop binary sha256: f3e7ae6fa9fe13c77fab1aaa0a1cc608bb377769e0be0bc892f3ea994e36db91 (pop 0.1.0)
+cardano-cli: cardano-cli 11.0.0.0 - darwin-x86_64 - ghc-9.6; aiken: aiken v1.1.24+bacbeb3
+rustc: rustc 1.99.0 (b940084d7 2026-09-28)
+
+### devnet.stop  [02:02:43Z]  8.11 8.20 10.80
+$ /Users/etairi/dev/research/cardano/devnet/stop.sh
+[02:02:43Z] tip at stop: {"stoppedAtPosixMs": 1790992963649, "slot": 3859, "block": 3856, "epoch": 12, "hash": "4c86ed509a45e67b8809de636d59847a5adb1eaaca5996cb3f1be476759e754b"}
+[02:02:43Z] kill -TERM 33983 34353 34354 34355 34389 34396 34483 34484 34512 34515 34526 (and process group 33983)
+[02:02:45Z] devnet stopped
+
+[exit 0, 1.8s]
+
+### devnet.start  [02:02:45Z]  8.11 8.20 10.80
+$ /Users/etairi/dev/research/cardano/devnet/start.sh
+[02:02:45Z] starting devnet (fresh) with fresh.cmds; log: /Users/etairi/dev/research/cardano/devnet/logs/yaci-cli-20261003T020245Z.log
+[02:02:45Z] waiting... (0s) last log line: 
+[02:03:00Z] waiting... (15s) last log line: ✅ Haskell node restarted as block producer.
+[02:03:15Z] waiting... (30s) last log line: ✅ Yaci Store synced to chain tip (indexer height 922, node height 922, lag 0)
+[02:03:17Z] devnet ready after 32s (fresh)
+node    ok   epoch=3 slot=930 block=928 era=Conway
+ogmios  ok   version=v7.0.0 (ef123abd) sync=1.0
+kupo    ok   version=v2.12.0+491918 checkpoint=930
+store   ok   height=928 slot=930 epoch=3
+systemStart 2026-10-03T01:47:48Z  slotLength 1000 ms  epochLength 300  k 1200  f 1.0  stability window 3600 slots  now: slot 930, epoch 3
+endpoints:  YACI_STORE_URL=http://localhost:8080/api/v1  OGMIOS_URL=http://localhost:1337  KUPO_URL=http://localhost:1442  ADMIN_URL=http://localhost:10000
+socket:     CARDANO_NODE_SOCKET_PATH=/tmp/pop-ydk/local-clusters/default/node/node.sock  (testnet magic 42)
+client env: source /Users/etairi/dev/research/cardano/devnet/env.sh
+[exit 0, 33.0s]
+
+### setup  [02:03:18Z]  6.41 7.78 10.54
+$ /Users/etairi/dev/research/cardano/target/release/pop setup
+keeping the existing Groth16 keys in /Users/etairi/dev/research/cardano/artifacts/keys
+circuit_id: 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+[exit 0, 0.0s]
+
+### setup.check_pk  [02:03:18Z]  6.41 7.78 10.54
+$ /Users/etairi/dev/research/cardano/target/release/pop setup --check-pk
+keeping the existing Groth16 keys in /Users/etairi/dev/research/cardano/artifacts/keys
+attest.pk matches attest.vk (loaded in 3.6s)
+circuit_id: 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+[exit 0, 3.6s]
+
+### onchain.build  [02:03:21Z]  6.41 7.78 10.54
+$ /Users/etairi/dev/research/cardano/target/release/pop onchain build
+compiling /Users/etairi/dev/research/cardano/onchain (23 files, sources blake2b-256 a65676b627ad05dcde7fad0372e5e954843961d0573f99d95d71dacb4e7d7d1c) with aiken v1.1.24+bacbeb3
+deployment: /Users/etairi/dev/research/cardano/deploy/deployment.json
+registry_policy: 816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07
+registry_address: addr_test1wzqkhggp8786k3mf33rf36tzy49v8z3n95xzjd526k9p6pcpcsygw
+pop_attest_hash: 9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f
+pop_attest_reward_address: stake_test17zw96a8fruuf3kn8gf9utrhqfw9ql3xsnlfw3pjddr0gk0cmfejdn
+circuit_id: 36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c
+[exit 0, 0.9s]
+
+### wallet.new.funder  [02:03:22Z]  6.38 7.75 10.51
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new funder
+wallet: funder
+address: addr_test1qpxtg9gxl3w7al5fsg6n0367xx00c7u3fmjywyjy7jf6w2rctcn3mkng4wgz0emsxqrpum9dzepzas8hja9xsqke5f0srxgyej
+stake_address: stake_test1upu9ufcamf52hyp8uacrqps7djk3vs3wcrmewjngqtv6yhcj99aeh
+payment_key_hash: 4cb41506fc5deefe89823537c75e319efc7b914ee4471244f493a728
+[exit 0, 0.4s]
+
+### wallet.fund.funder  [02:03:23Z]  6.38 7.75 10.51
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund funder 10000
+funded funder with 10000 ADA after 0.1s
+balance_lovelace: 10000000000
+[exit 0, 1.4s]
+
+### deploy  [02:03:24Z]  6.38 7.75 10.51
+$ /Users/etairi/dev/research/cardano/target/release/pop deploy --funder funder
+publishing the reference scripts at addr_test1wr4mrzsjwa6pquu0m6480mq06kpxsht80d4nfh56dcak6lsejdm28 (22136160 + 18489900 lovelace)
+submitted deploy-refs transaction 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d; waiting for confirmation
+confirmed 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d in block 937 (slot 939) after 1.3s
+registering the reward account stake_test17zw96a8fruuf3kn8gf9utrhqfw9ql3xsnlfw3pjddr0gk0cmfejdn (deposit 2000000 lovelace; runs pop_attest's publish handler)
+submitted deploy-stake transaction 153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52; waiting for confirmation
+confirmed 153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52 in block 939 (slot 941) after 0.7s
+tx_id: 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d
+tx_id: 153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52
+pop_attest_ref: 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#0
+issuer_registry_ref: 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#1
+stake_registration_tx: 153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52
+[exit 0, 4.5s]
+
+### deploy.again  [02:03:29Z]  6.43 7.73 10.49
+$ /Users/etairi/dev/research/cardano/target/release/pop deploy --funder funder
+already deployed on this chain (use --force to deploy again)
+pop_attest_ref: 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#0
+issuer_registry_ref: 4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#1
+stake_registration_tx: 153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52
+[exit 0, 0.3s]
+
+### chain.tip  [02:03:29Z]  6.43 7.73 10.49
+$ /Users/etairi/dev/research/cardano/target/release/pop chain tip
+{
+  "block": 939,
+  "epoch": 3,
+  "slot": 941,
+  "slots_to_epoch_end": 259,
+  "system_start": "2026-10-03T01:47:48Z",
+  "utc_day": 20729,
+  "utc_now": "2026-10-03T02:03:29Z",
+  "yaci_store_block": 939
+}
+[exit 0, 0.1s]
+
+### wallet.new.griefer  [02:03:29Z]  6.43 7.73 10.49
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new griefer
+wallet: griefer
+address: addr_test1qqch853tm6dzhpxjge2ar4ggx0xdug6gwdh6wju4pd8vsdrw5sjcfhndt30fmlfa9gmrtqy4rsy9hueyx8zp6crgww9qdqn9z5
+stake_address: stake_test1uph2gfvymek4ch5al57j5d34sz23czzm7vjrr3qavp588zsacac03
+payment_key_hash: 3173d22bde9a2b84d24655d1d50833ccde2348736fa74b950b4ec834
+[exit 0, 0.4s]
+
+### wallet.fund.griefer  [02:03:30Z]  6.43 7.73 10.49
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund griefer 200
+funded griefer with 200 ADA after 0.1s
+balance_lovelace: 200000000
+[exit 0, 1.3s]
+
+### grief.action  [02:03:32Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway governance action create-info --testnet --governance-action-deposit 100000000 --deposit-return-stake-address stake_test17zw96a8fruuf3kn8gf9utrhqfw9ql3xsnlfw3pjddr0gk0cmfejdn --anchor-url http://127.0.0.1:41180/grief.jsonld --anchor-data-hash adc626aa55b63cc1a359e4832da72025d0659c6b459add20baeed4b6ccf13118 --out-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.action
+
+[exit 0, 0.1s]
+
+### grief.build  [02:03:33Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction build --testnet-magic 42 --tx-in 880f1ad727f82b5129184dc15be618121ea6399916b119c892c7d1bd22905350#0 --proposal-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.action --change-address addr_test1qqch853tm6dzhpxjge2ar4ggx0xdug6gwdh6wju4pd8vsdrw5sjcfhndt30fmlfa9gmrtqy4rsy9hueyx8zp6crgww9qdqn9z5 --out-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.body
+Estimated transaction fee: 179229 Lovelace
+[exit 0, 0.6s]
+
+### grief.sign  [02:03:33Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction sign --tx-body-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.body --signing-key-file /Users/etairi/dev/research/cardano/demo/state/wallets/griefer/payment.skey --out-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.signed
+
+[exit 0, 0.1s]
+
+### grief.submit  [02:03:33Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/devnet/.home/cardano-node/bin/cardano-cli conway transaction submit --testnet-magic 42 --tx-file /Users/etairi/dev/research/cardano/demo/output/pop-cli-verify-20261003T020242Z/grief/grief.signed
+Transaction successfully submitted. Transaction hash is:
+{"txhash":"b7eaff9b69a8a3e8119ecd4e3da0928c9265a756976069df92a531c8a4faaaf4"}
+[exit 0, 0.1s]
+griefing proposal in epoch 3: the deposit returns when it is removed after epoch 9
+
+### issuer.init  [02:03:34Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer init gov-id
+fund the admin wallet before registering: pop wallet fund gov-id-admin 100
+issuer: gov-id
+ipk_x: 24eae703da31c5a9669b50119c19e137b96ff1fd92be7e783ecafe618eb87e14
+admin_wallet: gov-id-admin
+admin_address: addr_test1qptjr3fc7rhmhj7vw6jask0fkjvp9as6djq6d60jyaqnsw69cay8epayn0d75rzlxfxvss5re5xdmwfsrmh5lqywjglsdcz7ky
+[exit 0, 0.5s]
+
+### wallet.fund.admin  [02:03:34Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund gov-id-admin 100
+funded gov-id-admin with 100 ADA after 0.1s
+balance_lovelace: 100000000
+[exit 0, 1.3s]
+
+### issuer.register  [02:03:36Z]  6.31 7.69 10.46
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer register gov-id
+registering issuer gov-id: seed a99e07aabe450b94ec0a2447b871c6f2c0e8f6428e0ad7d443018fb06a594836#0, asset name eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414, admin 5721c538f0efbbcbcc76a5d859e9b49812f61a6c81a6e9f22741383b
+submitted register-gov-id transaction 2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd; waiting for confirmation
+confirmed 2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd in block 948 (slot 950) after 1.3s
+tx_id: 2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd
+asset_name: eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414
+issuer_ref: 816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07.eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414
+registry_utxo: 2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0
+[exit 0, 2.7s]
+
+### issuer.register.again  [02:03:38Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer register gov-id
+error: issuer gov-id is already registered on this chain (entry eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414); --force registers another entry
+asset_name: eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414
+[exit 1, 0.0s]
+
+### holder.init.alice  [02:03:38Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init alice
+holder: alice
+holder_pk: 2d009d3c6b3e1a4ab8dbddc2a576e01ec3e75cf4a277e8991d2656bc05ad4c83
+[exit 0, 0.0s]
+
+### holder.request.alice  [02:03:38Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request alice --issuer gov-id --full-name alice --dob 1990-04-12 --citizenship 1 --id NID-001
+request: /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id.json
+prf_point: 7bf4d830f453b3556954220aa4d6bbe26fb855767b4cbf4d1851d769dff4f50e
+[exit 0, 0.1s]
+
+### issuer.issue.alice  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid1-20261003T020339Z.json
+admission: new
+revocation_id: 1
+adult_since: 13981 (2008-04-12)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+
+### holder.accept.alice  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept alice --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid1-20261003T020339Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/alice/credentials/gov-id.json
+issuer: gov-id
+adult_since: 13981 (2008-04-12)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+
+### holder.init.bob  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init bob
+holder: bob
+holder_pk: c98b132eaa850d8fdb62149d827963e9d13b61a7628843d71f263ad8d7dddb00
+[exit 0, 0.0s]
+
+### holder.request.bob  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request bob --issuer gov-id --full-name bob --dob 1985-11-30 --citizenship 1 --id NID-002
+request: /Users/etairi/dev/research/cardano/demo/state/holders/bob/requests/gov-id.json
+prf_point: ea668146a1e95106cc3258d061477ed38f1ce28e1696d3d4488f15c27bc189ba
+[exit 0, 0.1s]
+
+### issuer.issue.bob  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/bob/requests/gov-id.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid2-20261003T020339Z.json
+admission: new
+revocation_id: 2
+adult_since: 12386 (2003-11-30)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+
+### holder.accept.bob  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept bob --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid2-20261003T020339Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/bob/credentials/gov-id.json
+issuer: gov-id
+adult_since: 12386 (2003-11-30)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+
+### holder.init.carol  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init carol
+holder: carol
+holder_pk: f26a3b3c87631830aec6db5a73ba0c5bade91d88f651c005ed2e6f389e0d898e
+[exit 0, 0.0s]
+
+### holder.request.carol  [02:03:39Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request carol --issuer gov-id --full-name carol --dob 2001-02-28 --citizenship 1 --id NID-003
+request: /Users/etairi/dev/research/cardano/demo/state/holders/carol/requests/gov-id.json
+prf_point: b578a237b24fcf05c97c284aaeebc5a185135c3ea9638883b2b023bd4e6d72d5
+[exit 0, 0.1s]
+
+### issuer.issue.carol  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/carol/requests/gov-id.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid3-20261003T020340Z.json
+admission: new
+revocation_id: 3
+adult_since: 17955 (2019-02-28)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+
+### holder.accept.carol  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept carol --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid3-20261003T020340Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/carol/credentials/gov-id.json
+issuer: gov-id
+adult_since: 17955 (2019-02-28)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+
+### holder.init.dave  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init dave
+holder: dave
+holder_pk: becb0dc2c3b9dc9fca74ec0251f9ffaf4f02fda746a46ae5801247ea35c38f58
+[exit 0, 0.0s]
+
+### holder.request.dave  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request dave --issuer gov-id --full-name dave --dob 1979-07-01 --citizenship 1 --id NID-004
+request: /Users/etairi/dev/research/cardano/demo/state/holders/dave/requests/gov-id.json
+prf_point: 5f8baa783a96ab10c145c07dfcbf5884e513f850383ce0ca1d4cdc8e1a816a22
+[exit 0, 0.1s]
+
+### issuer.issue.dave  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/dave/requests/gov-id.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid4-20261003T020340Z.json
+admission: new
+revocation_id: 4
+adult_since: 10043 (1997-07-01)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+
+### holder.accept.dave  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept dave --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid4-20261003T020340Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/dave/credentials/gov-id.json
+issuer: gov-id
+adult_since: 10043 (1997-07-01)
+expiry: 21094 (2027-10-03)
+eligible_today: true
+[exit 0, 0.1s]
+
+### holder.init.mallory  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init mallory
+holder: mallory
+holder_pk: 587430827b972992b0b52980de6936f344b103831b16cf9b122c71453dd104c1
+[exit 0, 0.0s]
+
+### holder.request.mallory  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request mallory --issuer gov-id --full-name mallory --dob 1990-04-12 --citizenship 1 --id NID-001
+request: /Users/etairi/dev/research/cardano/demo/state/holders/mallory/requests/gov-id.json
+prf_point: 21149f0ff4116b9b2a9149f4c60d27f5dc1b1da9528fef56344b503239c80b15
+[exit 0, 0.1s]
+
+### issuer.issue.mallory_refused  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/mallory/requests/gov-id.json
+error: PAV oracle: identifier already holds a credential for another PRF key (revocation_id 1); only a renewal with the same P_U is accepted
+
+[exit 1, 0.0s]
+
+### holder.request.alice_renewal  [02:03:40Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request alice --issuer gov-id --full-name alice --dob 1990-04-12 --citizenship 1 --id NID-001 --out /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id-renewal.json
+request: /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id-renewal.json
+prf_point: 7bf4d830f453b3556954220aa4d6bbe26fb855767b4cbf4d1851d769dff4f50e
+[exit 0, 0.1s]
+
+### issuer.issue.alice_renewal  [02:03:41Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/alice/requests/gov-id-renewal.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid1-20261003T020341Z.json
+admission: renewal (same P_U, same nullifiers)
+revocation_id: 1
+adult_since: 13981 (2008-04-12)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+
+### holder.too_young.init  [02:03:41Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder init erin
+holder: erin
+holder_pk: 201a7aaade3b6362c9d2f0adc9119e541acc0d0d0c4dd501a20835d70f5506c4
+[exit 0, 0.0s]
+
+### holder.too_young.request  [02:03:41Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder request erin --issuer gov-id --full-name erin --dob 2012-01-01 --citizenship 1 --id NID-005
+request: /Users/etairi/dev/research/cardano/demo/state/holders/erin/requests/gov-id.json
+prf_point: 6f033d199af7b932eab7eaf8e23a6e57c6e3a1916d33182d931c65c0c21d30af
+[exit 0, 0.1s]
+
+### holder.too_young.issue  [02:03:41Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop issuer issue gov-id --request /Users/etairi/dev/research/cardano/demo/state/holders/erin/requests/gov-id.json
+credential: /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid5-20261003T020341Z.json
+admission: new
+revocation_id: 5
+adult_since: 21915 (2030-01-01)
+expiry: 21094 (2027-10-03)
+[exit 0, 0.1s]
+
+### holder.too_young.accept  [02:03:41Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop holder accept erin --credential /Users/etairi/dev/research/cardano/demo/state/credentials/gov-id-rid5-20261003T020341Z.json
+credential: /Users/etairi/dev/research/cardano/demo/state/holders/erin/credentials/gov-id.json
+issuer: gov-id
+adult_since: 21915 (2030-01-01)
+expiry: 21094 (2027-10-03)
+eligible_today: false
+[exit 0, 0.1s]
+
+### wallet.new.owner  [02:03:41Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new owner
+wallet: owner
+address: addr_test1qr92rmgeqnthyadvf66p4s52qag8jvp5hyj5827vzsz4aywylzsq8cgdtn8slp547pm70n5j4hxcy9t6pnalp3jfmw5q9l4dyk
+stake_address: stake_test1urz03gqruyx4enc0s62lqal8e6f2mnvzz4aqe7lsceyah2qah64f0
+payment_key_hash: caa1ed1904d77275ac4eb41ac28a0750793034b92543abcc14055e91
+[exit 0, 0.4s]
+
+### wallet.new.proposer  [02:03:42Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new proposer
+wallet: proposer
+address: addr_test1qzhk0g2jkymyqaw07spxg7l43hsuu0rmkagx8u09xmgw84pras4hu3lh3jcm3hr2d9ug34nhrfd93e6ktkmq35klu3zqdc8tje
+stake_address: stake_test1uq37c2m7glmcevdcm34xj7yg6em35kjcuat9mdsg6t07g3qdatqke
+payment_key_hash: af67a152b1364075cff402647bf58de1ce3c7bb75063f1e536d0e3d4
+[exit 0, 0.4s]
+
+### wallet.new.relayer  [02:03:42Z]  6.21 7.64 10.43
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new relayer
+wallet: relayer
+address: addr_test1qzyghurq3qv4jhgl64j484t2c0sk8a2f7jeutxrnfhg3w35j09ajvnexnp9l8kdvdsrgha0sflsgp6aelcp6aj2wjr9sjuw5t2
+stake_address: stake_test1uzf8j7exfunfsjlnmxkxcp5t7hcylcyqawuluqawe98fpjcslw5gp
+payment_key_hash: 888bf0608819595d1fd56553d56ac3e163f549f4b3c598734dd11746
+[exit 0, 0.4s]
+
+### wallet.new.drep1  [02:03:43Z]  6.43 7.67 10.42
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new drep1
+wallet: drep1
+address: addr_test1qz47v8q4l9q728q3qpsa9axjxrhqdu544d33fxmmxwg5a8j3xzhymckxczrwsedtxe7a6wu3j9nhfefwk2mv9gw4r57senm8kw
+stake_address: stake_test1upgnptjdutrvpphgvk4nvlwa8wgezem5u5ht9dkz582360gew5eed
+payment_key_hash: abe61c15f941e51c110061d2f4d230ee06f295ab63149b7b33914e9e
+[exit 0, 0.4s]
+
+### wallet.new.drep2  [02:03:43Z]  6.43 7.67 10.42
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet new drep2
+wallet: drep2
+address: addr_test1qz5m9c0l5sm2eknwhvkp9e0w83pz4dkvyfmdczxfec5ef4zvl70aeh2g7r6kt7euvcan46n5kju64mkuup7ldu64wgqq8pge7a
+stake_address: stake_test1upx0l87um4y0pat9lv7xvwe6af6tfwd2amwwql0k7d2hyqqum88cf
+payment_key_hash: a9b2e1ffa436acda6ebb2c12e5ee3c422ab6cc2276dc08c9ce2994d4
+[exit 0, 0.4s]
+
+### wallet.fund.owner  [02:03:44Z]  6.43 7.67 10.42
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund owner 100
+funded owner with 100 ADA after 0.1s
+balance_lovelace: 100000000
+[exit 0, 1.3s]
+
+### wallet.fund.proposer  [02:03:45Z]  6.43 7.67 10.42
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund proposer 300
+funded proposer with 300 ADA after 0.1s
+balance_lovelace: 300000000
+[exit 0, 1.3s]
+
+### wallet.fund.relayer  [02:03:46Z]  6.43 7.67 10.42
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund relayer 200
+funded relayer with 200 ADA after 0.1s
+balance_lovelace: 200000000
+[exit 0, 1.3s]
+
+### wallet.fund.drep1  [02:03:48Z]  6.39 7.64 10.39
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund drep1 5000
+funded drep1 with 5000 ADA after 0.1s
+balance_lovelace: 5000000000
+[exit 0, 1.3s]
+
+### wallet.fund.drep2  [02:03:49Z]  6.39 7.64 10.39
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet fund drep2 2000
+funded drep2 with 2000 ADA after 0.1s
+balance_lovelace: 2000000000
+[exit 0, 1.3s]
+
+### drep.register.drep1  [02:03:50Z]  6.39 7.64 10.39
+$ /Users/etairi/dev/research/cardano/target/release/pop drep register drep1
+registering DRep drep1mxrfp36wyeqs2ss99vyh35w4rcfa5hlm0u3jspaw4c23kyu9gvv (key hash d98690c74e26410542052b0978d1d51e13da5ffb7f232807aeae151b) and delegating drep1's vote to it
+submitted drep-drep1 transaction 9681191a699c565e75c573eb06b7c156a280d3fbebdc25e03d2eaf6f303966e1; waiting for confirmation
+confirmed 9681191a699c565e75c573eb06b7c156a280d3fbebdc25e03d2eaf6f303966e1 in block 963 (slot 965) after 0.7s
+tx_id: 9681191a699c565e75c573eb06b7c156a280d3fbebdc25e03d2eaf6f303966e1
+drep_id: drep1mxrfp36wyeqs2ss99vyh35w4rcfa5hlm0u3jspaw4c23kyu9gvv
+drep_key_hash: d98690c74e26410542052b0978d1d51e13da5ffb7f232807aeae151b
+[exit 0, 2.2s]
+
+### drep.register.drep2  [02:03:53Z]  6.36 7.61 10.37
+$ /Users/etairi/dev/research/cardano/target/release/pop drep register drep2
+registering DRep drep1c9wv34l7q58fykp8w8cm7r3spkpx6uczn4rzpt0h4qlywyt7wms (key hash c15cc8d7fe050e92582771f1bf0e300d826d73029d4620adf7a83e47) and delegating drep2's vote to it
+submitted drep-drep2 transaction b7517bceae45af53e24dabbc618f89d56bcb16a0ff4eb826fb7c6a4495126f9f; waiting for confirmation
+confirmed b7517bceae45af53e24dabbc618f89d56bcb16a0ff4eb826fb7c6a4495126f9f in block 965 (slot 967) after 0.7s
+tx_id: b7517bceae45af53e24dabbc618f89d56bcb16a0ff4eb826fb7c6a4495126f9f
+drep_id: drep1c9wv34l7q58fykp8w8cm7r3spkpx6uczn4rzpt0h4qlywyt7wms
+drep_key_hash: c15cc8d7fe050e92582771f1bf0e300d826d73029d4620adf7a83e47
+[exit 0, 2.2s]
+
+### survey.create  [02:07:48Z]  4.11 5.77 8.88
+$ /Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/survey.json
+submitted survey transaction 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0; waiting for confirmation
+confirmed 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0 in block 1201 (slot 1203) after 1.3s
+tx_id: 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0
+survey_ref: 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+end_epoch: 10
+[exit 0, 2.7s]
+
+### gov.info_action  [02:07:51Z]  4.11 5.77 8.88
+$ /Users/etairi/dev/research/cardano/target/release/pop gov info-action --proposer proposer --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+registering the stake key of wallet proposer (deposit 2000000 lovelace)
+submitted stake-reg-proposer transaction ef3cd1de053a8c7ab256d6f42c0dea82a08ced440e4f09e99a922bde5bfc462e; waiting for confirmation
+confirmed ef3cd1de053a8c7ab256d6f42c0dea82a08ced440e4f09e99a922bde5bfc462e in block 1204 (slot 1206) after 1.3s
+proposing the Info action (deposit 100000000 lovelace, anchor http://127.0.0.1:41179/info-409f9091c3a19137.jsonld, valid until slot 1500, the end of epoch 4)
+submitted info-action transaction af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396; waiting for confirmation
+confirmed af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396 in block 1206 (slot 1208) after 0.7s
+tx_id: ef3cd1de053a8c7ab256d6f42c0dea82a08ced440e4f09e99a922bde5bfc462e
+tx_id: af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396
+gov_action_id: af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0
+proposed_in: 4
+expires_after: 10
+anchor_url: http://127.0.0.1:41179/info-409f9091c3a19137.jsonld
+anchor_hash: 409f9091c3a1913750054360ec16e393e74b667e9783a9df840a6912fb461408
+[exit 0, 5.4s]
+
+### survey.show  [02:07:57Z]  4.26 5.77 8.86
+$ /Users/etairi/dev/research/cardano/target/release/pop survey show 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+{
+  "block": 1201,
+  "description": "One-person-one-vote signal on the linked Info action. Persons answer as Keyholders with a personhood attestation; DReps answer as DReps.",
+  "eligible_roles": [
+    "DRep",
+    "Keyholder"
+  ],
+  "end_epoch": 10,
+  "owner": "key:caa1ed1904d77275ac4eb41ac28a0750793034b92543abcc14055e91",
+  "personhood_policy": {
+    "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+    "deployment_mismatches": [],
+    "issuers": [
+      {
+        "authorized": true,
+        "issuer": "gov-id",
+        "issuer_ref": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07.eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414",
+        "on_chain": true
+      }
+    ],
+    "keyholder_eligible": true,
+    "script_hash": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+    "sybil_model": 0
+  },
+  "problems": [],
+  "questions": [
+    {
+      "index": 0,
+      "options": [
+        "Yes",
+        "No",
+        "Abstain"
+      ],
+      "prompt": "Do you support the proposal?",
+      "required": true,
+      "type": "single-choice"
+    },
+    {
+      "index": 1,
+      "options": [
+        "Urgency",
+        "Impact"
+      ],
+      "prompt": "Rate the proposal",
+      "required": false,
+      "type": "rating"
+    }
+  ],
+  "slot": 1203,
+  "submission_mode": "public",
+  "survey_ref": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0",
+  "title": "Treasury withdrawal for the Ekklesia tooling"
+}
+[exit 0, 0.1s]
+
+### survey.create.control  [02:07:57Z]  4.26 5.77 8.86
+$ /Users/etairi/dev/research/cardano/target/release/pop survey create --owner owner --spec /Users/etairi/dev/research/cardano/demo/fixtures/survey-no-personhood.json --end-epoch 60
+submitted survey transaction 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c; waiting for confirmation
+confirmed 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c in block 1209 (slot 1211) after 1.3s
+tx_id: 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c
+survey_ref: 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0
+end_epoch: 60
+[exit 0, 2.1s]
+
+### gov.info_action.misaligned_refused  [02:07:59Z]  4.32 5.76 8.84
+$ /Users/etairi/dev/research/cardano/target/release/pop gov info-action --proposer proposer --survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0
+error: the survey's end_epoch 60 needs the action to be proposed in epoch 54 (+ govActionLifetime 6); the current epoch is 4: create a new survey (end_epoch "auto") and propose in the same epoch
+
+[exit 1, 0.4s]
+
+### vote.prepare.alice  [02:08:00Z]  4.32 5.76 8.84
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare alice --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes", "1": {"Urgency": 4, "Impact": 5}}
+voting key kh = 43111e4234faa931b965fd25fc3c4a0e10b27958380772a115f31d10 for survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+proving key loaded in 4.4s; proving…
+attestation proved in 2.2s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020807Z.json
+kh: 43111e4234faa931b965fd25fc3c4a0e10b27958380772a115f31d10
+nullifier: 29259b7b6fe2b2bc10153953039a0017cb54f914fd072ece370b5ec0f7cfc7e8
+today: 20729 (2026-10-03)
+[exit 0, 7.1s]
+
+### relay.build.alice  [02:08:07Z]  6.21 6.13 8.95
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020807Z.json
+attested vote: registry entry eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414 (2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0), withdrawal 0 lovelace, validity [0, 1819) = POSIX [1790992068000, 1790993887000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+tx_id: d710db642e5a11b49e2da4f17b54b354214622a5df96b7f1885ff48a4b98a3c9
+[exit 0, 1.0s]
+
+### vote.cosign.alice  [02:08:08Z]  6.12 6.11 8.93
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/witness-alice.json
+tx_id: d710db642e5a11b49e2da4f17b54b354214622a5df96b7f1885ff48a4b98a3c9
+[exit 0, 0.1s]
+
+### relay.submit.alice  [02:08:08Z]  6.12 6.11 8.93
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/witness-alice.json
+submitted vote transaction d710db642e5a11b49e2da4f17b54b354214622a5df96b7f1885ff48a4b98a3c9; waiting for confirmation
+confirmed d710db642e5a11b49e2da4f17b54b354214622a5df96b7f1885ff48a4b98a3c9 in block 1219 (slot 1221) after 0.7s
+tx_id: d710db642e5a11b49e2da4f17b54b354214622a5df96b7f1885ff48a4b98a3c9
+[exit 0, 1.0s]
+
+### vote.prepare.bob  [02:08:09Z]  6.12 6.11 8.93
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare bob --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes", "1": [[0, 3], [1, 3]]}
+voting key kh = 10ca3771c9657f0335729a89908bd21ad5d5c82dd6162754a8b21a2c for survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+proving key loaded in 4.2s; proving…
+attestation proved in 2.2s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/bob-1790cd68af9b47dc-0-attested-20261003T020816Z.json
+kh: 10ca3771c9657f0335729a89908bd21ad5d5c82dd6162754a8b21a2c
+nullifier: 24a6f47cd5a75d741acf27b48bacb38f0576baf9109408518a0c59741c49e00c
+today: 20729 (2026-10-03)
+[exit 0, 6.8s]
+
+### relay.build.bob  [02:08:16Z]  7.71 6.44 9.03
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/bob-1790cd68af9b47dc-0-attested-20261003T020816Z.json
+attested vote: registry entry eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414 (2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0), withdrawal 0 lovelace, validity [0, 1828) = POSIX [1790992068000, 1790993896000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/body.json
+tx_id: 1453a63e0f6b0590a1c0ff0241db8f9f8fe1adabfc93cd5c19856168cfa724b3
+[exit 0, 1.1s]
+
+### vote.cosign.bob  [02:08:17Z]  7.71 6.44 9.03
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign bob --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/witness-bob.json
+tx_id: 1453a63e0f6b0590a1c0ff0241db8f9f8fe1adabfc93cd5c19856168cfa724b3
+[exit 0, 0.1s]
+
+### relay.submit.bob  [02:08:17Z]  7.71 6.44 9.03
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020816Z-relay/witness-bob.json
+submitted vote transaction 1453a63e0f6b0590a1c0ff0241db8f9f8fe1adabfc93cd5c19856168cfa724b3; waiting for confirmation
+confirmed 1453a63e0f6b0590a1c0ff0241db8f9f8fe1adabfc93cd5c19856168cfa724b3 in block 1229 (slot 1231) after 1.3s
+tx_id: 1453a63e0f6b0590a1c0ff0241db8f9f8fe1adabfc93cd5c19856168cfa724b3
+[exit 0, 1.7s]
+
+### vote.prepare.carol  [02:08:19Z]  7.97 6.52 9.04
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare carol --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "No"}
+voting key kh = 8b28013a57225a5e824f62c850dfc45fa782ef8831ed1fb7dcf6157d for survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+proving key loaded in 4.6s; proving…
+attestation proved in 2.1s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/carol-1790cd68af9b47dc-0-attested-20261003T020826Z.json
+kh: 8b28013a57225a5e824f62c850dfc45fa782ef8831ed1fb7dcf6157d
+nullifier: 2ffffb622406d852d8238d2a625aef5f6231fd4cb2e922adb322631315956832
+today: 20729 (2026-10-03)
+[exit 0, 7.1s]
+
+### relay.build.carol  [02:08:26Z]  9.33 6.82 9.13
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/carol-1790cd68af9b47dc-0-attested-20261003T020826Z.json
+attested vote: registry entry eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414 (2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0), withdrawal 0 lovelace, validity [0, 1839) = POSIX [1790992068000, 1790993907000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/body.json
+tx_id: d3a751e6205b7e22a134286cfdfa011fc52112a273cfecb603a98d3508fb8088
+[exit 0, 1.0s]
+
+### vote.cosign.carol  [02:08:27Z]  9.33 6.82 9.13
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign carol --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/witness-carol.json
+tx_id: d3a751e6205b7e22a134286cfdfa011fc52112a273cfecb603a98d3508fb8088
+[exit 0, 0.1s]
+
+### relay.submit.carol  [02:08:27Z]  9.39 6.88 9.14
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020826Z-relay/witness-carol.json
+submitted vote transaction d3a751e6205b7e22a134286cfdfa011fc52112a273cfecb603a98d3508fb8088; waiting for confirmation
+confirmed d3a751e6205b7e22a134286cfdfa011fc52112a273cfecb603a98d3508fb8088 in block 1239 (slot 1241) after 1.3s
+tx_id: d3a751e6205b7e22a134286cfdfa011fc52112a273cfecb603a98d3508fb8088
+[exit 0, 1.7s]
+
+### vote.prepare.erin_too_young_refused  [02:08:29Z]  9.39 6.88 9.14
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare erin --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes"}
+error: the credential does not make the holder eligible on day 20729 (2026-10-03): adult since 2030-01-01, expires 2027-10-03
+
+[exit 1, 0.3s]
+
+### vote.cosign.wrong_holder_refused  [02:08:29Z]  9.39 6.88 9.14
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign carol --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+error: the transaction requires none of carol's voting keys (required signers: 43111e4234faa931b965fd25fc3c4a0e10b27958380772a115f31d10)
+
+[exit 1, 0.0s]
+
+### vote.prepare.control_refused  [02:08:30Z]  9.39 6.88 9.14
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare bob --survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0 --issuer gov-id --answers {"0": 0}
+error: survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0 has no personhood policy (key 9) with the keyholder role
+
+[exit 1, 0.1s]
+
+### drep.vote.drep1  [02:08:30Z]  9.39 6.88 9.14
+$ /Users/etairi/dev/research/cardano/target/release/pop drep vote drep1 --action af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0 --vote yes --survey-response {"survey": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0", "answers": {"0": "Yes"}}
+DRep drep1mxrfp36wyeqs2ss99vyh35w4rcfa5hlm0u3jspaw4c23kyu9gvv votes yes on af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0 with a CIP-179 DRep response
+submitted drep-vote-drep1 transaction cb2ff505685cebb73921e142570d793cca34a64535e67bc509c3f42300f4d2b9; waiting for confirmation
+confirmed cb2ff505685cebb73921e142570d793cca34a64535e67bc509c3f42300f4d2b9 in block 1242 (slot 1244) after 1.3s
+tx_id: cb2ff505685cebb73921e142570d793cca34a64535e67bc509c3f42300f4d2b9
+[exit 0, 2.4s]
+
+### drep.vote.drep2  [02:08:32Z]  9.39 6.88 9.14
+$ /Users/etairi/dev/research/cardano/target/release/pop drep vote drep2 --action af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0 --vote no --survey-response {"survey": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0", "answers": {"0": "No"}}
+DRep drep1c9wv34l7q58fykp8w8cm7r3spkpx6uczn4rzpt0h4qlywyt7wms votes no on af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0 with a CIP-179 DRep response
+submitted drep-vote-drep2 transaction 972ca784c7f4c152a3b5b1e0ae5a81bf1abfc898a7e7873b3a05cd544227d4bb; waiting for confirmation
+confirmed 972ca784c7f4c152a3b5b1e0ae5a81bf1abfc898a7e7873b3a05cd544227d4bb in block 1244 (slot 1246) after 0.7s
+tx_id: 972ca784c7f4c152a3b5b1e0ae5a81bf1abfc898a7e7873b3a05cd544227d4bb
+[exit 0, 1.6s]
+
+### vote.change.alice  [02:08:34Z]  9.76 6.99 9.16
+$ /Users/etairi/dev/research/cardano/target/release/pop vote change alice --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --answers {"0": "No"}
+package: /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-change-20261003T020834Z.json
+kh: 43111e4234faa931b965fd25fc3c4a0e10b27958380772a115f31d10
+[exit 0, 0.2s]
+
+### relay.build.alice_change  [02:08:34Z]  9.76 6.99 9.16
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-change-20261003T020834Z.json
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/body.json
+tx_id: ba87acc2ef644fd0e94ef6510ebe5a7e602782c6cb355444151815dacd407f7a
+[exit 0, 0.7s]
+
+### vote.cosign.alice_change  [02:08:35Z]  9.76 6.99 9.16
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/witness-alice.json
+tx_id: ba87acc2ef644fd0e94ef6510ebe5a7e602782c6cb355444151815dacd407f7a
+[exit 0, 0.1s]
+
+### relay.submit.alice_change  [02:08:35Z]  9.76 6.99 9.16
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020834Z-relay/witness-alice.json
+submitted vote transaction ba87acc2ef644fd0e94ef6510ebe5a7e602782c6cb355444151815dacd407f7a; waiting for confirmation
+confirmed ba87acc2ef644fd0e94ef6510ebe5a7e602782c6cb355444151815dacd407f7a in block 1246 (slot 1248) after 0.7s
+tx_id: ba87acc2ef644fd0e94ef6510ebe5a7e602782c6cb355444151815dacd407f7a
+[exit 0, 1.1s]
+
+### vote.cosign.stale_package_refused  [02:08:36Z]  9.76 6.99 9.16
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020807Z-relay/body.json
+error: the transaction's label-17 metadata is not the response of /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-change-20261003T020834Z.json (the relayer changed it?)
+
+[exit 1, 0.0s]
+
+### vote.prepare.alice  [02:08:36Z]  9.76 6.99 9.16
+$ /Users/etairi/dev/research/cardano/target/release/pop vote prepare alice --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0 --issuer gov-id --answers {"0": "Yes"} --new-key
+voting key kh = 2159e93325cc40951ed97b9d03c8f7d8f073c1257ed163058bbae91f for survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+proving key loaded in 4.4s; proving…
+attestation proved in 2.2s
+package: /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020843Z.json
+kh: 2159e93325cc40951ed97b9d03c8f7d8f073c1257ed163058bbae91f
+nullifier: 29259b7b6fe2b2bc10153953039a0017cb54f914fd072ece370b5ec0f7cfc7e8
+today: 20729 (2026-10-03)
+[exit 0, 7.1s]
+
+### relay.build.alice  [02:08:43Z]  13.21 7.82 9.43
+$ /Users/etairi/dev/research/cardano/target/release/pop relay build relayer --package /Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020843Z.json
+attested vote: registry entry eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414 (2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0), withdrawal 0 lovelace, validity [0, 1856) = POSIX [1790992068000, 1790993924000) inside day 2026-10-03
+tx_body: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/body.json
+tx_id: f3e07963d48b1e890ca72c5bfcbe56e4a6e5735fe3ff658c85f9e393a08c7e43
+[exit 0, 1.0s]
+
+### vote.cosign.alice  [02:08:44Z]  13.21 7.82 9.43
+$ /Users/etairi/dev/research/cardano/target/release/pop vote cosign alice --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/body.json
+witness: /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/witness-alice.json
+tx_id: f3e07963d48b1e890ca72c5bfcbe56e4a6e5735fe3ff658c85f9e393a08c7e43
+[exit 0, 0.1s]
+
+### relay.submit.alice  [02:08:45Z]  13.21 7.82 9.43
+$ /Users/etairi/dev/research/cardano/target/release/pop relay submit relayer --tx /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/body.json --witness /Users/etairi/dev/research/cardano/demo/state/tx/20261003T020843Z-relay/witness-alice.json
+submitted vote transaction f3e07963d48b1e890ca72c5bfcbe56e4a6e5735fe3ff658c85f9e393a08c7e43; waiting for confirmation
+confirmed f3e07963d48b1e890ca72c5bfcbe56e4a6e5735fe3ff658c85f9e393a08c7e43 in block 1256 (slot 1258) after 0.7s
+tx_id: f3e07963d48b1e890ca72c5bfcbe56e4a6e5735fe3ff658c85f9e393a08c7e43
+[exit 0, 1.1s]
+
+### tally  [02:08:46Z]  13.21 7.82 9.43
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --survey 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+chain-sync: 1257 blocks, 28 transactions up to block 1256 (slot 1258) in 0.1s
+survey: 1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0
+status: Provisional
+counted_DRep: 2
+counted_Keyholder: 4
+personhood: Applied (SPEC §8 eligibility rule, downstream of CIP-179: at most one counted Keyholder response per attested key and one key per nullifier. A nullifier stands for one PRF key; under sybil_model 0 the accepted issuers jointly certify at most one PRF key per person (renewals re-certify the same P_U), so it stands for one person. Not a result produced or sanctioned by CIP-179.)
+persons: 3
+personhood_counted_responses: 3
+personhood_q0: Yes=2, No=1, Abstain=0 (abstained 0)
+drep_votes af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0: no=1995.805943 ADA (1 DReps), yes=4995.805767 ADA (1 DReps)
+report: /Users/etairi/dev/research/cardano/demo/state/reports/1790cd68af9b47dc-0/report.html
+[exit 0, 1.2s]
+
+### tally.offline  [02:08:47Z]  13.21 7.82 9.43
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --offline /Users/etairi/dev/research/cardano/demo/state/reports/1790cd68af9b47dc-0
+reproduced: /Users/etairi/dev/research/cardano/demo/state/reports/1790cd68af9b47dc-0/report.json (status Provisional)
+[exit 0, 0.0s]
+
+### tally.control  [02:08:47Z]  13.21 7.82 9.43
+$ /Users/etairi/dev/research/cardano/target/release/pop tally --survey 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0
+chain-sync: 1258 blocks, 28 transactions up to block 1257 (slot 1259) in 0.2s
+survey: 1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0
+status: Provisional
+counted_Keyholder: 0
+report: /Users/etairi/dev/research/cardano/demo/state/reports/1b3e781007af316c-0/report.html
+[exit 0, 1.2s]
+
+### wallet.show  [02:08:48Z]  12.63 7.79 9.41
+$ /Users/etairi/dev/research/cardano/target/release/pop wallet show
+[
+  {
+    "address": "addr_test1qz47v8q4l9q728q3qpsa9axjxrhqdu544d33fxmmxwg5a8j3xzhymckxczrwsedtxe7a6wu3j9nhfefwk2mv9gw4r57senm8kw",
+    "drep": {
+      "drep_id": "drep1mxrfp36wyeqs2ss99vyh35w4rcfa5hlm0u3jspaw4c23kyu9gvv",
+      "drep_key_hash": "d98690c74e26410542052b0978d1d51e13da5ffb7f232807aeae151b",
+      "registration_tx": "9681191a699c565e75c573eb06b7c156a280d3fbebdc25e03d2eaf6f303966e1"
+    },
+    "lovelace": 4995616726,
+    "name": "drep1",
+    "payment_key_hash": "abe61c15f941e51c110061d2f4d230ee06f295ab63149b7b33914e9e",
+    "reward_balance": 0,
+    "stake_address": "stake_test1upgnptjdutrvpphgvk4nvlwa8wgezem5u5ht9dkz582360gew5eed",
+    "stake_registered": true,
+    "utxos": 1,
+    "vote_delegation": {
+      "cip129Bech32": "drep1ytvcdyx8fcnyzp2zq54sj7x3650p8kjlldljx2q846hp2xcq82rtn",
+      "cip129Hex": "22d98690c74e26410542052b0978d1d51e13da5ffb7f232807aeae151b",
+      "keyHash": "d98690c74e26410542052b0978d1d51e13da5ffb7f232807aeae151b"
+    }
+  },
+  {
+    "address": "addr_test1qz5m9c0l5sm2eknwhvkp9e0w83pz4dkvyfmdczxfec5ef4zvl70aeh2g7r6kt7euvcan46n5kju64mkuup7ldu64wgqq8pge7a",
+    "drep": {
+      "drep_id": "drep1c9wv34l7q58fykp8w8cm7r3spkpx6uczn4rzpt0h4qlywyt7wms",
+      "drep_key_hash": "c15cc8d7fe050e92582771f1bf0e300d826d73029d4620adf7a83e47",
+      "registration_tx": "b7517bceae45af53e24dabbc618f89d56bcb16a0ff4eb826fb7c6a4495126f9f"
+    },
+    "lovelace": 1995617078,
+    "name": "drep2",
+    "payment_key_hash": "a9b2e1ffa436acda6ebb2c12e5ee3c422ab6cc2276dc08c9ce2994d4",
+    "reward_balance": 0,
+    "stake_address": "stake_test1upx0l87um4y0pat9lv7xvwe6af6tfwd2amwwql0k7d2hyqqum88cf",
+    "stake_registered": true,
+    "utxos": 1,
+    "vote_delegation": {
+      "cip129Bech32": "drep1ytq4ejxhlczsayjcyaclr0cwxqxcymtnq2w5vg9d775ru3cuf8tzm",
+      "cip129Hex": "22c15cc8d7fe050e92582771f1bf0e300d826d73029d4620adf7a83e47",
+      "keyHash": "c15cc8d7fe050e92582771f1bf0e300d826d73029d4620adf7a83e47"
+    }
+  },
+  {
+    "address": "addr_test1qpxtg9gxl3w7al5fsg6n0367xx00c7u3fmjywyjy7jf6w2rctcn3mkng4wgz0emsxqrpum9dzepzas8hja9xsqke5f0srxgyej",
+    "drep": null,
+    "lovelace": 9956542909,
+    "name": "funder",
+    "payment_key_hash": "4cb41506fc5deefe89823537c75e319efc7b914ee4471244f493a728",
+    "reward_balance": null,
+    "stake_address": "stake_test1upu9ufcamf52hyp8uacrqps7djk3vs3wcrmewjngqtv6yhcj99aeh",
+    "stake_registered": false,
+    "utxos": 1,
+    "vote_delegation": null
+  },
+  {
+    "address": "addr_test1qptjr3fc7rhmhj7vw6jask0fkjvp9as6djq6d60jyaqnsw69cay8epayn0d75rzlxfxvss5re5xdmwfsrmh5lqywjglsdcz7ky",
+    "drep": null,
+    "lovelace": 97464644,
+    "name": "gov-id-admin",
+    "payment_key_hash": "5721c538f0efbbcbcc76a5d859e9b49812f61a6c81a6e9f22741383b",
+    "reward_balance": null,
+    "stake_address": "stake_test1upzuwjrus7jfhkl2p30nynxgg2pu6rxahycpam60sz8fy0csd4u6m",
+    "stake_registered": false,
+    "utxos": 1,
+    "vote_delegation": null
+  },
+  {
+    "address": "addr_test1qqch853tm6dzhpxjge2ar4ggx0xdug6gwdh6wju4pd8vsdrw5sjcfhndt30fmlfa9gmrtqy4rsy9hueyx8zp6crgww9qdqn9z5",
+    "drep": null,
+    "lovelace": 99820771,
+    "name": "griefer",
+    "payment_key_hash": "3173d22bde9a2b84d24655d1d50833ccde2348736fa74b950b4ec834",
+    "reward_balance": null,
+    "stake_address": "stake_test1uph2gfvymek4ch5al57j5d34sz23czzm7vjrr3qavp588zsacac03",
+    "stake_registered": false,
+    "utxos": 1,
+    "vote_delegation": null
+  },
+  {
+    "address": "addr_test1qr92rmgeqnthyadvf66p4s52qag8jvp5hyj5827vzsz4aywylzsq8cgdtn8slp547pm70n5j4hxcy9t6pnalp3jfmw5q9l4dyk",
+    "drep": null,
+    "lovelace": 99617694,
+    "name": "owner",
+    "payment_key_hash": "caa1ed1904d77275ac4eb41ac28a0750793034b92543abcc14055e91",
+    "reward_balance": null,
+    "stake_address": "stake_test1urz03gqruyx4enc0s62lqal8e6f2mnvzz4aqe7lsceyah2qah64f0",
+    "stake_registered": false,
+    "utxos": 1,
+    "vote_delegation": null
+  },
+  {
+    "address": "addr_test1qzhk0g2jkymyqaw07spxg7l43hsuu0rmkagx8u09xmgw84pras4hu3lh3jcm3hr2d9ug34nhrfd93e6ktkmq35klu3zqdc8tje",
+    "drep": null,
+    "lovelace": 197639386,
+    "name": "proposer",
+    "payment_key_hash": "af67a152b1364075cff402647bf58de1ce3c7bb75063f1e536d0e3d4",
+    "reward_balance": 0,
+    "stake_address": "stake_test1uq37c2m7glmcevdcm34xj7yg6em35kjcuat9mdsg6t07g3qdatqke",
+    "stake_registered": true,
+    "utxos": 1,
+    "vote_delegation": null
+  },
+  {
+    "address": "addr_test1qzyghurq3qv4jhgl64j484t2c0sk8a2f7jeutxrnfhg3w35j09ajvnexnp9l8kdvdsrgha0sflsgp6aelcp6aj2wjr9sjuw5t2",
+    "drep": null,
+    "lovelace": 197622995,
+    "name": "relayer",
+    "payment_key_hash": "888bf0608819595d1fd56553d56ac3e163f549f4b3c598734dd11746",
+    "reward_balance": null,
+    "stake_address": "stake_test1uzf8j7exfunfsjlnmxkxcp5t7hcylcyqawuluqawe98fpjcslw5gp",
+    "stake_registered": false,
+    "utxos": 1,
+    "vote_delegation": null
+  }
+]
+[exit 0, 1.6s]
+
+### status  [02:08:50Z]  12.63 7.79 9.41
+$ /Users/etairi/dev/research/cardano/target/release/pop status
+{
+  "deployment": {
+    "built": true,
+    "chain": {
+      "deployed_at": "2026-10-03T02:03:29Z",
+      "funder": "funder",
+      "issuer_registry_ref": "4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#1",
+      "pop_attest_ref": "4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d#0",
+      "reference_address": "addr_test1wr4mrzsjwa6pquu0m6480mq06kpxsht80d4nfh56dcak6lsejdm28",
+      "reference_tx": "4d663174dedb46ce3bb7ab944ff3305de5df056d3473bca10c77de5fc8c6bd3d",
+      "stake_deposit": 2000000,
+      "stake_registration_tx": "153b17c8381afee9c2f334a60db75995c1d34f71ce6fd03ddd94cf0ffbf80a52",
+      "system_start": "2026-10-03T01:47:48Z"
+    },
+    "circuit_id": "36de50bc8cd11a484790fcf85bdb70056ec61540da24c31b99461d118895211c",
+    "deployed_on_running_chain": true,
+    "pop_attest": "9c5d74e91f3898da67424bc58ee04b8a0fc4d09fd2e8864d68de8b3f",
+    "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07"
+  },
+  "devnet": {
+    "block": 1260,
+    "epoch": 4,
+    "running": true,
+    "slot": 1262,
+    "system_start": "2026-10-03T01:47:48Z"
+  },
+  "holders": [
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "alice",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020843Z.json",
+        "/Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-attested-20261003T020807Z.json",
+        "/Users/etairi/dev/research/cardano/demo/state/packages/alice-1790cd68af9b47dc-0-change-20261003T020834Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "bob",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/bob-1790cd68af9b47dc-0-attested-20261003T020816Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "carol",
+      "packages": [
+        "/Users/etairi/dev/research/cardano/demo/state/packages/carol-1790cd68af9b47dc-0-attested-20261003T020826Z.json"
+      ]
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "dave",
+      "packages": []
+    },
+    {
+      "credentials": [
+        "gov-id"
+      ],
+      "name": "erin",
+      "packages": []
+    },
+    {
+      "credentials": [],
+      "name": "mallory",
+      "packages": []
+    }
+  ],
+  "info_actions": [
+    {
+      "action_id": "af776ae0e653abe9f40521a1ae6a8dab532fe13eae38ffcb489b36c863c6a396#0",
+      "anchor_file": "/Users/etairi/dev/research/cardano/demo/state/anchors/info-409f9091c3a19137.jsonld",
+      "anchor_hash": "409f9091c3a1913750054360ec16e393e74b667e9783a9df840a6912fb461408",
+      "anchor_url": "http://127.0.0.1:41179/info-409f9091c3a19137.jsonld",
+      "created_at": "2026-10-03T02:07:57Z",
+      "expires_after": 10,
+      "proposed_in": 4,
+      "survey": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0"
+    }
+  ],
+  "issuers": [
+    {
+      "credentials_issued": 5,
+      "name": "gov-id",
+      "registry": {
+        "admin": "5721c538f0efbbcbcc76a5d859e9b49812f61a6c81a6e9f22741383b",
+        "asset_name": "eff37d92260b7f547a201591bc8c2b887834eedd73c3c1c45470e43c88e76414",
+        "register_tx": "2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd",
+        "registered_at": "2026-10-03T02:03:38Z",
+        "registry_policy": "816ba1013f8fab47698c4698e962254ac38a332d0c29368ad58a1d07",
+        "seed": "a99e07aabe450b94ec0a2447b871c6f2c0e8f6428e0ad7d443018fb06a594836#0",
+        "system_start": "2026-10-03T01:47:48Z",
+        "utxo": "2b52bf394083cd341b537c3a33274fdce5e9aa6536dee688f3fe8101297e9bfd#0"
+      }
+    }
+  ],
+  "state": "/Users/etairi/dev/research/cardano/demo/state",
+  "surveys": [
+    {
+      "block": 1201,
+      "created_at": "2026-10-03T02:07:51Z",
+      "end_epoch": 10,
+      "owner": "owner",
+      "personhood": true,
+      "slot": 1203,
+      "survey_ref": "1790cd68af9b47dc6a24eaea0ceb1e18be2d84b758f1d4f80eb9584faacdf8a0#0",
+      "title": "Treasury withdrawal for the Ekklesia tooling"
+    },
+    {
+      "block": 1209,
+      "created_at": "2026-10-03T02:07:59Z",
+      "end_epoch": 60,
+      "owner": "owner",
+      "personhood": false,
+      "slot": 1211,
+      "survey_ref": "1b3e781007af316cf0b803e39d9c21b1916a56a42c81456e104a4277ec211a0c#0",
+      "title": "Plain CIP-179 poll (no key 9)"
+    }
+  ],
+  "wallets": [
+    "drep1",
+    "drep2",
+    "funder",
+    "gov-id-admin",
+    "griefer",
+    "owner",
+    "proposer",
+    "relayer"
+  ]
+}
+[exit 0, 0.1s]

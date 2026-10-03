@@ -1,0 +1,182 @@
+ORIGINAL ShowCircuit: 277730 constraints, 267907 witness vars, 5 public inputs (excl. ONE), satisfied = true
+setup-mode constraints: 277730 (same shape: true)
+Groth16 QAP domain: next_pow2(constraints + instance vars) = next_pow2(277736) = 524288 (2^19)
+
+== ShowVRC per-section constraints (instrumented copy; total == original) ==
+  constr.   witness  section
+        0         0  public inputs: issuer pk.x, statement digest, context pseudonym (3 x FqVar::new_input)
+        3         2  public input: H(ipk) as JubJubVar::new_input (x, y; on-curve check only, NO subgroup check)
+        0         0  Merkle: Pedersen parameters (circuit constants)
+      351       355  Merkle[0 pk]: opening alloc (root point, 33 leaf bytes, path)
+    20046     19057  Merkle[0 pk]: generate_constraints_at_position (leaf hash + 3 two-to-one + root eq)
+        0         0  Merkle[0 pk]: root == first opening's root
+        1         0  parse_leaf[0 pk] (Bytes { len: 32 })
+      351       355  Merkle[1 pseudonym]: opening alloc (root point, 33 leaf bytes, path)
+    20046     19057  Merkle[1 pseudonym]: generate_constraints_at_position (leaf hash + 3 two-to-one + root eq)
+        2         0  Merkle[1 pseudonym]: root == first opening's root
+        1         0  parse_leaf[1 pseudonym] (Bytes { len: 32 })
+      103       107  Merkle[3 citizenship]: opening alloc (root point, 2 leaf bytes, path)
+    19426     18437  Merkle[3 citizenship]: generate_constraints_at_position (leaf hash + 3 two-to-one + root eq)
+        2         0  Merkle[3 citizenship]: root == first opening's root
+       12         9  parse_leaf[3 citizenship] (Enum { cardinality: 3 })
+      127       131  Merkle[4 date_of_birth]: opening alloc (root point, 5 leaf bytes, path)
+    19486     18497  Merkle[4 date_of_birth]: generate_constraints_at_position (leaf hash + 3 two-to-one + root eq)
+        2         0  Merkle[4 date_of_birth]: root == first opening's root
+     3442      2696  parse_leaf[4 date_of_birth] (Date)
+      103       107  Merkle[5 occupation]: opening alloc (root point, 2 leaf bytes, path)
+    19426     18437  Merkle[5 occupation]: generate_constraints_at_position (leaf hash + 3 two-to-one + root eq)
+        2         0  Merkle[5 occupation]: root == first opening's root
+       12         9  parse_leaf[5 occupation] (Enum { cardinality: 3 })
+        0         0  issuer Schnorr: ParametersVar (constant generator)
+      512       512  issuer Schnorr: SignatureVar alloc (s, e: 2x32 UInt8 witnesses)
+       21        22  issuer Schnorr: PublicKeyVar alloc (witness point: on-curve + cofactor clearing)
+      576       576  issuer Schnorr: message alloc (72 UInt8 witnesses)
+    93217     91444  issuer Schnorr: verify ([s]G + [e]pk, Blake2s over 200 bytes, compare) + enforce TRUE
+        1         0  issuer pk.x == public input
+        8         0  issuer msg[0..8] == schema id (constants)
+     1136       890  root.to_bytes_le() (strict decomposition of x and y)
+       64         0  issuer msg[8..72] == root bytes (64 x UInt8 enforce_equal)
+        0         0  holder Schnorr: ParametersVar (constant generator)
+      512       512  holder Schnorr: SignatureVar alloc (s, e: 2x32 UInt8 witnesses)
+       21        22  holder Schnorr: PublicKeyVar alloc (witness point: on-curve + cofactor clearing)
+      256       256  holder Schnorr: message alloc (32 UInt8 witnesses)
+    71553     70100  holder Schnorr: verify ([s]G + [e]pk, Blake2s over 160 bytes, compare) + enforce TRUE
+      568       445  statement_digest.to_bytes_le() (strict decomposition of a public input)
+       32         0  holder msg == statement digest bytes (32 x UInt8 enforce_equal)
+      568       445  holder pk.x.to_bytes_le()
+       32         0  leaf pk == holder pk.x bytes
+      252       252  PRF key: KeyVar alloc (252 Boolean witnesses)
+     3273      3273  DDH PRF #1: evaluate_input_base, [K]H(ipk) (variable base, 252-bit double-and-add)
+      568       445  PRF #1 output x.to_bytes_le()
+       32         0  leaf pseudonym == PRF #1 output bytes
+     1005      1005  DDH PRF #2: evaluate_constant_base, [K]H(ctx) (fixed base, 2-bit lookups)
+        1         0  PRF #2 output == context pseudonym public input
+        6         5  predicate: citizenship enforce_enum_in([USA, UK])
+      569       445  predicate: date_of_birth enforce_date_at_most(constant)
+        3         2  predicate: occupation enforce_enum_in([Cryptographer])
+   277730            TOTAL
+
+== grouped ==
+    99473  Merkle openings (5x alloc + membership + root eq)
+     3468  parse_leaf (5 leaves)
+    94326  issuer Schnorr verify (incl. allocations)
+    72342  holder Schnorr verify (incl. allocations)
+     4530  DDH PRF (key alloc + 2 evaluations)
+      578  predicates
+        3  public inputs
+     3010  glue (byte decompositions / equalities binding root, keys, statement, pseudonyms)
+   277730  TOTAL
+
+Merkle tree: 8 leaves (after pad_leaves_to_pow2), auth_path len 2, position bits 3
+
+== Merkle opening of leaf 0 (re-implementation) ==
+  constr.   witness  section
+       21        22  root: JubJubVar::new_witness (on-curve + cofactor clearing by 3 doublings)
+      264       264  leaf: 33 UInt8 witnesses
+       66        69  path: leaf-sibling + 2 inner digests (witness points) + 3 position Booleans
+     2193      2193  leaf hash: Pedersen CRH gadget, 1024-bit zero-padded input
+        0         0  left/right select on a constant position bit
+     1024      1020  leaf digests -> bytes: 2 x AffineVar::to_non_unique_bytes_le
+     4093      4093  level 1: two-to-one Pedersen CRH gadget (1024 bits)
+     6365      5873  level 2: compress = 2 x AffineVar::to_bytes_le (strict) + two-to-one Pedersen
+     6365      5873  level 3: compress = 2 x AffineVar::to_bytes_le (strict) + two-to-one Pedersen
+        6         5  computed root == root (is_eq + enforce TRUE)
+    20397            TOTAL
+reference (library alloc + generate_constraints_at_position): 20397; match = true
+
+== Merkle opening of leaf 3 (re-implementation) ==
+  constr.   witness  section
+       21        22  root: JubJubVar::new_witness (on-curve + cofactor clearing by 3 doublings)
+       16        16  leaf: 2 UInt8 witnesses
+       66        69  path: leaf-sibling + 2 inner digests (witness points) + 3 position Booleans
+     1573      1573  leaf hash: Pedersen CRH gadget, 1024-bit zero-padded input
+        0         0  left/right select on a constant position bit
+     1024      1020  leaf digests -> bytes: 2 x AffineVar::to_non_unique_bytes_le
+     4093      4093  level 1: two-to-one Pedersen CRH gadget (1024 bits)
+     6365      5873  level 2: compress = 2 x AffineVar::to_bytes_le (strict) + two-to-one Pedersen
+     6365      5873  level 3: compress = 2 x AffineVar::to_bytes_le (strict) + two-to-one Pedersen
+        6         5  computed root == root (is_eq + enforce TRUE)
+    19529            TOTAL
+reference (library alloc + generate_constraints_at_position): 19529; match = true
+
+== issuer Schnorr verify (re-implementation, 72-byte message) ==
+  constr.   witness  section
+      512       512  s (32 bytes) and e (32 bytes) as UInt8 witnesses
+       21        22  pk: JubJubVar::new_witness (on-curve + cofactor clearing)
+      576       576  message: 72 UInt8 witnesses
+     1275      1275  [s]G: CurveVar::scalar_mul_le on a CONSTANT base, 256 bits (generic double-and-add)
+     3325      3325  [e]pk: scalar_mul_le on a variable base, 256 bits
+        6         6  R = [s]G + [e]pk (one TE addition)
+     1136       890  pk.to_bytes_le() (x||y, strict)
+     1136       890  R.to_bytes_le() (x||y, strict)
+    86272     84992  Blake2s gadget over 200 bytes (4 blocks)
+       66        66  digest == e (Vec<UInt8>::is_eq)
+        1         0  enforce TRUE
+    94326            TOTAL
+reference (library gadget incl. allocations): 94326; match = true
+
+== holder Schnorr verify (re-implementation, 32-byte message) ==
+  constr.   witness  section
+      512       512  s (32 bytes) and e (32 bytes) as UInt8 witnesses
+       21        22  pk: JubJubVar::new_witness (on-curve + cofactor clearing)
+      256       256  message: 32 UInt8 witnesses
+     1275      1275  [s]G: CurveVar::scalar_mul_le on a CONSTANT base, 256 bits (generic double-and-add)
+     3325      3325  [e]pk: scalar_mul_le on a variable base, 256 bits
+        6         6  R = [s]G + [e]pk (one TE addition)
+     1136       890  pk.to_bytes_le() (x||y, strict)
+     1136       890  R.to_bytes_le() (x||y, strict)
+    64608     63648  Blake2s gadget over 160 bytes (3 blocks)
+       66        66  digest == e (Vec<UInt8>::is_eq)
+        1         0  enforce TRUE
+    72342            TOTAL
+reference (library gadget incl. allocations): 72342; match = true
+
+== parse_leaf per type and predicate helpers (show_vrc schema) ==
+  constr.   witness  section
+      264       264  alloc leaf[0] (33 bytes)
+        1         0  parse_leaf[0 pk] Bytes { len: 32 }
+      264       264  alloc leaf[1] (33 bytes)
+        1         0  parse_leaf[1 pseudonym] Bytes { len: 32 }
+      176       176  alloc leaf[2] (22 bytes)
+      232       189  parse_leaf[2 name] String { max_len: 20 }
+       16        16  alloc leaf[3] (2 bytes)
+       12         9  parse_leaf[3 citizenship] Enum { cardinality: 3 }
+       40        40  alloc leaf[4] (5 bytes)
+     3442      2696  parse_leaf[4 date_of_birth] Date
+       16        16  alloc leaf[5] (2 bytes)
+       12         9  parse_leaf[5 occupation] Enum { cardinality: 3 }
+       48        48  alloc leaf[6] (6 bytes)
+        5         0  parse_leaf[6 phone] UInt { bits: 36 }
+        3         2  enforce_enum_in(&[u8]) with 1 allowed label
+        6         5  enforce_enum_in(&[u8]) with 2 allowed labels
+      569       445  enforce_date_at_most(year: u16, month: u8, day: u8)
+      569       445  enforce_date_at_least(year: u16, month: u8, day: u8)
+     1138       890  enforce_uint_in_range(min: u64, max: u64)
+       21         0  enforce_string_equals(&str) (max_len 20)
+      256       256  alloc 32 expected bytes for enforce_bytes_equal
+       32         0  enforce_bytes_equal(&[UInt8<F>]) (32 bytes)
+     7123            TOTAL
+
+== variable (public-input) date bound: dob 1991-03-14 <= 2008-09-21 ==
+  constr.   witness  section
+        0         0  bound: FpVar::new_input (packed date y*10000+m*100+d)
+     3482      2736  alloc + parse_leaf(Date)
+       33        32  bound < 2^32 range check (to_bits_le_with_top_bits_zero(32))
+      569       445  packed_dob <= bound: FpVar::enforce_cmp_unchecked(var, Less, true)
+     4084            TOTAL
+satisfied (expected true): true
+Constraint trace requires enabling `ConstraintLayer`
+dob 2008-09-22 <= bound 2008-09-21 satisfied (expected false): false
+dob 2008-09-21 <= bound 2008-09-21 satisfied (expected true): true
+
+== cheaper variable bound (difference range check): dob 1991-03-14 <= 2008-09-21 ==
+  constr.   witness  section
+       33        32  bound < 2^32 range check
+       33        32  bound - packed_dob in [0, 2^32) (32-bit decomposition)
+       66            TOTAL
+satisfied (expected true): true
+Constraint trace requires enabling `ConstraintLayer`
+cheap: dob 2008-09-22 <= 2008-09-21 satisfied (expected false): false
+cheap: dob 2008-09-21 <= 2008-09-21 satisfied (expected true): true
+Constraint trace requires enabling `ConstraintLayer`
+cheap: dob 9999-12-31 <= 0001-01-01 satisfied (expected false): false
