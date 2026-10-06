@@ -454,6 +454,17 @@ OK: person-weighted result (Yes 3 / No 2) DIFFERS from the stake-weighted result
 directory; `git checkout -- demo/output` restores the recorded files, and deleting the new
 `demo/output/run-<UTC>/` directory removes the rest of the run.
 
+### Web UI for live demos
+
+[`demo/ui/`](demo/ui/README.md) is a local web app with one screen per actor (issuer, voter,
+relayer, governance, results, attacks). Each button runs the commands `run-demo.sh` runs, one step
+at a time, and shows them with their output; the UI keeps its own state in `demo/ui/state/`.
+Screenshots: [`docs/screenshots/ui/`](docs/screenshots/ui).
+
+```sh
+python3 demo/ui/server.py    # http://127.0.0.1:8765 (POP_UI_PORT changes the port)
+```
+
 ### Re-running a recorded tally offline
 
 ```sh
@@ -589,6 +600,7 @@ that venue.
 | `artifacts/vectors` | pop-core's test vectors; `sample/` holds public test secrets, never to be used for anything else |
 | `devnet/` | the devnet scripts (installed components in `devnet/.home`, git-ignored), the verification suite and its results (`VERIFIED.md`) |
 | `demo/` | `run-demo.sh`, `lib/` (adversary, self-check, replay and cost tools), `fixtures/`, the recorded `output/` |
+| `demo/ui/` | the web UI for live demos: `server.py` (Python standard library), `static/` (HTML, CSS, JavaScript), its README; its state in `demo/ui/state/` (git-ignored); screenshots in `docs/screenshots/ui/` |
 | `docs/` | `DESIGN.md`, `SPEC.md`, `measurements/`, `cip179-extension-examples/` (the amendment's test vectors and tools), `references/CIP-0179-v5/` (the unmodified CIP-179 v5), `research-probe/` (the probe that preceded the PoC; not part of the build) |
 | `CIP-0179-updated.md`, `.html` | CIP-179 with the proposed personhood amendment |
 

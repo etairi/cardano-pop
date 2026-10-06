@@ -10,6 +10,8 @@
 # demo/output/ is versioned: the documents cite its runs. demo/state/ (secret keys) is ignored here
 # and by its own .gitignore.
 /demo/state/
+# the web UI's state (demo/ui/README.md): wallets with secret keys, the deployment, logs
+/demo/ui/state/
 __pycache__/
 .DS_Store
 /deploy/

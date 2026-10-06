@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>One person, one vote: live demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%232a78d6'/%3E%3Cpath d='M10 16.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="chrome" id="chrome">
+  <header class="topbar">
+    <a class="brand" href="#/overview" aria-label="Overview">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="7"></rect>
+        <path d="M10 16.5l4 4 8-9"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">One person, one vote</span>
+        <span class="brand-sub">Cardano governance proof of concept, live on a local devnet</span>
+      </span>
+    </a>
+    <div class="status" id="status" aria-live="polite"></div>
+    <button class="icon-btn" id="theme-toggle" type="button" title="Switch between light and dark" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4"></path><circle cx="12" cy="12" r="4.5"></circle></svg>
+    </button>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Screens">
+    <a href="#/overview" data-screen="overview" class="tab t-overview">Overview</a>
+    <a href="#/issuer" data-screen="issuer" class="tab t-issuer">Issuer</a>
+    <a href="#/voter/alice" data-screen="voter" class="tab t-voter">Voter</a>
+    <a href="#/relayer" data-screen="relayer" class="tab t-relayer">Relayer</a>
+    <a href="#/governance" data-screen="governance" class="tab t-gov">Governance</a>
+    <a href="#/results" data-screen="results" class="tab t-results">Results</a>
+    <a href="#/attacks" data-screen="attacks" class="tab t-attacker">Attacks</a>
+  </nav>
+</div>
+
+<main id="main" tabindex="-1">
+  <p class="loading">Connecting to the demo server…</p>
+</main>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<section class="console" id="console" aria-label="Commands and output">
+  <div class="console-bar" id="console-bar">
+    <button type="button" class="console-toggle" id="console-toggle" aria-expanded="false">
+      <span class="console-chevron" aria-hidden="true"></span>
+      <span>Console</span>
+    </button>
+    <span class="console-summary" id="console-summary">No action yet.</span>
+    <span class="console-hint">Every action runs real commands; their exact command lines and output are listed here.</span>
+  </div>
+  <div class="console-body" id="console-body">
+    <div class="console-jobs" id="console-jobs"></div>
+    <div class="console-log" id="console-log"></div>
+  </div>
+</section>
+
+<template id="diagram-template">
+  <svg class="diagram" viewBox="0 0 1320 384" role="img" aria-labelledby="dg-title dg-desc">
+    <title id="dg-title">How a vote flows</title>
+    <desc id="dg-desc">The issuer gives the holder a credential and registers its key in issuer_registry. The holder sends a proof package to the relayer, who returns the transaction body to co-sign and submits it. On chain, pop_attest verifies the proof and the transaction carries the label-17 Keyholder response. DReps vote on the Info action. The tally reads the chain and reports both results.</desc>
+    <defs>
+      <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path class="dg-arrowhead" d="M0 0 L10 5 L0 10 z"></path>
+      </marker>
+    </defs>
+    <!-- edges -->
+    <path class="dg-edge" d="M105 150 V122 H796" marker-end="url(#dg-arrow)"></path>
+    <text class="dg-edge-label" x="452" y="110" text-anchor="middle">registers its key ipk and H(ipk); the script checks both</text>
+    <path class="dg-edge" d="M190 192 H276" marker-end="url(#dg-arrow)"></path>
+    <text class="dg-edge-label" x="233" y="181" text-anchor="middle">credential</text>
+    <text class="dg-edge-sub" x="233" y="212" text-anchor="middle">off-chain</text>
+    <path class="dg-edge" d="M450 180 H536" marker-end="url(#dg-arrow)"></path>
+    <path class="dg-edge" d="M536 206 H450" marker-end="url(#dg-arrow)"></path>
+    <text class="dg-edge-label" x="493" y="169" text-anchor="middle">package</text>
+    <text class="dg-edge-sub" x="493" y="228" text-anchor="middle">co-sign</text>
+    <path class="dg-edge" d="M710 192 H796" marker-end="url(#dg-arrow)"></path>
+    <text class="dg-edge-label" x="753" y="181" text-anchor="middle">vote tx</text>
+    <text class="dg-edge-sub" x="753" y="212" text-anchor="middle">relayer pays</text>
+    <path class="dg-edge" d="M710 330 H796" marker-end="url(#dg-arrow)"></path>
+    <text class="dg-edge-label" x="753" y="319" text-anchor="middle">votes</text>
+    <path class="dg-edge" d="M1080 192 H1146" marker-end="url(#dg-arrow)"></path>
+    <text class="dg-edge-label" x="1113" y="181" text-anchor="middle">reads</text>
+    <!-- nodes -->
+    <g class="dg-node dg-issuer">
+      <rect x="20" y="150" width="170" height="84" rx="12"></rect>
+      <rect class="dg-bar" x="20" y="150" width="6" height="84" rx="3"></rect>
+      <text class="dg-title" x="40" y="184">Issuer</text>
+      <text class="dg-sub" x="40" y="208">mock national ID</text>
+    </g>
+    <g class="dg-node dg-voter">
+      <rect x="280" y="150" width="170" height="84" rx="12"></rect>
+      <rect class="dg-bar" x="280" y="150" width="6" height="84" rx="3"></rect>
+      <text class="dg-title" x="300" y="184">Holder</text>
+      <text class="dg-sub" x="300" y="208">proves, signs as kh</text>
+    </g>
+    <g class="dg-node dg-relayer">
+      <rect x="540" y="150" width="170" height="84" rx="12"></rect>
+      <rect class="dg-bar" x="540" y="150" width="6" height="84" rx="3"></rect>
+      <text class="dg-title" x="560" y="184">Relayer</text>
+      <text class="dg-sub" x="560" y="208">builds, pays the fee</text>
+    </g>
+    <g class="dg-node dg-gov">
+      <rect x="540" y="292" width="170" height="76" rx="12"></rect>
+      <rect class="dg-bar" x="540" y="292" width="6" height="76" rx="3"></rect>
+      <text class="dg-title" x="560" y="324">DReps</text>
+      <text class="dg-sub" x="560" y="347">vote by stake</text>
+    </g>
+    <g class="dg-node dg-chain">
+      <rect x="800" y="40" width="280" height="336" rx="14"></rect>
+      <rect class="dg-bar" x="800" y="40" width="6" height="336" rx="3"></rect>
+      <text class="dg-title" x="822" y="72">Chain</text>
+      <text class="dg-sub" x="886" y="72">Conway, protocol version 11</text>
+      <rect class="dg-cell" x="818" y="92" width="246" height="60" rx="9"></rect>
+      <text class="dg-cell-title" x="834" y="118">issuer_registry</text>
+      <text class="dg-cell-sub" x="834" y="139">entry NFT, ipk, H(ipk)</text>
+      <rect class="dg-cell" x="818" y="162" width="246" height="60" rx="9"></rect>
+      <text class="dg-cell-title" x="834" y="188">pop_attest</text>
+      <text class="dg-cell-sub" x="834" y="209">verifies the Groth16 proof</text>
+      <rect class="dg-cell" x="818" y="232" width="246" height="60" rx="9"></rect>
+      <text class="dg-cell-title" x="834" y="258">label 17</text>
+      <text class="dg-cell-sub" x="834" y="279">Keyholder response by [0, kh]</text>
+      <rect class="dg-cell" x="818" y="302" width="246" height="58" rx="9"></rect>
+      <text class="dg-cell-title" x="834" y="327">Info action</text>
+      <text class="dg-cell-sub" x="834" y="348">the survey link, DRep votes</text>
+    </g>
+    <g class="dg-node dg-tally">
+      <rect x="1150" y="140" width="160" height="104" rx="12"></rect>
+      <rect class="dg-bar" x="1150" y="140" width="6" height="104" rx="3"></rect>
+      <text class="dg-title" x="1170" y="174">Tally</text>
+      <text class="dg-sub" x="1170" y="198">one per nullifier,</text>
+      <text class="dg-sub" x="1170" y="220">stake beside it</text>
+    </g>
+  </svg>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
