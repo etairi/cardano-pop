@@ -23,7 +23,7 @@ pop-cli`), the devnet's `cardano-cli` 11.0.0.0, Aiken v1.1.24 at `~/.aiken/bin/a
 `devnet/verify/ogmios_block.mjs`, which needs Node's global `WebSocket`), and the Yaci DevKit
 installed under `devnet/` (natively on macOS on Apple silicon with Rosetta 2, or on Linux x86_64
 with glibc ≥ 2.34; on other platforms, in the Docker image of
-[README.md, "Docker"](../README.md#docker), whose `demo` command runs this script; see
+[Getting started, "Docker"](../docs/GETTING-STARTED.md#docker), whose `demo` command runs this script; see
 [`devnet/README.md`](../devnet/README.md); run `devnet/install.sh` once). The Groth16 keys
 `artifacts/keys/attest.pk` (72 MB) and `attest.vk` must be present: the script checks both before
 it writes anything or touches the devnet, and stops if either is missing. `pop setup` then keeps
@@ -446,7 +446,7 @@ cores.
 On Linux x86_64 the script ran twice on 2026-10-07, both times on the same Apple M4 in
 `linux/amd64` containers, whose x86_64 code Rosetta translates (so the timings are those of
 emulation, not of x86_64 hardware): in a container set up by the Linux steps of the
-[README](../README.md#tools-on-linux-x86_64) (Ubuntu 24.04), `run-20261007T004127Z` took 336 s, and
+[Getting started](../docs/GETTING-STARTED.md#tools-on-linux-x86_64) (Ubuntu 24.04), `run-20261007T004127Z` took 336 s, and
 in the Docker image (`docker run … cardano-pop demo`) `run-20261007T012227Z` took 327 s. Each ran
 125 steps, with 6 expected refusals, 0 unexpected results and the self-check passed; `vote
 prepare` took 11.4–18.2 and 11.4–13.6 s, the devnet start 47.1 and 51.4 s, and the stake-snapshot

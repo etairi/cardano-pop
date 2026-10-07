@@ -30,7 +30,7 @@ YACI_DEVKIT_VERSION="0.12.0-beta5"
 #   linux-x64    Linux on x86_64 with glibc >= POP_MIN_GLIBC (yaci-cli, Yaci Store and Yano are
 #                glibc builds).
 # Every other platform (Linux arm64, Intel macOS, Windows) runs it in the linux/amd64 Docker image
-# (Dockerfile; README.md, "Docker"). Same component versions on both platforms; only the builds
+# (Dockerfile; docs/GETTING-STARTED.md, "Docker"). Same component versions on both platforms; only the builds
 # differ (config/devnet.properties).
 # objdump -T of the linux-x64 builds: yaci-cli 0.12.0-beta5, Yaci Store 2.0.1 (n2c) and Yano
 # 0.1.0-pre6 need GLIBC_2.34; cardano-node 11.0.1, Ogmios 7.0.0 and Kupo 2.12.0 are static.
@@ -68,7 +68,7 @@ require_platform() {
   fi
   die "the devnet runs natively only on macOS arm64 (Apple silicon) and Linux x86_64 (glibc >= $POP_MIN_GLIBC); found $found$note.
   On other platforms (Linux arm64, Intel macOS, Windows) use the linux/amd64 Docker image: see the
-  Dockerfile and README.md, section \"Docker\" (on Windows, WSL2 with an x86_64 Linux distribution
+  Dockerfile and docs/GETTING-STARTED.md, section \"Docker\" (on Windows, WSL2 with an x86_64 Linux distribution
   may also work as Linux x86_64, untested)."
 }
 

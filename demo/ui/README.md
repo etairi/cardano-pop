@@ -72,7 +72,7 @@ Use the same port number on both ends: the server accepts only the `Host` header
 interfaces of that machine ([`devnet/README.md`](../../devnet/README.md#ports-and-endpoints)).
 
 `POP_UI_BIND` sets the listening address (default `127.0.0.1`). The Docker image
-([README.md, "Docker"](../../README.md#docker)) sets `POP_UI_BIND=0.0.0.0` inside the container,
+([Getting started, "Docker"](../../docs/GETTING-STARTED.md#docker)) sets `POP_UI_BIND=0.0.0.0` inside the container,
 because Docker forwards a published port to the container's network interface, not to its
 loopback; publish it on the host's loopback only (`-p 127.0.0.1:8765:8765`). The `Host` and CSRF
 checks are the same for every bind address; the server prints a warning when it listens on a
@@ -274,4 +274,4 @@ from a tall capture with `sips`.
 * Only Chrome (headless, for the screenshots) was used; other browsers were not tested. The layout
   was checked at 1440 px; it is designed for 1280–1920 px and stacks below 1180 px.
 * The devnet, and therefore the UI, runs natively on macOS on Apple silicon and on Linux x86_64;
-  on other platforms in the Docker image ([README.md, "Docker"](../../README.md#docker)).
+  on other platforms in the Docker image ([Getting started, "Docker"](../../docs/GETTING-STARTED.md#docker)).

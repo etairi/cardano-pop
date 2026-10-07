@@ -2,9 +2,9 @@
 #
 # The proof of concept in a linux/amd64 container: the route for the platforms on which the devnet
 # cannot run natively (Linux arm64, Intel macOS, Windows), and a convenience everywhere. It holds
-# the tools of README.md "Tools on Linux x86_64" (except that Aiken is built from source, below),
+# the tools of docs/GETTING-STARTED.md "Tools on Linux x86_64" (except that Aiken is built from source, below),
 # the zkbk fork at the tested commit, the repository with `pop` built, and the installed devnet.
-# README.md, section "Docker":
+# docs/GETTING-STARTED.md, section "Docker":
 #
 #   docker build --platform linux/amd64 -t cardano-pop .
 #   docker run --rm -it --platform linux/amd64 -p 127.0.0.1:8765:8765 cardano-pop      # web UI
@@ -21,7 +21,7 @@ ARG ZKBK_REPO=https://github.com/etairi/zkbk.git
 ARG ZKBK_BRANCH=bls12-381-credentials
 ARG ZKBK_COMMIT=6b52cb5659c1440b0cfc319cfbea40ae2dc7f3d9
 
-# The packages of README.md "Tools on Linux x86_64"; pkg-config and libssl-dev to build Aiken;
+# The packages of docs/GETTING-STARTED.md "Tools on Linux x86_64"; pkg-config and libssl-dev to build Aiken;
 # tini as PID 1, which reaps the devnet's processes (they outlive the scripts that start them).
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -72,7 +72,7 @@ RUN cargo build --release -p pop-cli \
 # which `pop onchain build` copies, so building the scripts later needs no network.
 RUN cd onchain && ~/.aiken/bin/aiken check
 
-# The devnet: the npm package and the components, installed into the image (README.md, "Docker",
+# The devnet: the npm package and the components, installed into the image (docs/GETTING-STARTED.md, "Docker",
 # explains the choice).
 RUN devnet/install.sh
 

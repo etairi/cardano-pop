@@ -8,7 +8,7 @@ root workspace does not include it, and nothing in `crates/`, `onchain/` or `dem
 | path | what | cited by |
 |---|---|---|
 | `zkbk-probe/` | a Rust crate on the zkbk fork's `fp-snark` (`../zkbk`); `src/show_vrc.rs` is a verbatim copy of the fork's `fp-snark/tests/common/show_vrc.rs` at commit `6b52cb5`, `src/instrumented.rs` the same circuit with constraint counts recorded per section | |
-| `zkbk-probe/src/bin/constraints.rs` → `out/constraints.txt` | ShowVRC has 277,730 constraints and 5 public inputs (Groth16 domain 2¹⁹); parsing a `Date` leaf costs 3,442 constraints, a `UInt` leaf 5 | `../DESIGN.md` §3.1 and §8, `../SPEC.md` §1.2, `../measurements/pop-core.md`, `../../README.md` |
+| `zkbk-probe/src/bin/constraints.rs` → `out/constraints.txt` | ShowVRC has 277,730 constraints and 5 public inputs (Groth16 domain 2¹⁹); parsing a `Date` leaf costs 3,442 constraints, a `UInt` leaf 5 | `../DESIGN.md` §3.1 and §8, `../SPEC.md` §1.2, `../measurements/pop-core.md`, `../RESULTS.md` |
 | `zkbk-probe/src/bin/groth16_timing.rs` → `out/show_vrc_groth16_vectors.json` | a real ShowVRC Groth16 proof (setup seed `[1; 32]`), SHA-256 `a2fd9834…0b29` | `../../onchain/vectors/show_vrc_groth16_vectors.json` (the same file), `../../onchain/scripts/gen_fixtures.py` |
 | `zkbk-probe/src/bin/encodings.rs` → `out/encodings.json` | arkworks outputs of zkbk's `ddh::hash_to_curve` and the DDH PRF, the ShowVRC issuer key, serialization facts | `../../onchain/scripts/h2c_ref.py` (`selftest`), `../../onchain/scripts/gen_fixtures.py` |
 | `zkbk-probe/src/bin/forge.rs` → `out/forge.txt` | the trapdoor of zkbk's fixed-seed `circuit_setup()` recomputed, and a forged proof for arbitrary public inputs | `../DESIGN.md` §6 "Trusted setup", §8 |

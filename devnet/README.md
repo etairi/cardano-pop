@@ -18,7 +18,7 @@ of the repository's `Dockerfile`):
 Everything was verified on fresh chains in this repository on macOS arm64; see
 [VERIFIED.md](VERIFIED.md) (end-to-end: 28 PASS, 0 FAIL, 15 OBSERVED; lifecycle regression tests:
 13 PASS, 0 FAIL; every raw output included). What was run on Linux x86_64 is listed in the
-repository README's platform table ([Requirements](../README.md#requirements)).
+repository README's platform table ([Requirements](../docs/GETTING-STARTED.md#requirements)).
 
 ## Quick start
 
