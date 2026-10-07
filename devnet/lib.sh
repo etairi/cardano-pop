@@ -1,8 +1,9 @@
 # shellcheck shell=bash
 # Shared helpers for the devnet scripts. Sourced by install.sh, start.sh, stop.sh, reset.sh,
 # status.sh, topup.sh and verify/install_download_test.sh; not meant to be sourced by users (use
-# env.sh for that). Written for /bin/bash 3.2 (macOS): no associative arrays, no mapfile, no
-# ${x,,}, no {fd}> redirections.
+# env.sh for that). Written for /bin/bash 3.2 (macOS) and run with bash 5 on Linux: no associative
+# arrays, no mapfile, no ${x,,}, no {fd}> redirections; only the ps, lsof, sed, find, paste and date
+# options that BSD and GNU/procps share.
 #
 # File descriptor 9 is reserved for the lifecycle lock (lifecycle_lock below).
 
@@ -19,7 +20,30 @@ POP_PGID_FILE="$POP_RUN_DIR/devnet.pgid"       # process group of the running de
 POP_CONFIG_DIR="$POP_DEVNET_DIR/config"
 POP_OVERRIDES="$POP_CONFIG_DIR/devnet.properties"
 YACI_DEVKIT_VERSION="0.12.0-beta5"
-YACI_PKG_DIR="$POP_DEVNET_DIR/node_modules/@bloxbean/yaci-devkit-macos-arm64"
+
+# --- platform ------------------------------------------------------------------------------------
+# The npm package ships yaci-cli for two platforms only (its launcher start.mjs maps darwin to
+# @bloxbean/yaci-devkit-macos-arm64 and linux to @bloxbean/yaci-devkit-linux-x64), so the devnet
+# runs natively on exactly these:
+#   macos-arm64  macOS on Apple silicon (the DevKit's cardano-node for macOS is an x86_64 build,
+#                run by Rosetta 2);
+#   linux-x64    Linux on x86_64 with glibc >= POP_MIN_GLIBC (yaci-cli, Yaci Store and Yano are
+#                glibc builds).
+# Every other platform (Linux arm64, Intel macOS, Windows) runs it in the linux/amd64 Docker image
+# (Dockerfile; README.md, "Docker"). Same component versions on both platforms; only the builds
+# differ (config/devnet.properties).
+# objdump -T of the linux-x64 builds: yaci-cli 0.12.0-beta5, Yaci Store 2.0.1 (n2c) and Yano
+# 0.1.0-pre6 need GLIBC_2.34; cardano-node 11.0.1, Ogmios 7.0.0 and Kupo 2.12.0 are static.
+POP_MIN_GLIBC="2.34"
+detect_platform() {
+  case "$(uname -s)/$(uname -m)" in
+    Darwin/arm64) echo macos-arm64 ;;
+    Linux/x86_64) echo linux-x64 ;;
+    *) echo unsupported ;;
+  esac
+}
+POP_PLATFORM="$(detect_platform)"
+YACI_PKG_DIR="$POP_DEVNET_DIR/node_modules/@bloxbean/yaci-devkit-$POP_PLATFORM"
 YACI_CLI_BIN="$YACI_PKG_DIR/yaci-cli"
 YACI_PKG_CONFIG="$YACI_PKG_DIR/config"
 
@@ -27,13 +51,48 @@ YACI_PKG_CONFIG="$YACI_PKG_DIR/config"
 MARK_STORE_SYNCED="Yaci Store synced to chain tip"
 MARK_STORE_STOPPING="Trying to stop yaci-store"
 MARK_STORE_STARTED="Yaci Store Started"
+# Printed when Yaci Store takes longer to start than yaci-cli waits (about 60 s; seen on Linux under
+# emulation with every core busy). yaci-cli then goes on, prints MARK_STORE_STARTED once the store
+# is up, and never prints MARK_STORE_SYNCED.
+MARK_STORE_GAVE_UP="Waited too long. Could not start Yaci Store"
 
 log() { printf '[%s] %s\n' "$(date -u +%H:%M:%SZ)" "$*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
 
 require_platform() {
-  [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ] ||
-    die "only macOS arm64 is supported (and verified); found $(uname -s) $(uname -m)"
+  [ "$POP_PLATFORM" != unsupported ] && return 0
+  local found note=""
+  found="$(uname -s) $(uname -m)"
+  if [ "$found" = "Darwin x86_64" ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" = 1 ]; then
+    note=" (this shell runs under Rosetta on Apple silicon: run the script from a native arm64 shell)"
+  fi
+  die "the devnet runs natively only on macOS arm64 (Apple silicon) and Linux x86_64 (glibc >= $POP_MIN_GLIBC); found $found$note.
+  On other platforms (Linux arm64, Intel macOS, Windows) use the linux/amd64 Docker image: see the
+  Dockerfile and README.md, section \"Docker\" (on Windows, WSL2 with an x86_64 Linux distribution
+  may also work as Linux x86_64, untested)."
+}
+
+# Platform prerequisites of install.sh: Rosetta 2 on macOS (cardano-node is an x86_64 build there),
+# glibc >= POP_MIN_GLIBC on Linux (the DevKit's native programs are glibc builds; musl systems such
+# as Alpine cannot run them).
+require_platform_prereqs() {
+  require_platform
+  case "$POP_PLATFORM" in
+    macos-arm64)
+      arch -x86_64 /usr/bin/true 2>/dev/null ||
+        die "Rosetta 2 is required (cardano-node is an x86_64 build): softwareupdate --install-rosetta" ;;
+    linux-x64)
+      local glibc maj min
+      glibc="$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{ print $2 }')"
+      [ -n "$glibc" ] || die "glibc is required (yaci-cli, Yaci Store and Yano are glibc builds); getconf GNU_LIBC_VERSION found none (musl?)"
+      maj="${glibc%%.*}" min="${glibc#*.}"
+      min="${min%%.*}"
+      case "$maj.$min" in [0-9]*.[0-9]*) ;; *) maj=0 min=0 ;; esac
+      case "$maj$min" in *[!0-9]*) maj=0 min=0 ;; esac
+      if [ "$((10#$maj * 1000 + 10#$min))" -lt "$((10#${POP_MIN_GLIBC%%.*} * 1000 + 10#${POP_MIN_GLIBC#*.}))" ]; then
+        die "glibc $glibc found: yaci-cli $YACI_DEVKIT_VERSION needs glibc >= $POP_MIN_GLIBC (e.g. Ubuntu 22.04 or later, Debian 12 or later)"
+      fi ;;
+  esac
 }
 
 # True if $1 is a positive decimal integer with at most $2 significant digits (default 9). Leading
@@ -59,7 +118,7 @@ ensure_link() {
     ln -s "$POP_HOME_REAL" "$POP_YDK_LINK"
     log "created symlink $POP_YDK_LINK -> $POP_HOME_REAL"
   fi
-  # macOS sun_path is 104 bytes including the terminating NUL.
+  # sun_path is 104 bytes on macOS (108 on Linux), including the terminating NUL.
   [ "${#CARDANO_NODE_SOCKET_PATH}" -le 103 ] ||
     die "socket path too long (${#CARDANO_NODE_SOCKET_PATH} > 103): $CARDANO_NODE_SOCKET_PATH"
 }
@@ -408,16 +467,25 @@ last_line_no() {
 # consecutive probes (2 s apart). The research log of an earlier session shows Yaci Store being
 # stopped and restarted after its first sync (not seen in normal starts here), so a store stop
 # seen in the log must be followed by a new "Yaci Store Started" line before the stack is ready.
+# The end of the startup sequence is MARK_STORE_SYNCED, or, when yaci-cli gave up waiting for a
+# slow Yaci Store (MARK_STORE_GAVE_UP), a later MARK_STORE_STARTED; in both cases the health probe
+# decides (it requires Yaci Store within 3 blocks of the node).
 wait_ready() {
-  local logfile="$1" timeout="${2:-300}" start now streak=0 stop_at started_at last_report=0
+  local logfile="$1" timeout="${2:-300}" start now streak=0 stop_at started_at gave_up_at last_report=0 noted=0
   start="$(date +%s)"
   while :; do
     now="$(date +%s)"
     [ $((now - start)) -le "$timeout" ] || { log "timeout after ${timeout}s waiting for the devnet"; return 1; }
     devnet_running || { log "devnet processes exited during startup"; return 1; }
-    if [ "$(count_lines "$logfile" "$MARK_STORE_SYNCED")" -gt 0 ]; then
-      stop_at="$(last_line_no "$logfile" "$MARK_STORE_STOPPING")"
-      started_at="$(last_line_no "$logfile" "$MARK_STORE_STARTED")"
+    stop_at="$(last_line_no "$logfile" "$MARK_STORE_STOPPING")"
+    started_at="$(last_line_no "$logfile" "$MARK_STORE_STARTED")"
+    gave_up_at="$(last_line_no "$logfile" "$MARK_STORE_GAVE_UP")"
+    if [ "$gave_up_at" -gt 0 ] && [ "$started_at" -gt "$gave_up_at" ] && [ "$noted" -eq 0 ]; then
+      log "yaci-cli stopped waiting for Yaci Store, which started later; readiness from the health probes"
+      noted=1
+    fi
+    if [ "$(count_lines "$logfile" "$MARK_STORE_SYNCED")" -gt 0 ] ||
+       { [ "$gave_up_at" -gt 0 ] && [ "$started_at" -gt "$gave_up_at" ]; }; then
       if [ "$stop_at" -eq 0 ] || [ "$started_at" -gt "$stop_at" ]; then
         if health_check >/dev/null 2>&1; then
           streak=$((streak + 1))

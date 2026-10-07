@@ -6,7 +6,7 @@
 # Runs the same helper as install.sh (lib.sh yaci_cli_download: package config +
 # config/devnet.properties, clean environment), `download -c ogmios kupo` (~100 MB), into a
 # throwaway YACI_CLI_HOME under $TMPDIR, applies fix_ogmios_layout and checks that Ogmios 7.0.0 /
-# Kupo 2.12.0 aarch64-macos were selected and run.
+# Kupo 2.12.0 were selected and run (aarch64-macos builds on macOS, x86_64-linux on Linux).
 # The devnet must be stopped (yaci-cli binds port 10000). The throwaway home is deleted at exit.
 
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/lib.sh"
@@ -30,8 +30,9 @@ echo "archives left:     $(cd "$tmp" && find . -name '*.zip' -o -name '*.tar.gz'
 fix_ogmios_layout "$tmp"
 og="$("$tmp/components/ogmios/bin/ogmios" --version 2>&1 | head -1 || true)"
 ku="$("$tmp/components/kupo/bin/kupo" --version 2>&1 | head -1 || true)"
-echo "ogmios --version:  $og   ($(file -b "$tmp/components/ogmios/bin/ogmios" | cut -d, -f1-2))"
-echo "kupo --version:    $ku   ($(file -b "$tmp/components/kupo/bin/kupo" | cut -d, -f1-2))"
+kind() { if command -v file >/dev/null; then file -b "$1" | cut -d, -f1-2; else echo "file(1) not installed"; fi; }
+echo "ogmios --version:  $og   ($(kind "$tmp/components/ogmios/bin/ogmios"))"
+echo "kupo --version:    $ku   ($(kind "$tmp/components/kupo/bin/kupo"))"
 echo "size:              $(du -sh "$tmp" | cut -f1)"
 [ "$rc" -eq 0 ] && [ "${og#v7.0.0}" != "$og" ] && [ "${ku#v2.12.0}" != "$ku" ] ||
   die "download test failed (exit $rc, ogmios '$og', kupo '$ku')"

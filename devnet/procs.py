@@ -15,7 +15,9 @@ A process belongs to the devnet iff it is
       observed in one group. The record is trusted only while some member of the group also
       matches rule (b), so a group id recycled after a crash or a reboot never selects unrelated
       processes;
-  (b) a devnet program, recognised by its executable path, first argument and working directory:
+  (b) a devnet program, recognised by its executable path, first argument and working directory
+      (on the command line as ps shows it, after an x86_64 emulator if one comes first:
+      EMULATORS):
         - this checkout's yaci-cli binary, any arguments (`download` too: it binds port 10000);
         - a component executable under the yaci home (spelled through the link or the real path)
           whose working directory is inside the yaci home, as yaci-cli starts them all (observed):
@@ -36,11 +38,20 @@ from __future__ import annotations
 
 import argparse
 import os
+import platform
 import subprocess
 import sys
 from dataclasses import dataclass
 
 HERE = os.path.dirname(os.path.realpath(__file__))
+# The npm package's yaci-cli builds, as lib.sh's POP_PLATFORM names them.
+YACI_PLATFORMS = {("Darwin", "arm64"): "macos-arm64", ("Linux", "x86_64"): "linux-x64"}
+
+
+def default_yaci_cli() -> str:
+    """This checkout's yaci-cli for the running platform (lib.sh passes --yaci-cli explicitly)."""
+    name = YACI_PLATFORMS.get((platform.system(), platform.machine()), "unsupported")
+    return os.path.join(HERE, "node_modules", "@bloxbean", "yaci-devkit-" + name, "yaci-cli")
 
 # Component executables relative to the yaci home, and how their first argument is judged.
 COMPONENTS = {
@@ -54,6 +65,26 @@ COMPONENTS = {
 }
 # First arguments that make a component call a short-lived client call.
 CLIENT_CALLS = {"--version", "-v", "-V", "version", "--help", "-h", "help"}
+# User-mode emulators that binfmt_misc may put in front of an x86_64 program when the linux/amd64
+# Docker image runs on an arm64 host. The kernel starts the emulator with the program's path as an
+# argument, so /proc/<pid>/cmdline, and therefore ps, can read "<emulator> <program path>
+# [<argv[0]>] <arguments>", where argv[0] is repeated when the handler has the P (preserve-argv0)
+# flag (Linux, Documentation/admin-guide/binfmt-misc.rst). Observed with Docker Desktop's Rosetta
+# (2026-10-07): what ps shows depends on who runs it. A user's own processes showed their command
+# lines, while root's ps in the container showed that user's processes as "/run/rosetta/rosetta
+# /usr/bin/bash bash -lc ..." (and the user's ps showed root's PID 1 so). QEMU's names are those
+# of its user-mode emulators; QEMU itself was not tried this way.
+EMULATORS = {"rosetta", "qemu-x86_64", "qemu-x86_64-static", "qemu-amd64", "qemu-amd64-static"}
+
+
+def program_words(command: str) -> list[str]:
+    """The command line's words, without a leading x86_64 emulator (see EMULATORS)."""
+    words = command.split()
+    if len(words) >= 2 and os.path.basename(words[0]) in EMULATORS:
+        words = words[1:]
+        if len(words) >= 2 and words[1] == words[0]:  # argv[0] preserved (P flag)
+            words = words[:1] + words[2:]
+    return words
 
 
 @dataclass(frozen=True)
@@ -82,7 +113,7 @@ class Devnet:
 
     def program(self, command: str) -> str | None:
         """Rule (b) without the working-directory test: 'yaci-cli', 'component' or None."""
-        words = command.split()
+        words = program_words(command)
         if not words or words[0] not in self.exes:
             return None
         rule, first = self.exes[words[0]], (words[1] if len(words) > 1 else "")
@@ -187,8 +218,8 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--home", default=os.path.join(HERE, ".home"), help="real yaci home (default: .home)")
     ap.add_argument("--link", default=os.environ.get("POP_YDK_LINK", "/tmp/pop-ydk"), help="short home link")
-    ap.add_argument("--yaci-cli", default=os.path.join(
-        HERE, "node_modules/@bloxbean/yaci-devkit-macos-arm64/yaci-cli"), help="yaci-cli binary")
+    ap.add_argument("--yaci-cli", default=default_yaci_cli(),
+                    help="yaci-cli binary (default: the npm package's build for this platform)")
     ap.add_argument("--pgid-file", default=None, help="recorded process group (default: <home>/run/devnet.pgid)")
     ap.add_argument("what", choices=["pids", "pgid", "table"])
     args = ap.parse_args(argv)

@@ -49,7 +49,10 @@ echo
 ps -o pid,ppid,pgid,rss,etime,command -p "$pids" | cut -c1-150
 echo
 echo "listening TCP ports:"
-lsof -nP -a -p "$pids" -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR > 1 { print "  " $9 "  " $1 " (pid " $2 ")" }' | sort -u
+# lsof exits 1 when one of the PIDs has no files to list (a zombie, i.e. a process that has exited
+# but is not reaped yet: observed in a container whose PID 1 reaps nothing); still list the others.
+{ lsof -nP -a -p "$pids" -iTCP -sTCP:LISTEN 2>/dev/null || true; } |
+  awk 'NR > 1 { print "  " $9 "  " $1 " (pid " $2 ")" }' | sort -u
 echo
 echo "health:"
 health_check | sed 's/^/  /' || healthy=1

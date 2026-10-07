@@ -15,13 +15,15 @@ python3 demo/ui/server.py      # http://127.0.0.1:8765; POP_UI_PORT changes the 
 ```
 
 Requirements: those of the demo ([`demo/README.md`](../README.md#how-to-run)): the devnet
-installed with `devnet/install.sh`, Rust, Aiken v1.1.24, Node.js and the Groth16 keys in
-`artifacts/keys`. The server needs Python 3.9 or later and the standard library only; the page is
-plain HTML, CSS and JavaScript with no build step and no network access (no CDN, no fonts to
-download). `Ctrl-C` stops the server; a running devnet keeps running (stop it on the Overview, or
-with `devnet/stop.sh`).
+installed with `devnet/install.sh` (natively on macOS arm64 or Linux x86_64), Rust, Aiken v1.1.24,
+Node.js and the Groth16 keys in `artifacts/keys`; on any other platform, the Docker image
+([below](#on-another-machine-or-in-docker)). The server needs Python 3.9 or later and the standard
+library only; the page is plain HTML, CSS and JavaScript with no build step and no network access
+(no CDN, no fonts to download). `Ctrl-C` stops the server; a running devnet keeps running (stop it
+on the Overview, or with `devnet/stop.sh`).
 
-Contents: [Running a demo](#running-a-demo) · [Screens](#screens) ·
+Contents: [Running a demo](#running-a-demo) ·
+[On another machine or in Docker](#on-another-machine-or-in-docker) · [Screens](#screens) ·
 [Buttons and commands](#buttons-and-commands) · [Where the values come from](#where-the-values-come-from) ·
 [Isolation and reset](#isolation-and-reset) · [Security](#security) ·
 [Tested](#tested) · [Limitations](#limitations)
@@ -53,6 +55,28 @@ URL parameters: `#/<screen>` opens a screen (`#/overview`, `#/issuer`, `#/voter/
 `#/relayer`, `#/governance`, `#/results`, `#/attacks`); `?theme=light` or `?theme=dark` pins the
 theme (the button at the top right toggles it); `?console=open` opens the console;
 `?shot=1` is the screenshot mode described under [Tested](#tested).
+
+## On another machine or in Docker
+
+The server listens on 127.0.0.1 and has no authentication, so do not expose it to a network. To
+run the demo on a remote Linux machine and show it in a local browser, start the server there as
+above and forward the port over SSH from the local machine:
+
+```sh
+ssh -L 8765:127.0.0.1:8765 user@linux-host    # then open http://127.0.0.1:8765/ locally
+```
+
+Use the same port number on both ends: the server accepts only the `Host` headers
+`127.0.0.1:<port>` and `localhost:<port>` of its own port (to use another port, start it with
+`POP_UI_PORT=<port>` and forward that port). Remember that the devnet's own services listen on all
+interfaces of that machine ([`devnet/README.md`](../../devnet/README.md#ports-and-endpoints)).
+
+`POP_UI_BIND` sets the listening address (default `127.0.0.1`). The Docker image
+([README.md, "Docker"](../../README.md#docker)) sets `POP_UI_BIND=0.0.0.0` inside the container,
+because Docker forwards a published port to the container's network interface, not to its
+loopback; publish it on the host's loopback only (`-p 127.0.0.1:8765:8765`). The `Host` and CSRF
+checks are the same for every bind address; the server prints a warning when it listens on a
+non-loopback address.
 
 ## Screens
 
@@ -175,8 +199,10 @@ reading of an outcome (the strictly larger of Yes and No, as `lib/check_report.p
 
 ## Security
 
-* The server listens on 127.0.0.1 only and rejects requests whose `Host` header is not
-  `127.0.0.1:<port>` or `localhost:<port>` (DNS rebinding).
+* The server listens on 127.0.0.1 (unless `POP_UI_BIND` says otherwise, as in the Docker image)
+  and rejects requests whose `Host` header is not `127.0.0.1:<port>` or `localhost:<port>` (DNS
+  rebinding), whatever the bind address. It has no authentication: whoever can connect to the port
+  can run the demo's actions.
 * Every POST must carry `X-Pop-UI: 1` and `Content-Type: application/json`, and an `Origin`, if
   present, must be the UI's own; the server sends no CORS headers, so other sites cannot call it.
 * Commands are argument lists built from constants and whitelisted values: the person (one of the
@@ -206,6 +232,23 @@ the preparation ran, stopping a wait, *Reset scenario*, the security checks abov
 missing header, foreign `Origin`, unknown action, a person or answer outside the whitelist), the
 midnight guard with a patched clock, and the read-only endpoints under Python 3.9.6.
 
+On 2026-10-07 the same scenario, driven the same way, passed on Linux: in an Ubuntu 24.04 container
+(`linux/amd64`, the Apple M4's Rosetta translating the x86_64 code), with the server on its default
+127.0.0.1, the security checks above, reset, prepare (90.5 s), the five votes (16–20 s each, the
+proofs being slower under emulation), Frank's and Mallory's refusals, Alice's change, Bob's second
+key, the Sybil, the forgeries, the small-order Registers and the wait for the stake snapshot with
+the tally (89 s) took 333 s and gave the same results as above, the report reproduced by
+`pop tally --offline`. A first attempt had failed in the preparation: with another container's
+`cargo test` using every core, Yaci Store started after yaci-cli had stopped waiting for it, and
+`devnet/start.sh` waited for a log line that then never comes (fixed since in `devnet/lib.sh`,
+[`devnet/README.md`](../../devnet/README.md#scripts)). The Docker image was tested the same day
+from the macOS host: `docker run --rm -d --platform linux/amd64 -p 127.0.0.1:8765:8765
+cardano-pop`, then `curl` against
+http://127.0.0.1:8765 (the `Host` and CSRF checks; prepare, 103 s; the five votes, 17–27 s each;
+the wait for the stake snapshot and the tally, 115 s: Yes 3 / No 2 over 5 persons, stake-weighted
+No, reproduced by `pop tally --offline`), a headless-Chrome screenshot of the Results screen, and
+SIGINT to the container, as Ctrl-C sends it, which stopped and removed it within 1 s.
+
 The screenshots in `docs/screenshots/ui/` were taken with headless Chrome during the last run, at
 1440 px width with the light theme pinned (`?theme=light`; one in dark). Headless Chrome 153
 captures a scrolled page as a blank image, so the page never scrolls in screenshot mode
@@ -230,4 +273,5 @@ from a tall capture with `sips`.
   transactions the UI does not make. The outcomes on the Results screen are the report's numbers.
 * Only Chrome (headless, for the screenshots) was used; other browsers were not tested. The layout
   was checked at 1440 px; it is designed for 1280–1920 px and stacks below 1180 px.
-* The devnet, and therefore the UI, runs on macOS on Apple silicon only.
+* The devnet, and therefore the UI, runs natively on macOS on Apple silicon and on Linux x86_64;
+  on other platforms in the Docker image ([README.md, "Docker"](../../README.md#docker)).

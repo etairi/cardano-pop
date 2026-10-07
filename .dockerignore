@@ -1,0 +1,19 @@
+# The Docker build context: the repository as git would commit it. Mirrors .gitignore (build
+# output, the devnet's install, logs and the state directories with their secret keys).
+.git
+**/target
+**/__pycache__
+**/.DS_Store
+artifacts/tmp
+onchain/build
+onchain/artifacts
+onchain/applied
+onchain/docs
+onchain/aiken-compile.lock
+devnet/.home
+devnet/.userhome
+devnet/node_modules
+devnet/logs
+demo/state
+demo/ui/state
+deploy

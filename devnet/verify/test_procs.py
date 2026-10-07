@@ -23,6 +23,8 @@ import procs  # noqa: E402
 DEVNET = "/Users/u/research/cardano/devnet"
 HOME = DEVNET + "/.home"
 LINK = "/tmp/pop-ydk"
+# The link's second spelling: /tmp is a symlink to /private/tmp on macOS, a directory on Linux.
+REAL_LINK = os.path.join(os.path.realpath("/tmp"), "pop-ydk")
 YACI = DEVNET + "/node_modules/@bloxbean/yaci-devkit-macos-arm64/yaci-cli"
 CLI = HOME + "/cardano-node/bin/cardano-cli"
 CLUSTER = HOME + "/local-clusters/default"
@@ -94,7 +96,7 @@ class Classify(unittest.TestCase):
 
     def test_component_spellings(self):
         rows = [(1, 0, 1, HOME + "/components/kupo/bin/kupo --port 1442"),
-                (2, 0, 2, "/private/tmp/pop-ydk/components/ogmios/bin/ogmios --port 1337"),
+                (2, 0, 2, REAL_LINK + "/components/ogmios/bin/ogmios --port 1337"),
                 (3, 0, 3, LINK + "/components/yano/yano -Dyano.block-producer.script-evaluator=scalus"),
                 (4, 0, 4, LINK + "/components/store/yaci-store-n2c"),
                 (5, 0, 5, YACI + " download -c ogmios kupo"),
@@ -135,6 +137,26 @@ class Classify(unittest.TestCase):
         self.assertNotIn(500, got)
         self.assertIn(511, got)
 
+    def test_emulator_in_front(self):
+        # The linux/amd64 image on an arm64 host: binfmt_misc puts the emulator first, and with the
+        # P flag argv[0] again, as observed for a non-root user's processes under Docker Desktop's
+        # Rosetta ("/run/rosetta/rosetta /usr/bin/bash bash -lc ..."). Client calls stay clients;
+        # an orphan without the P flag is still found.
+        for q in ("/run/rosetta/rosetta ", "/usr/bin/qemu-x86_64 "):
+            self.check_emulator(q)
+
+    def check_emulator(self, q):
+        node = LINK + "/cardano-node/bin/cardano-node"
+        rows = [(500, 1, 500, q + YACI + " " + YACI + " -Dspring.config.import=x script fresh.cmds"),
+                (510, 500, 500, q + "/usr/bin/sh sh node.sh"),
+                (511, 510, 500, q + node + " " + node + " run --port 3001"),
+                (541, 1, 541, q + LINK + "/components/kupo/bin/kupo --port 1442"),
+                (904, 900, 904, q + node + " " + node + " --version"),
+                (902, 900, 901, q + CLI + " " + CLI + " query tip")]
+        got = self.found(rows, recorded=500, cwd={**ALL_CWD, 541: CLUSTER, 904: CLUSTER})
+        self.assertEqual(set(got), {500, 510, 511, 541})
+        self.assertEqual((got[500], got[511], got[541]), ("yaci-cli", "component", "component"))
+
     def test_launcher_before_exec_is_not_yet_a_devnet(self):
         # Between setsid and exec the group holds only the Python launcher: not trusted yet
         # (start.sh waits until yaci-cli is visible).
@@ -151,6 +173,22 @@ class Parsing(unittest.TestCase):
         self.assertEqual(got[2], procs.Proc(7, 1, 7, ""))
         self.assertEqual(len(got), 3)
 
+    def test_program_words(self):
+        pw = procs.program_words
+        self.assertEqual(pw("/usr/bin/qemu-x86_64 /a/kupo /a/kupo --port 1"), ["/a/kupo", "--port", "1"])
+        self.assertEqual(pw("/run/rosetta/rosetta /usr/bin/bash bash -lc x"), ["/usr/bin/bash", "bash", "-lc", "x"])
+        self.assertEqual(pw("/run/rosetta/rosetta /a/yaci-cli /a/yaci-cli -Dx=y"), ["/a/yaci-cli", "-Dx=y"])
+        self.assertEqual(pw("qemu-x86_64-static /a/kupo --port 1"), ["/a/kupo", "--port", "1"])
+        self.assertEqual(pw("/a/kupo --port 1"), ["/a/kupo", "--port", "1"])
+        self.assertEqual(pw("/usr/bin/qemu-x86_64"), ["/usr/bin/qemu-x86_64"])
+        self.assertEqual(pw("/usr/bin/qemu-aarch64 /a/kupo"), ["/usr/bin/qemu-aarch64", "/a/kupo"])
+        self.assertEqual(pw(""), [])
+
+    def test_default_yaci_cli(self):
+        path = procs.default_yaci_cli()
+        self.assertTrue(path.endswith("/yaci-cli"))
+        self.assertIn("/node_modules/@bloxbean/yaci-devkit-", path)
+
     def test_parse_lsof_cwd(self):
         text = "p511\nfcwd\nn/a/.home/local-clusters/default/node\np531\nfcwd\nn/a/.home/local-clusters/default\n"
         self.assertEqual(procs.parse_lsof_cwd(text), {511: "/a/.home/local-clusters/default/node",
@@ -160,7 +198,7 @@ class Parsing(unittest.TestCase):
         dn = procs.Devnet.of(HOME, LINK, YACI)
         self.assertTrue(dn.inside(HOME))
         self.assertTrue(dn.inside(CLUSTER + "/node"))
-        self.assertTrue(dn.inside("/private/tmp/pop-ydk/components"))
+        self.assertTrue(dn.inside(REAL_LINK + "/components"))
         self.assertFalse(dn.inside(HOME + "x/node"))   # prefix of a different directory
         self.assertFalse(dn.inside(None))
         self.assertFalse(dn.inside(""))

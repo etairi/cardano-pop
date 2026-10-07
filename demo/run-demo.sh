@@ -79,7 +79,9 @@ printf 'label\texpect\texit\tseconds\tcommand\n' >"$TSV"
 
 # ---------------------------------------------------------------------------------- utilities
 now_s() { python3 -c 'import time; print(f"{time.time():.3f}")'; }
-loadavg() { uptime | sed 's/.*[Ll]oad[^0-9]*//'; }
+# the 1-, 5- and 15-minute load averages as "2.85 5.71 5.83" on every platform (Linux's uptime
+# prints "2.85, 5.71, 5.83", which lib/phase_times.py would not read)
+loadavg() { python3 -c 'import os; print("%.2f %.2f %.2f" % os.getloadavg())'; }
 utc() { date -u +%H:%M:%SZ; }
 
 # tee a line to the terminal and the transcript
@@ -197,7 +199,7 @@ trap on_exit EXIT
 DEMO_T0=$(now_s)
 {
   echo "# personhood-gated CIP-179 demo — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "machine: $(uname -mrs); $(sysctl -n hw.ncpu 2>/dev/null || echo '?') CPUs; uptime: $(uptime)"
+  echo "machine: $(uname -mrs); $(getconf _NPROCESSORS_ONLN 2>/dev/null || echo '?') CPUs; uptime: $(uptime)"
 } >>"$LOG"
 
 banner "0. Fresh devnet, build the CLI, keys and on-chain scripts"

@@ -38,7 +38,9 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.realpath(__file__))
 DEVNET = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+sys.path.insert(1, DEVNET)
 import cip179_cbor as cb  # noqa: E402
+import procs  # noqa: E402  (the platform's yaci-cli package)
 
 E = os.environ
 CLI, MAGIC = E["CARDANO_CLI"], E["TESTNET_MAGIC"]
@@ -636,7 +638,7 @@ def leftovers() -> dict:
         if len(parts) < 3 or not parts[0].isdigit() or int(parts[0]) == me:
             continue
         table.append((int(parts[0]), int(parts[1]), parts[2]))
-        prog = parts[2].split()[0]
+        prog = (procs.program_words(parts[2]) or [""])[0]   # after an x86_64 emulator, if any
         if prog.startswith(roots):
             (clients if os.path.basename(prog) == "cardano-cli" else programs).append(f"{parts[0]} {parts[2][:140]}")
     pgid_file = os.path.join(home, "run", "devnet.pgid")
@@ -768,7 +770,7 @@ def versions(run: Run) -> dict:
         "cardano-cli": first([CLI, "--version"]),
         "ogmios": first([os.path.join(home, "components/ogmios/bin/ogmios"), "--version"]),
         "kupo": first([os.path.join(home, "components/kupo/bin/kupo"), "--version"]),
-        "yaci-devkit": open(os.path.join(DEVNET, "node_modules/@bloxbean/yaci-devkit-macos-arm64/config/version")).read().split()[0],
+        "yaci-devkit": open(os.path.join(os.path.dirname(procs.default_yaci_cli()), "config", "version")).read().split()[0],
         "node": first(["node", "--version"]),
         "python": platform.python_version(),
     }

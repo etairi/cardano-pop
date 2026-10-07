@@ -1,20 +1,24 @@
 # Local Cardano devnet for the PoC (no Docker)
 
 A disposable single-node Cardano network for the personhood-gated CIP-179 PoC (`docs/SPEC.md`),
-built on the npm distribution of **Yaci DevKit 0.12.0-beta5** and run natively on macOS arm64:
+built on the npm distribution of **Yaci DevKit 0.12.0-beta5** and run natively on the two platforms
+for which that package ships `yaci-cli`, macOS arm64 and Linux x86_64 (`lib.sh` detects the platform
+as `POP_PLATFORM`, `macos-arm64` or `linux-x64`, and refuses any other, pointing to the Docker image
+of the repository's `Dockerfile`):
 
 | component | version | notes |
 |---|---|---|
-| cardano-node, cardano-cli, cardano-submit-api | 11.0.1 / 11.0.0.0 | macOS x86_64 build under Rosetta 2 (the DevKit forces it) |
+| cardano-node, cardano-cli, cardano-submit-api | 11.0.1 / 11.0.0.0 | macOS: the x86_64 macOS build under Rosetta 2 (the DevKit forces it); Linux: the linux-amd64 build |
 | ledger | Conway, protocol version 11.0 | same as mainnet (Koios, epoch 659) |
-| Ogmios | 7.0.0 | native arm64; JSON-RPC over HTTP and WebSocket |
-| Kupo | 2.12.0 | native arm64; indexes every output (`--match *`) |
+| Ogmios | 7.0.0 | aarch64-macos or x86_64-linux build; JSON-RPC over HTTP and WebSocket |
+| Kupo | 2.12.0 | aarch64-macos or x86_64-linux build; indexes every output (`--match *`) |
 | Yaci Store | 2.0.1-devkit (native, n2c) | Blockfrost-like REST API; script evaluation through Ogmios |
 | Yano | 0.1.0-pre6 | only during bootstrap (companion mode), then stopped |
 
-Everything was verified on fresh chains in this repository; see [VERIFIED.md](VERIFIED.md)
-(end-to-end: 28 PASS, 0 FAIL, 15 OBSERVED; lifecycle regression tests: 13 PASS, 0 FAIL; every raw
-output included).
+Everything was verified on fresh chains in this repository on macOS arm64; see
+[VERIFIED.md](VERIFIED.md) (end-to-end: 28 PASS, 0 FAIL, 15 OBSERVED; lifecycle regression tests:
+13 PASS, 0 FAIL; every raw output included). What was run on Linux x86_64 is listed in the
+repository README's platform table ([Requirements](../README.md#requirements)).
 
 ## Quick start
 
@@ -34,13 +38,24 @@ chain use `./start.sh --resume` (only within one hour, see [Stability window](#s
 
 ## Requirements
 
-- macOS on Apple silicon (the only verified platform; the scripts refuse other platforms).
-- Rosetta 2 (`softwareupdate --install-rosetta`), because cardano-node is an x86_64 build.
-- `bash` (macOS `/bin/bash` 3.2 is fine), `curl`, `python3` >= 3.9, `lsof`; `npm` for the
-  first install (the package declares Node >= 20.8); `node` with the global `WebSocket` (Node >= 22)
-  for `verify/ogmios_block.mjs`. Verified with bash 3.2.57, Python 3.14.8, Node 24.13.0, npm 11.11.0.
-- About 2.6 GB of disk (measured): `.home` 2.3 GB (node bundle 864 MB, Yaci Store 687 MB, Yano
-  300 MB, Kupo 246 MB, Ogmios 219 MB), `node_modules` 324 MB, chain data about 10 MB per chain.
+- One of the two platforms the scripts accept (`install.sh` checks the prerequisites):
+  - macOS on Apple silicon, with Rosetta 2 (`softwareupdate --install-rosetta`), because the
+    DevKit's cardano-node for macOS is an x86_64 build;
+  - Linux on x86_64 with glibc >= 2.34 (yaci-cli 0.12.0-beta5, Yaci Store 2.0.1 and Yano
+    0.1.0-pre6 need `GLIBC_2.34`, by `objdump -T`; cardano-node, Ogmios and Kupo are statically
+    linked; Ubuntu 22.04 or later, Debian 12 or later; musl systems such as Alpine cannot run the
+    DevKit's programs).
+  Other platforms (Linux arm64, Intel macOS, Windows) use the repository's Docker image.
+- `bash` (macOS `/bin/bash` 3.2 is fine), `curl`, `python3` >= 3.9, `lsof`, `ps` (procps on Linux);
+  `npm` for the first install (the package declares Node >= 20.8); `node` with the global
+  `WebSocket` (Node >= 22) for `verify/ogmios_block.mjs`. Verified on macOS with bash 3.2.57,
+  Python 3.14.8, Node 24.13.0, npm 11.11.0; on Linux with bash 5.2.21 and 5.1.16, Python 3.12.3
+  and 3.10.12, Node 22.23.3 with npm 10.9.9, procps 4.0.4 and 3.3.17, lsof 4.95.0 and 4.93.2
+  (Ubuntu 24.04 and 22.04).
+- Disk (measured): on macOS about 2.6 GB, `.home` 2.3 GB (node bundle 864 MB, Yaci Store 687 MB,
+  Yano 300 MB, Kupo 246 MB, Ogmios 219 MB) and `node_modules` 324 MB; on Linux about 2.8 GB,
+  `.home` 2.5 GB (node bundle 870 MB, Yaci Store 886 MB, Yano 335 MB, Kupo 199 MB, Ogmios
+  190 MB) and `node_modules` 321 MB; chain data about 10 MB per chain.
 - Free TCP ports 1337, 1442, 3001, 8080, 8090, 10000.
 - No checkout path with spaces or commas (the path is passed in a Spring `config.import` list).
 
@@ -64,7 +79,7 @@ chain use `./start.sh --resume` (only within one hour, see [Stability window](#s
 | `reference/yaci-store-api-paths.txt` | the 142 Yaci Store API operations (from `/v3/api-docs`) |
 
 `/tmp/pop-ydk` is a symlink to `.home` (see [Socket path](#socket-path-limit)); the scripts create
-it when missing (macOS clears `/tmp` on reboot). Override with `POP_YDK_LINK=/tmp/<short>`.
+it when missing (`/tmp` is cleared on reboot). Override with `POP_YDK_LINK=/tmp/<short>`.
 
 ## Scripts
 
@@ -73,12 +88,13 @@ All scripts are idempotent where that makes sense and print timestamped progress
 [Concurrent lifecycle commands](#concurrent-lifecycle-commands)): when several shells or agents
 share the devnet, a second command waits until the first one has finished, instead of racing it.
 
-**`install.sh`** checks the platform, Rosetta and tools; runs `npm ci` from the lock file if the
-pinned package is missing; creates the link; if any component is missing (and the devnet is
-stopped) runs `yaci-cli download -c node ogmios kupo yaci-store yano` with the same configuration
-as `start.sh`, waits for its result line and terminates it (a non-interactive yaci-cli keeps
-running after its command); flattens the Ogmios v7 folder and makes it executable; deletes
-downloaded archives; prints the versions. A complete install is only verified, nothing downloads.
+**`install.sh`** checks the platform and its prerequisites (Rosetta 2 on macOS, glibc >= 2.34 on
+Linux) and the tools; runs `npm ci` from the lock file if the pinned package is missing; creates
+the link; if any component is missing (and the devnet is stopped) runs
+`yaci-cli download -c node ogmios kupo yaci-store yano` with the same configuration as `start.sh`,
+waits for its result line and terminates it (a non-interactive yaci-cli keeps running after its
+command); flattens the Ogmios v7 folder and makes it executable; deletes downloaded archives;
+prints the versions. A complete install is only verified, nothing downloads.
 
 **`start.sh [--resume] [--timeout S] [--force]`** refuses to run if a devnet is running, deletes
 stale yaci-cli pid files, and starts `yaci-cli script config/fresh.cmds` (or `resume.cmds`) in
@@ -91,8 +107,12 @@ The new session's process group is recorded in `.home/run/devnet.pgid` (and `las
 `start.sh` waits (default 300 s; `--timeout` takes a positive integer and is checked before
 anything starts) until yaci-cli logged `Yaci Store synced to chain tip` and the health probe
 passes three times in a row: node `syncProgress` 100.00, Ogmios connected and synced, Kupo
-connected and within 5 slots of the node, Yaci Store within 3 blocks of the node. Then it prints
-the health, the chain-time summary and the endpoints. `--resume` keeps the chain and refuses if
+connected and within 5 slots of the node, Yaci Store within 3 blocks of the node. When Yaci Store
+starts more slowly than yaci-cli waits for it (about 60 s), yaci-cli logs `Waited too long. Could
+not start Yaci Store`, later `Yaci Store Started`, and never the sync line; `start.sh` then relies
+on the health probe alone (seen once on Linux under emulation with every core busy, 2026-10-07; the
+stack was healthy, but `start.sh` timed out before this rule). Then it prints the health, the
+chain-time summary and the endpoints. `--resume` keeps the chain and refuses if
 the stop was longer ago than the stability window (`--force` skips that check); if
 `.home/run/last-stop.json` is missing, empty or unparsable it warns that it cannot check the
 window and resumes.
@@ -207,7 +227,7 @@ it) and `config/fresh.cmds`. Mainnet values: Koios `/epoch_params` for epoch 659
 | max block execution units | 72M mem / 20B steps | same | same | |
 | `maxTxSize` | 16384 B | same | same | |
 | protocol version | 11.0 | same | 11.0 | |
-| Ogmios / Kupo | 7.0.0 / 2.12.0 | 6.14.0.2 / 2.11.0.1 (Linux-only builds) | | aarch64-macos builds for node 11.0.1 |
+| Ogmios / Kupo | 7.0.0 / 2.12.0 | 6.14.0.2 / 2.11.0.1 (Linux-only builds) | | the same versions on both platforms (aarch64-macos and x86_64-linux builds), for node 11.0.1 |
 
 Consequences:
 - **CIP-179 `end_epoch`** for a survey linked to an Info action proposed in epoch e is
@@ -302,8 +322,9 @@ are refused with "Unsupported URL scheme"), so serve anchors locally (`python3 -
 | 12788, 12798 | node metrics | localhost only |
 
 All services except the node metrics listen on **all interfaces** (`*:port`, hard-coded in
-yaci-cli's templates): keep the macOS firewall on in untrusted networks. Yano listens on 6060 and
-14447 during bootstrap only.
+yaci-cli's templates): keep a firewall on in untrusted networks (the macOS application firewall; on
+a Linux machine, for example `ufw`, and in particular on a remote server, whose devnet ports would
+otherwise be reachable from the network). Yano listens on 6060 and 14447 during bootstrap only.
 
 ## Pitfalls
 
@@ -344,9 +365,9 @@ and with an empty `last-stop.json` (warning, then resumed: block 950 -> 968); se
 Not tested: resume after a laptop sleep.
 
 ### Socket path limit
-macOS limits unix-socket paths to 104 bytes (`sun_path`). The node socket lives inside the yaci
-home, so yaci-cli gets the short link `/tmp/pop-ydk` as `YACI_CLI_HOME` (socket path 50 bytes).
-A checkout at a long path would otherwise fail with `File name too long: .../node.sock`.
+macOS limits unix-socket paths to 104 bytes (`sun_path`; Linux to 108). The node socket lives inside
+the yaci home, so yaci-cli gets the short link `/tmp/pop-ydk` as `YACI_CLI_HOME` (socket path 50
+bytes). A checkout at a long path would otherwise fail with `File name too long: .../node.sock`.
 
 ### Environment leaking into yaci-cli
 yaci-cli is a Spring Boot application: environment variables become properties (relaxed binding),
@@ -362,7 +383,7 @@ when a download failed, so the files are checked afterwards.
 ### Other notes
 - Logs: yaci-cli `logs/yaci-cli.log`; node `.home/local-clusters/default/node/node.log`; Yaci
   Store `.home/components/store/logs/yaci-store.log`; Yano `.home/components/yano/yano.log`.
-- cardano-node runs under Rosetta; macOS may under-report the RSS of translated processes.
+- On macOS cardano-node runs under Rosetta; macOS may under-report the RSS of translated processes.
   Observed RSS: node ~100 MB, Yaci Store ~180-350 MB, Ogmios ~75 MB, Kupo ~75 MB.
 - Yaci Store cannot serve tx or block CBOR (`/txs/{hash}/cbor`, `/blocks/{hash}/cbor` answer 404
   "Make sure store.*.save-cbor=true is enabled"); yaci-cli rewrites the store configuration on

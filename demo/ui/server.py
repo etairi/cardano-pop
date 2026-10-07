@@ -3,6 +3,11 @@
 
     python3 demo/ui/server.py          # http://127.0.0.1:8765 (POP_UI_PORT changes the port)
 
+POP_UI_BIND (default 127.0.0.1) sets the address the server listens on; set it to 0.0.0.0 only
+inside a container whose port is published on the host's loopback (docker run -p
+127.0.0.1:8765:8765). From another machine, use an SSH tunnel (ssh -L 8765:127.0.0.1:8765 host)
+instead of a wider bind.
+
 The server only orchestrates and displays. Every action runs the commands demo/run-demo.sh runs:
 the `pop` binary, the devnet scripts, cardano-cli and the demo's adversary helpers, each as an
 argument list (never through a shell), one action at a time, with live output. The values the
@@ -14,9 +19,11 @@ demo/ui/state/deploy/deployment.json, so `pop onchain build` writes its build co
 demo/ui/state/deploy/ and nothing under demo/state/, demo/output/, deploy/ or artifacts/ is
 written. The UI's own files (journal, job logs, attack artifacts) live in demo/ui/state/ui/.
 
-Security: binds 127.0.0.1 only, rejects requests whose Host header is not localhost or 127.0.0.1
-(DNS rebinding), requires the header `X-Pop-UI: 1` on every POST (CSRF; no CORS headers are
-sent), and builds every command from constants and whitelisted values.
+Security: binds 127.0.0.1 unless POP_UI_BIND says otherwise, rejects requests whose Host header is
+not localhost or 127.0.0.1 with the server's port (DNS rebinding; whatever the bind address),
+requires the header `X-Pop-UI: 1` on every POST (CSRF; no CORS headers are sent), and builds every
+command from constants and whitelisted values. It has no authentication: whoever can connect to
+the port can run the demo's actions, hence the loopback default.
 
 Python 3.9 or later, standard library only.
 """
@@ -26,11 +33,13 @@ from __future__ import annotations
 import datetime
 import decimal
 import http.server
+import ipaddress
 import json
 import os
 import re
 import shlex
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -58,7 +67,14 @@ SURVEY_SPEC = "demo/fixtures/pilot-survey.json"
 ADVERSARY = "demo/lib/adversary.py"
 REPLAY = "demo/lib/small_order_replay.py"
 
-HOST = "127.0.0.1"
+# The listening address: loopback by default. POP_UI_BIND=0.0.0.0 (or another IP address) is for a
+# container whose published port is bound to the host's loopback; the Host-header check below is
+# the same for every bind address.
+HOST = os.environ.get("POP_UI_BIND", "127.0.0.1").strip() or "127.0.0.1"
+try:
+    HOST_IP = ipaddress.ip_address(HOST)
+except ValueError:
+    sys.exit(f"POP_UI_BIND must be an IP address such as 127.0.0.1 or 0.0.0.0, not {HOST!r}")
 try:
     PORT = int(os.environ.get("POP_UI_PORT", "8765"))
     if not 1024 <= PORT <= 65535:
@@ -2190,6 +2206,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    address_family = socket.AF_INET6 if HOST_IP.version == 6 else socket.AF_INET
 
 
 def main():
@@ -2197,9 +2214,15 @@ def main():
     try:
         httpd = Server((HOST, PORT), Handler)
     except OSError as e:
-        sys.exit(f"cannot listen on {HOST}:{PORT}: {e} (POP_UI_PORT changes the port)")
+        sys.exit(f"cannot listen on {HOST}:{PORT}: {e} (POP_UI_PORT changes the port, POP_UI_BIND the address)")
     threading.Thread(target=poller, daemon=True).start()
-    print(f"pop demo UI on http://{HOST}:{PORT}/  (repository {REPO})", flush=True)
+    where = f"[{HOST}]:{PORT}" if HOST_IP.version == 6 else f"{HOST}:{PORT}"
+    print(f"pop demo UI on http://127.0.0.1:{PORT}/  (listening on {where}; repository {REPO})", flush=True)
+    if not HOST_IP.is_loopback:
+        print(f"WARNING: POP_UI_BIND={HOST} accepts connections from outside this host, and the UI has no "
+              "authentication. Use it only inside a container whose port is published on the host's loopback "
+              f"(docker run -p 127.0.0.1:{PORT}:{PORT}). Browsers must use http://127.0.0.1:{PORT}/ or "
+              f"http://localhost:{PORT}/ (other Host headers are refused).", flush=True)
     print(f"state: {STATE_REL}/  deployment: {DEPLOY_REL}  (Ctrl-C stops the server; the devnet keeps running)",
           flush=True)
     try:

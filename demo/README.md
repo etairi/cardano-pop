@@ -21,7 +21,9 @@ Requirements: the toolchain the repository already uses — Rust (for `cargo bui
 pop-cli`), the devnet's `cardano-cli` 11.0.0.0, Aiken v1.1.24 at `~/.aiken/bin/aiken`, Python 3,
 `curl`, Node.js ≥ 22 (the script captures the regression blocks with
 `devnet/verify/ogmios_block.mjs`, which needs Node's global `WebSocket`), and the Yaci DevKit
-installed under `devnet/` (macOS on Apple silicon with Rosetta 2 only; see
+installed under `devnet/` (natively on macOS on Apple silicon with Rosetta 2, or on Linux x86_64
+with glibc ≥ 2.34; on other platforms, in the Docker image of
+[README.md, "Docker"](../README.md#docker), whose `demo` command runs this script; see
 [`devnet/README.md`](../devnet/README.md); run `devnet/install.sh` once). The Groth16 keys
 `artifacts/keys/attest.pk` (72 MB) and `attest.vk` must be present: the script checks both before
 it writes anything or touches the devnet, and stops if either is missing. `pop setup` then keeps
@@ -31,8 +33,9 @@ on 2026-10-03. When both keys exist it does nothing else: the runs `run-20261003
 `36de50bc…211c`. A copy of the
 script in a scratch directory, with `attest.vk` present and `attest.pk` missing, stopped at it
 with exit 1 and created nothing.) Both keys are part of the repository (`attest.pk` is 72 MB);
-`(cd artifacts/keys && shasum -a 256 -c SHA256SUMS)` checks the four key files against their
-SHA-256 sums, and `pop setup --check-pk` checks that the proving key belongs to `attest.vk`.
+`(cd artifacts/keys && shasum -a 256 -c SHA256SUMS)` (on Linux also `sha256sum -c SHA256SUMS`)
+checks the four key files against their SHA-256 sums, and `pop setup --check-pk` checks that the
+proving key belongs to `attest.vk`.
 
 The script is self-contained and idempotent: it stops this checkout's devnet if one is running (not
 another checkout's), starts a **fresh** one,
@@ -439,6 +442,15 @@ delegation affects DRep voting power only at the next stake snapshot. The script
 the node's `drep-stake-distribution` and Yaci Store until both reflect both DReps; the devnet's
 epoch is 5 minutes. The per-proof time is the 72 MB proving-key load plus one Groth16 proof on 10 shared
 cores.
+
+On Linux x86_64 the script ran twice on 2026-10-07, both times on the same Apple M4 in
+`linux/amd64` containers, whose x86_64 code Rosetta translates (so the timings are those of
+emulation, not of x86_64 hardware): in a container set up by the Linux steps of the
+[README](../README.md#tools-on-linux-x86_64) (Ubuntu 24.04), `run-20261007T004127Z` took 336 s, and
+in the Docker image (`docker run … cardano-pop demo`) `run-20261007T012227Z` took 327 s. Each ran
+125 steps, with 6 expected refusals, 0 unexpected results and the self-check passed; `vote
+prepare` took 11.4–18.2 and 11.4–13.6 s, the devnet start 47.1 and 51.4 s, and the stake-snapshot
+wait 11 and 42 s. These two runs are not in `demo/output/`: they ran in disposable containers.
 
 ## Robustness
 

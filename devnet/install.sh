@@ -4,14 +4,19 @@
 #
 #   ./install.sh
 #
+# Platforms (lib.sh POP_PLATFORM): macOS arm64 and Linux x86_64 (glibc >= 2.34); any other
+# platform is refused with a pointer to the Docker image.
+#
 # Steps:
 #   1. npm ci: @bloxbean/yaci-devkit 0.12.0-beta5 exactly as pinned in package-lock.json
 #      (wrapper + yaci-cli native binaries for macos-arm64 and linux-x64, 324 MB installed).
 #   2. Short home link /tmp/pop-ydk -> .home (macOS unix-socket path limit).
-#   3. yaci-cli `download` of the components that are missing, into .home:
-#      cardano-node 11.0.1 bundle (macOS x86_64 build, runs under Rosetta 2), Yaci Store 2.0.1
-#      native, Yano 0.1.0-pre6, and (via config/devnet.properties) Ogmios 7.0.0 and Kupo 2.12.0
-#      aarch64-macos instead of the Linux-only beta5 defaults (2.3 GB once extracted).
+#   3. yaci-cli `download` of the components that are missing, into .home: cardano-node 11.0.1
+#      bundle, Yaci Store 2.0.1 native, Yano 0.1.0-pre6, and (via config/devnet.properties) Ogmios
+#      7.0.0 and Kupo 2.12.0 instead of the beta5 defaults. yaci-cli picks the build for the
+#      platform: on macOS the node's macOS x86_64 build (runs under Rosetta 2) and the aarch64-macos
+#      Ogmios and Kupo (2.3 GB once extracted); on Linux the linux-amd64 node and the x86_64-linux
+#      Ogmios and Kupo.
 #   4. Ogmios fix: beta5 extracts the v7 zip into components/ogmios/v7.0.0/ and does not make it
 #      executable; move bin/ and share/ up one level and chmod +x.
 #   5. Delete leftover archives; print versions and disk usage.
@@ -19,10 +24,8 @@
 
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib.sh"
 
-require_platform
-arch -x86_64 /usr/bin/true 2>/dev/null ||
-  die "Rosetta 2 is required (cardano-node is an x86_64 build): softwareupdate --install-rosetta"
-for tool in curl python3 lsof; do
+require_platform_prereqs
+for tool in curl python3 lsof ps; do
   command -v "$tool" >/dev/null || die "missing tool: $tool"
 done
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || die "python3 >= 3.9 required"
