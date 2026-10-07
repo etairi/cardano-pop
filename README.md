@@ -162,6 +162,8 @@ and what a pilot would need are in [DESIGN §1.1](docs/DESIGN.md#11-the-memos-op
   - `docs/references/CIP-0179-v5/`;
   - `crates/cip179/tests/data/examples_cbor.json`.
 - The CIP-108 JSON-LD context embedded in `crates/pop-cli/src/anchor.rs` keeps CIP-108's CC-BY-4.0.
+- The web UI's typeface, Figtree (`demo/ui/static/fonts/`, copyright 2022 The Figtree Project
+  Authors), keeps the [SIL Open Font License 1.1](demo/ui/static/fonts/OFL.txt).
 
 Code taken from zkbk, which is also Apache-2.0: `crates/pop-core/src/circuit.rs` adapts parts of
 the fork's ShowVRC circuit (its header lists the changes), and the research probe holds a verbatim

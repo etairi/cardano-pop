@@ -1,0 +1,15 @@
+Figtree, the web UI's typeface (one variable font, weights 300 to 900, upright only)
+
+File:     Figtree-Variable.woff2, unmodified; upstream name fonts/webfonts/Figtree[wght].woff2
+Version:  2.001 (name table: "Version 2.001")
+Source:   https://github.com/erikdkennedy/figtree (the foundry's repository, by Erik Kennedy),
+          branch master at commit 032dfa7fe219ef3a02890d6d3add84eacc9aebfe; the file was last
+          changed in commit 48ad76bba9fa1d25241f5ef53382bf8143055ff5 ("build fonts", 2025-04-02).
+          Google Fonts ships the same family from the same upstream commit
+          (https://github.com/google/fonts/tree/main/ofl/figtree).
+Download: https://raw.githubusercontent.com/erikdkennedy/figtree/master/fonts/webfonts/Figtree%5Bwght%5D.woff2
+          on 2026-10-07
+SHA-256:  6b96ce6d4783658f09e2b92d468da8e542d57aa6e4bc461ab2e7ae71565fdc64  Figtree-Variable.woff2
+          140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268  OFL.txt
+Licence:  SIL Open Font License 1.1, OFL.txt (from the same repository and commit). The copyright
+          notice names no Reserved Font Name.
